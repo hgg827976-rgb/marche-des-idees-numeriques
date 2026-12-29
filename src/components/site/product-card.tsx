@@ -1,0 +1,43 @@
+import { Link } from "@tanstack/react-router";
+import type { ProductCard as Product } from "@/lib/catalog.functions";
+import { formatPrice } from "@/lib/format";
+import { ProductCover } from "./product-cover";
+
+export function ProductCard({ product: p }: { product: Product }) {
+  return (
+    <article className="group relative flex flex-col">
+      <ProductCover
+        format={p.format}
+        category={p.categorySlug}
+        isDemo={p.isDemo}
+        className="transition-transform duration-300 motion-safe:group-hover:-translate-y-1"
+      />
+      <div className="mt-4 flex flex-1 flex-col">
+        <p className="text-sm text-muted-foreground">{p.categoryName}</p>
+        <h3 className="mt-1 text-lg font-bold leading-snug">
+          <Link
+            to="/produit/$slug"
+            params={{ slug: p.slug }}
+            className="after:absolute after:inset-0 after:rounded-lg focus-visible:outline-hidden focus-visible:after:ring-3 focus-visible:after:ring-ring group-hover:text-primary"
+          >
+            {p.title}
+          </Link>
+        </h3>
+        <p className="mt-1.5 line-clamp-2 text-sm text-muted-foreground">{p.shortDescription}</p>
+        <p className="mt-3 text-lg font-bold tabular-nums">{formatPrice(p.priceCents)}</p>
+        {p.isDemo && <p className="mt-1 text-xs font-medium text-warning">Démo — à remplacer avant commercialisation</p>}
+        {!p.purchasable && <p className="mt-1 text-xs font-medium text-muted-foreground">Bientôt en vente</p>}
+      </div>
+    </article>
+  );
+}
+
+export function ProductGrid({ products }: { products: Product[] }) {
+  return (
+    <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+      {products.map((p) => (
+        <ProductCard key={p.id} product={p} />
+      ))}
+    </div>
+  );
+}
