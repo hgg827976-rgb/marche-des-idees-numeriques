@@ -11,7 +11,7 @@ export const Route = createFileRoute("/sitemap.xml")({
         const [cats, products, guides] = await Promise.all([
           db.from("categories").select("slug"),
           db.from("products").select("slug").eq("status", "approved").eq("is_demo", false).order("id").limit(1000),
-          db.from("guides").select("slug").order("id").limit(1000),
+          db.from("guides").select("slug").eq("is_published", true).order("id").limit(1000),
         ]);
         for (const r of [cats, products, guides]) if (r.error) throw r.error;
         const paths = [

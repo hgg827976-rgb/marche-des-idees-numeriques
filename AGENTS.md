@@ -34,3 +34,4 @@ use the editor.
 - Tout changement d'état de paiement passe par `apply_payment_event` (service serveur uniquement), pour garder l'idempotence.
 - Prix, remises et disponibilité sont calculés par `quote_order` / `create_order`, jamais par le navigateur.
 - GitHub monitoring uses server-only gateway GET calls after a caller-scoped `has_role` admin check; never expose connection credentials or add repository writes, to preserve read-only access.
+- Studio IA calls Google Gemini (and future free-tier providers) through server-only adapters after a caller-scoped `has_role` admin check, persisting history in `ai_generations` and reusing `guides` without auto-publishing or consuming Lovable AI credits.

@@ -1,5 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
+import { getRequest } from "@tanstack/react-start/server";
 import { z } from "zod";
+import { parseFaqJson, parseLinksJson } from "./ai-studio.types";
 
 const CARD =
   "id, slug, title, short_description, price_cents, format, is_demo, is_featured, seller_id, published_at, categories!inner(slug, name)";
@@ -156,9 +158,19 @@ export const getGuide = createServerFn({ method: "GET" })
   .handler(async ({ data }) => {
     const { data: g, error } = await (await db())
       .from("guides")
-      .select("slug, title, excerpt, body, published_at")
+      .select("slug, title, excerpt, body, published_at, updated_at, meta_title, meta_description, cover_image_url, cover_image_alt, faq, internal_links")
       .eq("slug", data.slug)
       .maybeSingle();
     if (error) throw error;
-    return g;
+    if (!g) return null;
+    const req = getRequest();
+    const url = new URL(req.url);
+    const sandboxHost = url.hostname === "localhost" ? req.headers.get("x-forwarded-host") : null;
+    const origin = sandboxHost ? `https://${sandboxHost}` : url.origin;
+    return {
+      ...g,
+      faq: parseFaqJson(g.faq),
+      internal_links: parseLinksJson(g.internal_links),
+      canonical: `${origin}/guides/${g.slug}`,
+    };
   });

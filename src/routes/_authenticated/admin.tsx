@@ -12,6 +12,7 @@ const NAV = [
   { to: "/admin/coupons", label: "Coupons" },
   { to: "/admin/messages", label: "Messages" },
   { to: "/admin/guides", label: "Guides" },
+  { to: "/admin/studio-ia", label: "Studio IA" },
   { to: "/admin/journaux", label: "Journaux" },
   { to: "/admin/github", label: "GitHub" },
   { to: "/admin/parametres", label: "Paramètres" },

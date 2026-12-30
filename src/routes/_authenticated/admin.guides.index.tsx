@@ -11,7 +11,15 @@ function Guides() {
   const list = usePaged(["admin", "guides"], (a, b) => supabase.from("guides").select("id, title, is_published, updated_at", { count: "exact" }).order("updated_at", { ascending: false }).order("id").range(a, b));
   return (
     <>
-      <PageTitle title="Guides" action={<Button asChild><Link to="/admin/guides/$id" params={{ id: "nouveau" }}>Nouveau guide</Link></Button>} />
+      <PageTitle
+        title="Guides"
+        action={
+          <div className="flex flex-wrap gap-2">
+            <Button asChild variant="outline"><Link to="/admin/studio-ia">Studio IA</Link></Button>
+            <Button asChild><Link to="/admin/guides/$id" params={{ id: "nouveau" }}>Nouveau guide</Link></Button>
+          </div>
+        }
+      />
       <div className="mt-6"><PagedList list={list} empty="Aucun guide">{(g) => <Row main={<Link to="/admin/guides/$id" params={{ id: g.id }} className="hover:text-primary">{g.title}</Link>} sub={`Modifié le ${formatDate(g.updated_at)}`} aside={<Pill tone={g.is_published ? "success" : "neutral"}>{g.is_published ? "Publié" : "Brouillon"}</Pill>} />}</PagedList></div>
     </>
   );

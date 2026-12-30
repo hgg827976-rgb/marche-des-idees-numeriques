@@ -14,6 +14,67 @@ export type Database = {
   }
   public: {
     Tables: {
+      ai_generations: {
+        Row: {
+          action: string
+          actor_id: string | null
+          completed_at: string | null
+          created_at: string
+          error_message: string | null
+          guide_id: string | null
+          http_status: number | null
+          id: string
+          model: string
+          provider: string
+          status: string
+          topic: string
+        }
+        ComputedFields: never
+        Insert: {
+          action?: string
+          actor_id?: string | null
+          completed_at?: string | null
+          created_at?: string
+          error_message?: string | null
+          guide_id?: string | null
+          http_status?: number | null
+          id?: string
+          model: string
+          provider: string
+          status: string
+          topic?: string
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          completed_at?: string | null
+          created_at?: string
+          error_message?: string | null
+          guide_id?: string | null
+          http_status?: number | null
+          id?: string
+          model?: string
+          provider?: string
+          status?: string
+          topic?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_generations_actor_id_fkey"
+            columns: ["actor_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ai_generations_guide_id_fkey"
+            columns: ["guide_id"]
+            isOneToOne: false
+            referencedRelation: "guides"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       audit_logs: {
         Row: {
           action: string
@@ -320,40 +381,84 @@ export type Database = {
       }
       guides: {
         Row: {
+          ai_generated: boolean
+          ai_model: string | null
+          ai_provider: string | null
           body: string
+          cover_image_alt: string
+          cover_image_url: string
           created_at: string
+          created_by: string | null
           excerpt: string
+          faq: NonNullable<Json>
           id: string
+          internal_links: NonNullable<Json>
           is_published: boolean
+          meta_description: string
+          meta_title: string
+          primary_keyword: string
           published_at: string | null
+          secondary_keywords: string[]
           slug: string
           title: string
           updated_at: string
         }
         ComputedFields: never
         Insert: {
+          ai_generated?: boolean
+          ai_model?: string | null
+          ai_provider?: string | null
           body?: string
+          cover_image_alt?: string
+          cover_image_url?: string
           created_at?: string
+          created_by?: string | null
           excerpt?: string
+          faq?: NonNullable<Json>
           id?: string
+          internal_links?: NonNullable<Json>
           is_published?: boolean
+          meta_description?: string
+          meta_title?: string
+          primary_keyword?: string
           published_at?: string | null
+          secondary_keywords?: string[]
           slug: string
           title: string
           updated_at?: string
         }
         Update: {
+          ai_generated?: boolean
+          ai_model?: string | null
+          ai_provider?: string | null
           body?: string
+          cover_image_alt?: string
+          cover_image_url?: string
           created_at?: string
+          created_by?: string | null
           excerpt?: string
+          faq?: NonNullable<Json>
           id?: string
+          internal_links?: NonNullable<Json>
           is_published?: boolean
+          meta_description?: string
+          meta_title?: string
+          primary_keyword?: string
           published_at?: string | null
+          secondary_keywords?: string[]
           slug?: string
           title?: string
           updated_at?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "guides_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       order_items: {
         Row: {
