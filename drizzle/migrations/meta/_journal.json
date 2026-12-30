@@ -36,6 +36,13 @@
       "when": 1798644174799,
       "tag": "0004_studio_ia_verrou_et_reprise",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798646859458,
+      "tag": "0005_generateur_cv_quota",
+      "breakpoints": true
     }
   ]
 }

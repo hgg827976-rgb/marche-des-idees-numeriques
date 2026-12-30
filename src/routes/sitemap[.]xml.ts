@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-const STATIC = ["/", "/catalogue", "/categories", "/vendre", "/faq", "/contact", "/a-propos", "/cgv", "/confidentialite", "/cookies", "/remboursement", "/mentions-legales"];
+const STATIC = ["/", "/catalogue", "/categories", "/generateur-cv", "/vendre", "/faq", "/contact", "/a-propos", "/cgv", "/confidentialite", "/cookies", "/remboursement", "/mentions-legales"];
 
 export const Route = createFileRoute("/sitemap.xml")({
   server: {

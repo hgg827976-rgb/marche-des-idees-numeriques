@@ -109,6 +109,16 @@ function Home() {
         </div>
       </section>
 
+      <section className="shell pt-16 md:pt-24">
+        <div className="flex flex-col gap-6 rounded-lg bg-accent p-6 sm:p-10 md:flex-row md:items-center md:justify-between">
+          <div className="min-w-0">
+            <h2 className="text-3xl font-extrabold">Besoin d’un CV ?</h2>
+            <p className="mt-2 max-w-xl text-muted-foreground">Notez votre parcours, l’IA rédige les textes et vous téléchargez le PDF. L’outil est gratuit.</p>
+          </div>
+          <Button asChild size="lg" className="shrink-0"><Link to="/generateur-cv">Créer mon CV</Link></Button>
+        </div>
+      </section>
+
       <section className="shell grid gap-10 py-16 md:py-24 lg:grid-cols-[1fr_1.6fr]">
         <h2 className="text-3xl font-extrabold sm:text-4xl">De la fiche au fichier, en trois étapes</h2>
         <ol className="space-y-8">

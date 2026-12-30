@@ -19,6 +19,7 @@ import { Route as ConfidentialiteRouteImport } from './routes/confidentialite'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CookiesRouteImport } from './routes/cookies'
 import { Route as FaqRouteImport } from './routes/faq'
+import { Route as GenerateurCvRouteImport } from './routes/generateur-cv'
 import { Route as MentionsLegalesRouteImport } from './routes/mentions-legales'
 import { Route as PaiementRouteImport } from './routes/paiement'
 import { Route as PanierRouteImport } from './routes/panier'
@@ -107,6 +108,11 @@ const CookiesRoute = CookiesRouteImport.update({
 const FaqRoute = FaqRouteImport.update({
   id: '/faq',
   path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GenerateurCvRoute = GenerateurCvRouteImport.update({
+  id: '/generateur-cv',
+  path: '/generateur-cv',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MentionsLegalesRoute = MentionsLegalesRouteImport.update({
@@ -342,6 +348,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/cookies': typeof CookiesRoute
   '/faq': typeof FaqRoute
+  '/generateur-cv': typeof GenerateurCvRoute
   '/mentions-legales': typeof MentionsLegalesRoute
   '/paiement': typeof PaiementRoute
   '/panier': typeof PanierRoute
@@ -393,6 +400,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/cookies': typeof CookiesRoute
   '/faq': typeof FaqRoute
+  '/generateur-cv': typeof GenerateurCvRoute
   '/mentions-legales': typeof MentionsLegalesRoute
   '/paiement': typeof PaiementRoute
   '/panier': typeof PanierRoute
@@ -443,6 +451,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/cookies': typeof CookiesRoute
   '/faq': typeof FaqRoute
+  '/generateur-cv': typeof GenerateurCvRoute
   '/mentions-legales': typeof MentionsLegalesRoute
   '/paiement': typeof PaiementRoute
   '/panier': typeof PanierRoute
@@ -496,6 +505,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/cookies'
     | '/faq'
+    | '/generateur-cv'
     | '/mentions-legales'
     | '/paiement'
     | '/panier'
@@ -547,6 +557,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/cookies'
     | '/faq'
+    | '/generateur-cv'
     | '/mentions-legales'
     | '/paiement'
     | '/panier'
@@ -596,6 +607,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/cookies'
     | '/faq'
+    | '/generateur-cv'
     | '/mentions-legales'
     | '/paiement'
     | '/panier'
@@ -649,6 +661,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   CookiesRoute: typeof CookiesRoute
   FaqRoute: typeof FaqRoute
+  GenerateurCvRoute: typeof GenerateurCvRoute
   MentionsLegalesRoute: typeof MentionsLegalesRoute
   PaiementRoute: typeof PaiementRoute
   PanierRoute: typeof PanierRoute
@@ -735,6 +748,13 @@ declare module '@tanstack/react-router' {
       path: '/faq'
       fullPath: '/faq'
       preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/generateur-cv': {
+      id: '/generateur-cv'
+      path: '/generateur-cv'
+      fullPath: '/generateur-cv'
+      preLoaderRoute: typeof GenerateurCvRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/mentions-legales': {
@@ -1119,6 +1139,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   CookiesRoute: CookiesRoute,
   FaqRoute: FaqRoute,
+  GenerateurCvRoute: GenerateurCvRoute,
   MentionsLegalesRoute: MentionsLegalesRoute,
   PaiementRoute: PaiementRoute,
   PanierRoute: PanierRoute,

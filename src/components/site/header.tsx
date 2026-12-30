@@ -19,6 +19,7 @@ import { Logo } from "./logo";
 const NAV = [
   { to: "/catalogue", label: "Catalogue" },
   { to: "/categories", label: "Catégories" },
+  { to: "/generateur-cv", label: "CV gratuit" },
   { to: "/guides", label: "Guides" },
   { to: "/vendre", label: "Vendre" },
 ] as const;

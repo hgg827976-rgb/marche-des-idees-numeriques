@@ -241,6 +241,39 @@ export type Database = {
         }
         Relationships: []
       }
+      cv_generations: {
+        Row: {
+          completed_at: string | null
+          created_at: string
+          id: string
+          status: string
+          user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          completed_at?: string | null
+          created_at?: string
+          id?: string
+          status?: string
+          user_id?: string | null
+        }
+        Update: {
+          completed_at?: string | null
+          created_at?: string
+          id?: string
+          status?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cv_generations_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       download_entitlements: {
         Row: {
           created_at: string
@@ -968,6 +1001,7 @@ export type Database = {
         Args: { _product_id: string }
         Returns: boolean
       }
+      claim_cv_generation: { Args: { _user_id: string }; Returns: string }
       close_pending_order: { Args: { _order_id: string }; Returns: undefined }
       consume_download: {
         Args: { _entitlement_id: string; _file_id: string; _user_id: string }
@@ -985,6 +1019,7 @@ export type Database = {
         }
         Returns: Json
       }
+      cv_ai_quota: { Args: { _user_id: string }; Returns: Json }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]

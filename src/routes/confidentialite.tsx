@@ -25,6 +25,7 @@ function Page() {
           <li>Téléchargements : date et résultat, pour livrer les fichiers et limiter les abus.</li>
           <li>Contact et demandes vendeur : informations que vous envoyez, pour vous répondre.</li>
           <li>Panier : conservé dans votre navigateur. Il n’est copié dans votre compte qu’avec votre accord pour les rappels.</li>
+          <li>Générateur de CV : votre brouillon est enregistré dans votre navigateur. Si vous lancez la rédaction par IA, votre parcours et l’offre d’emploi collée sont transmis au service d’IA (modèle OpenAI, par l’intermédiaire de Lovable), sans les champs nom, e-mail, téléphone, ville et lien. Une copie de cet échange peut être conservée dans les journaux techniques du service, accessibles à l’administration du site. Notre base de données n’enregistre que la date de la demande, son résultat et votre compte, pour appliquer la limite gratuite.</li>
           <li>Audience : nous comptons les visites sans vous identifier. Avec votre accord, nous mesurons aussi les clics.</li>
         </ul>
       </section>

@@ -29,6 +29,15 @@ function Settings() {
     const res = await Promise.all(FIELDS.map(([k]) => supabase.from("platform_settings").update({ value: String(f.get(k)).trim() }).eq("key", k)));
     return { error: res.find((r) => r.error)?.error ?? null };
   }, "Informations enregistrées");
+  const cvUsed = useQuery({
+    queryKey: ["admin", "cv-used"],
+    queryFn: async () => {
+      const { count, error } = await supabase.from("cv_generations").select("id", { count: "exact", head: true }).neq("status", "released").gte("created_at", new Date(Date.now() - 30 * 86_400_000).toISOString());
+      if (error) throw error;
+      return count ?? 0;
+    },
+  });
+  const saveCv = useAction(async (f: FormData) => supabase.from("platform_settings").update({ value: String(Number(f.get("cv_ai_monthly_limit"))) }).eq("key", "cv_ai_monthly_limit"), "Limite du générateur de CV enregistrée");
   const mode = useAction((m: string) => supabase.rpc("set_payment_mode", { _mode: m }), "Mode de paiement mis à jour");
   return (
     <div className="max-w-2xl">
@@ -49,6 +58,12 @@ function Settings() {
                   <li className="py-4"><Row main="Ventes et versements des vendeurs" sub="Architecture prévue pour Stripe Connect, volontairement fermée." aside={<Pill>Fermé</Pill>} /></li>
                 </ul>
               </section>
+              <form className="space-y-5" onSubmit={(e) => { e.preventDefault(); saveCv.mutate(new FormData(e.currentTarget)); }}>
+                <h2 className="text-xl font-extrabold">Générateur de CV</h2>
+                <p className="text-sm text-muted-foreground">Gratuit pour les visiteurs, mais chaque rédaction par IA utilise vos crédits Lovable. {cvUsed.data === undefined ? "" : `${cvUsed.data} rédaction${cvUsed.data > 1 ? "s" : ""} sur les 30 derniers jours.`}</p>
+                <Field label="Rédactions par IA autorisées par mois, pour tout le site" hint="0 ferme la rédaction par IA. Le formulaire et le PDF restent disponibles.">{(id) => <Input id={id} name="cv_ai_monthly_limit" type="number" required min={0} max={100000} step={1} className="max-w-40" defaultValue={s["cv_ai_monthly_limit"]} />}</Field>
+                <Button type="submit" disabled={saveCv.isPending}>Enregistrer la limite</Button>
+              </form>
               <form className="space-y-5" onSubmit={(e) => { e.preventDefault(); save.mutate(new FormData(e.currentTarget)); }}>
                 <h2 className="text-xl font-extrabold">Informations légales</h2>
                 <Notice tone="warning">Ces informations sont publiées sur les pages légales. Faites valider les textes, la TVA et la facturation pour chaque pays avant d’ouvrir les ventes.</Notice>

@@ -8,6 +8,7 @@ const COLS = [
     links: [
       { to: "/catalogue", label: "Catalogue" },
       { to: "/categories", label: "Catégories" },
+      { to: "/generateur-cv", label: "Générateur de CV gratuit" },
       { to: "/guides", label: "Guides" },
       { to: "/vendre", label: "Devenir vendeur" },
     ],
