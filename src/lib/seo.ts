@@ -32,7 +32,8 @@ export function pageHead(
       ? {
           scripts: opts.jsonLd.map((obj) => ({
             type: "application/ld+json",
-            children: JSON.stringify(obj),
+            // « < » échappé : un texte d'article ne peut pas refermer la balise script.
+            children: JSON.stringify(obj).replace(/</g, "\\u003c"),
           })),
         }
       : {}),

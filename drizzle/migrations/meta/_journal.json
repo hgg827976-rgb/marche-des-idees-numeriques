@@ -29,6 +29,13 @@
       "when": 1798643144276,
       "tag": "0003_studio_ia_guides_and_history",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798644174799,
+      "tag": "0004_studio_ia_verrou_et_reprise",
+      "breakpoints": true
     }
   ]
 }

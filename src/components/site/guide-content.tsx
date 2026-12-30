@@ -1,11 +1,11 @@
 import { Link } from "@tanstack/react-router";
-import type { FaqItem, InternalLinkItem } from "@/lib/ai-studio.types";
+import { type FaqItem, type InternalLinkItem, isInternalPath } from "@/lib/ai-studio.types";
 import { formatDate } from "@/lib/format";
 
 type Block =
   | { type: "h2"; text: string }
   | { type: "h3"; text: string }
-  | { type: "ul"; items: string[] }
+  | { type: "ul" | "ol"; items: string[] }
   | { type: "p"; text: string };
 
 function parseBody(body: string): Block[] {
@@ -13,6 +13,7 @@ function parseBody(body: string): Block[] {
   const lines = body.replace(/\r\n/g, "\n").split("\n");
   let para: string[] = [];
   let list: string[] = [];
+  let listType: "ul" | "ol" = "ul";
 
   const flushPara = () => {
     if (para.length > 0) {
@@ -22,7 +23,7 @@ function parseBody(body: string): Block[] {
   };
   const flushList = () => {
     if (list.length > 0) {
-      blocks.push({ type: "ul", items: list });
+      blocks.push({ type: listType, items: list });
       list = [];
     }
   };
@@ -48,7 +49,13 @@ function parseBody(body: string): Block[] {
       blocks.push({ type: "h2", text: line.slice(2).trim() });
     } else if (/^[-*•]\s+/.test(line)) {
       flushPara();
+      if (listType !== "ul") flushList();
+      listType = "ul";
       list.push(line.replace(/^[-*•]\s+/, "").trim());
+    } else if (/^\d{1,2}\.\s+/.test(line) && (list.length === 0 ? line.startsWith("1.") : listType === "ol")) {
+      flushPara();
+      listType = "ol";
+      list.push(line.replace(/^\d{1,2}\.\s+/, "").trim());
     } else {
       flushList();
       para.push(raw.trimEnd());
@@ -58,6 +65,10 @@ function parseBody(body: string): Block[] {
   flushList();
   return blocks;
 }
+
+/** Met en gras **les mots balisés** sans interpréter d'autre HTML. */
+const inline = (text: string) =>
+  text.split(/\*\*([^*\n]+)\*\*/g).map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part));
 
 export function isSafeImageUrl(url: string): boolean {
   return /^https:\/\/[^\s]+$/i.test(url.trim());
@@ -86,7 +97,7 @@ export function GuideArticleView({
 }) {
   const blocks = parseBody(body);
   const safeCover = coverImageUrl && isSafeImageUrl(coverImageUrl) ? coverImageUrl.trim() : "";
-  const safeLinks = (internalLinks ?? []).filter((l) => l.path.startsWith("/"));
+  const safeLinks = (internalLinks ?? []).filter((l) => isInternalPath(l.path));
 
   return (
     <article className="min-w-0">
@@ -105,16 +116,17 @@ export function GuideArticleView({
 
       <div className="mt-8 space-y-4 text-base leading-relaxed sm:text-lg">
         {blocks.map((b, i) => {
-          if (b.type === "h2") return <h2 key={i} className="pt-4 text-2xl font-bold text-foreground">{b.text}</h2>;
-          if (b.type === "h3") return <h3 key={i} className="pt-2 text-xl font-bold text-foreground">{b.text}</h3>;
-          if (b.type === "ul") {
+          if (b.type === "h2") return <h2 key={i} className="pt-4 text-2xl font-bold text-foreground">{inline(b.text)}</h2>;
+          if (b.type === "h3") return <h3 key={i} className="pt-2 text-xl font-bold text-foreground">{inline(b.text)}</h3>;
+          if ("items" in b) {
+            const List = b.type;
             return (
-              <ul key={i} className="list-disc space-y-1.5 pl-6">
-                {b.items.map((item, j) => <li key={j}>{item}</li>)}
-              </ul>
+              <List key={i} className={`${b.type === "ol" ? "list-decimal" : "list-disc"} space-y-1.5 pl-6`}>
+                {b.items.map((item, j) => <li key={j}>{inline(item)}</li>)}
+              </List>
             );
           }
-          return <p key={i} className="whitespace-pre-line">{b.text}</p>;
+          return <p key={i} className="whitespace-pre-line">{inline(b.text)}</p>;
         })}
       </div>
 

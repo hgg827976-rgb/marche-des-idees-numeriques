@@ -7,8 +7,6 @@ import {
   generateArticleInputSchema,
 } from "./ai-studio.types";
 
-const RUNNING_LOCK_WINDOW_MS = 2 * 60 * 1000;
-
 export const getAiStudioStatus = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
@@ -51,36 +49,6 @@ export const generateAiArticle = createServerFn({ method: "POST" })
     const role = await checkAdmin();
     if (role.error || role.data !== true) throw new Error("Accès réservé aux administrateurs.");
 
-    const lockSince = new Date(Date.now() - RUNNING_LOCK_WINDOW_MS).toISOString();
-    const { count: runningCount } = await context.supabase
-      .from("ai_generations")
-      .select("id", { count: "exact", head: true })
-      .eq("status", "running")
-      .gte("created_at", lockSince);
-    if ((runningCount ?? 0) > 0) {
-      return {
-        ok: false,
-        data: null,
-        status: "busy" as const,
-        httpStatus: 429,
-        error: "Une génération IA est déjà en cours. Patientez quelques secondes avant de relancer.",
-        generationId: null as string | null,
-      };
-    }
-
-    const { data: runRow } = await context.supabase
-      .from("ai_generations")
-      .insert({
-        actor_id: context.userId,
-        provider: data.provider,
-        model: data.model,
-        action: "generate",
-        topic: data.topic,
-        status: "running",
-      })
-      .select("id")
-      .single();
-
     const [cats, prods] = await Promise.all([
       context.supabase.from("categories").select("slug, name").eq("is_active", true).order("sort_order").limit(20),
       context.supabase
@@ -88,28 +56,21 @@ export const generateAiArticle = createServerFn({ method: "POST" })
         .select("slug, title, is_demo")
         .eq("status", "approved")
         .order("published_at", { ascending: false })
-        .limit(12),
+        .limit(100),
     ]);
 
-    const { generateArticleWithProvider } = await import("./ai-studio.server");
-    const result = await generateArticleWithProvider(checkAdmin, data, {
-      categories: cats.data ?? [],
-      products: (prods.data ?? []).map((p) => ({ slug: p.slug, title: p.title, isDemo: p.is_demo })),
-    });
+    if (cats.error || prods.error) throw new Error("Le catalogue est momentanément indisponible.");
 
-    if (runRow?.id) {
-      await context.supabase
-        .from("ai_generations")
-        .update({
-          status: result.ok ? "completed" : result.status === "quota_exceeded" ? "quota_exceeded" : "error",
-          http_status: result.httpStatus,
-          error_message: result.error,
-          completed_at: new Date().toISOString(),
-        })
-        .eq("id", runRow.id);
-    }
-
-    return { ...result, generationId: runRow?.id ?? null };
+    const { generateArticleWithProvider, withGenerationLog } = await import("./ai-studio.server");
+    return withGenerationLog(
+      context.supabase,
+      { actor_id: context.userId, provider: data.provider, model: data.model, action: "generate", topic: data.topic, input: data },
+      () =>
+        generateArticleWithProvider(checkAdmin, data, {
+          categories: cats.data,
+          products: prods.data.map((p) => ({ slug: p.slug, title: p.title, isDemo: p.is_demo })),
+        }),
+    );
   });
 
 export const runAiEditAction = createServerFn({ method: "POST" })
@@ -122,50 +83,17 @@ export const runAiEditAction = createServerFn({ method: "POST" })
     const role = await checkAdmin();
     if (role.error || role.data !== true) throw new Error("Accès réservé aux administrateurs.");
 
-    const lockSince = new Date(Date.now() - RUNNING_LOCK_WINDOW_MS).toISOString();
-    const { count: runningCount } = await context.supabase
-      .from("ai_generations")
-      .select("id", { count: "exact", head: true })
-      .eq("status", "running")
-      .gte("created_at", lockSince);
-    if ((runningCount ?? 0) > 0) {
-      return {
-        ok: false,
-        data: null,
-        status: "busy" as const,
-        httpStatus: 429,
-        error: "Une opération IA est déjà en cours. Patientez quelques secondes.",
-      };
-    }
-
-    const { data: runRow } = await context.supabase
-      .from("ai_generations")
-      .insert({
+    const { runEditActionWithProvider, withGenerationLog } = await import("./ai-studio.server");
+    return withGenerationLog(
+      context.supabase,
+      {
         actor_id: context.userId,
         guide_id: data.guideId ?? null,
         provider: data.provider,
         model: data.model,
         action: data.action,
         topic: data.title || data.action,
-        status: "running",
-      })
-      .select("id")
-      .single();
-
-    const { runEditActionWithProvider } = await import("./ai-studio.server");
-    const result = await runEditActionWithProvider(checkAdmin, data);
-
-    if (runRow?.id) {
-      await context.supabase
-        .from("ai_generations")
-        .update({
-          status: result.ok ? "completed" : result.status === "quota_exceeded" ? "quota_exceeded" : "error",
-          http_status: result.httpStatus,
-          error_message: result.error,
-          completed_at: new Date().toISOString(),
-        })
-        .eq("id", runRow.id);
-    }
-
-    return result;
+      },
+      () => runEditActionWithProvider(checkAdmin, data),
+    );
   });

@@ -3,24 +3,40 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
-import { AiStudioEditor, readSavedDraftBackup } from "@/components/site/ai-studio-editor";
+import { AiStudioEditor, clearSavedDraftBackup, readSavedDraftBackup } from "@/components/site/ai-studio-editor";
+import { Confirm } from "@/components/site/confirm";
 import { AiStudioForm, type StudioRunState } from "@/components/site/ai-studio-form";
+import { isSafeImageUrl } from "@/components/site/guide-content";
 import { PagedList, Row } from "@/components/site/paged-list";
 import { Choice, Empty, Notice, PageTitle, Pill, QueryView, Stat } from "@/components/site/ui";
-import { usePaged } from "@/hooks/use-data";
+import { useAction, usePaged } from "@/hooks/use-data";
 import { supabase } from "@/integrations/supabase/client";
 import type { Json, Tables } from "@/integrations/supabase/types";
 import { generateAiArticle, getAiStudioStatus, runAiEditAction } from "@/lib/ai-studio.functions";
 import {
   GEMINI_MODELS,
   type AiEditAction,
+  DEFAULT_GEMINI_MODEL,
+  type GeminiModel,
   type GenerateArticleInput,
   type GuideDraftData,
+  generateArticleInputSchema,
+  isInternalPath,
   parseFaqJson,
   parseLinksJson,
 } from "@/lib/ai-studio.types";
-import { errorMessage, formatDate, slugify } from "@/lib/format";
+import { errorMessage, formatDate, formatDateTime, slugify, UserError } from "@/lib/format";
 
 type TabId = "generate" | "ai" | "drafts" | "published" | "history" | "settings";
 
@@ -29,8 +45,8 @@ const TABS: { id: TabId; label: string }[] = [
   { id: "ai", label: "Mes articles générés" },
   { id: "drafts", label: "Brouillons" },
   { id: "published", label: "Articles publiés" },
-  { id: "history", label: "Historique" },
-  { id: "settings", label: "Paramètres IA" },
+  { id: "history", label: "Historique des générations" },
+  { id: "settings", label: "Paramètres du fournisseur IA" },
 ];
 
 const EMPTY_DRAFT: GuideDraftData = {
@@ -84,7 +100,7 @@ export const Route = createFileRoute("/_authenticated/admin/studio-ia")({
 function StudioIaPage() {
   const qc = useQueryClient();
   const [tab, setTab] = useState<TabId>("generate");
-  const [model, setModel] = useState<string>(GEMINI_MODELS[0].value);
+  const [model, setModel] = useState<GeminiModel>(DEFAULT_GEMINI_MODEL);
   const [draft, setDraft] = useState<GuideDraftData | null>(null);
   const [runState, setRunState] = useState<StudioRunState>("idle");
   const [genError, setGenError] = useState<string | null>(null);
@@ -92,6 +108,12 @@ function StudioIaPage() {
   const [aiBusyAction, setAiBusyAction] = useState<AiEditAction | null>(null);
   const [savedNotice, setSavedNotice] = useState<string | null>(null);
   const [hasBackup, setHasBackup] = useState(false);
+  const [dirty, setDirty] = useState(false);
+  const [pending, setPending] = useState<(() => void) | null>(null);
+  const [formSeed, setFormSeed] = useState<{ key: number; input: GenerateArticleInput | null }>({ key: 0, input: null });
+
+  /** Demande confirmation avant de remplacer un article aux modifications non enregistrées. */
+  const guard = (run: () => void) => (dirty ? setPending(() => run) : run());
 
   const fetchStatus = useServerFn(getAiStudioStatus);
   const callGenerate = useServerFn(generateAiArticle);
@@ -118,7 +140,7 @@ function StudioIaPage() {
     },
   });
 
-  const keyConfigured = statusQuery.data?.providers.find((p) => p.id === "gemini")?.configured ?? false;
+  const keyConfigured = statusQuery.data?.providers.find((p) => p.id === "gemini")?.configured ?? true;
   const categories = catalogQuery.data?.categories ?? [];
   const products = catalogQuery.data?.products ?? [];
   const linkOptions = [
@@ -137,15 +159,16 @@ function StudioIaPage() {
       setGenError(null);
       setSavedNotice(null);
     },
-    onSuccess: (res) => {
+    onSuccess: (res, input) => {
       void qc.invalidateQueries({ queryKey: ["admin", "ai-studio"] });
       if (!res.ok || !res.data) {
-        setRunState(res.status === "quota_exceeded" ? "quota_exceeded" : res.status === "missing_key" ? "missing_key" : "error");
+        setRunState(res.status === "quota_exceeded" || res.status === "missing_key" || res.status === "invalid_key" ? res.status : "error");
         setGenError(res.error ?? "La génération n’a pas abouti.");
         return;
       }
       const g = res.data;
       setRunState("done");
+      setDirty(true);
       setDraft({
         title: g.title,
         slug: slugify(g.slug || g.title),
@@ -163,7 +186,7 @@ function StudioIaPage() {
         publishedAt: null,
         aiGenerated: true,
         aiProvider: "gemini",
-        aiModel: model,
+        aiModel: input.model,
       });
       toast.success("Article généré. Relisez-le et enregistrez-le en brouillon.");
     },
@@ -175,6 +198,8 @@ function StudioIaPage() {
 
   const saveMut = useMutation({
     mutationFn: async ({ nextDraft, forcePublish }: { nextDraft: GuideDraftData; forcePublish?: boolean }) => {
+      const cover = nextDraft.coverImageUrl.trim();
+      if (cover && !isSafeImageUrl(cover)) throw new UserError("L’image de couverture doit être une adresse https:// valide.");
       const isPublished = forcePublish ?? nextDraft.isPublished;
       const payload = {
         title: nextDraft.title.trim(),
@@ -185,10 +210,10 @@ function StudioIaPage() {
         meta_description: nextDraft.metaDescription.trim(),
         primary_keyword: nextDraft.primaryKeyword.trim(),
         secondary_keywords: nextDraft.secondaryKeywords.slice(0, 5),
-        cover_image_url: nextDraft.coverImageUrl.trim(),
+        cover_image_url: cover,
         cover_image_alt: nextDraft.coverImageAlt.trim(),
         faq: nextDraft.faq.filter((f) => f.question.trim() && f.answer.trim()) as unknown as Json[],
-        internal_links: nextDraft.internalLinks.filter((l) => l.path.startsWith("/")) as unknown as Json[],
+        internal_links: nextDraft.internalLinks.filter((l) => isInternalPath(l.path)) as unknown as Json[],
         is_published: isPublished,
         published_at: isPublished ? (nextDraft.publishedAt ?? new Date().toISOString()) : nextDraft.publishedAt,
         ai_generated: nextDraft.aiGenerated,
@@ -198,17 +223,23 @@ function StudioIaPage() {
       const res = nextDraft.id
         ? await supabase.from("guides").update(payload).eq("id", nextDraft.id).select("*").single()
         : await supabase.from("guides").insert(payload).select("*").single();
+      if (res.error?.code === "23505") throw new UserError("Cette adresse (slug) est déjà utilisée par un autre article. Modifiez-la puis réessayez.");
       if (res.error) throw res.error;
       return rowToDraft(res.data);
     },
     onSuccess: async (saved, vars) => {
       setDraft(saved);
+      setDirty(false);
+      setHasBackup(false);
+      clearSavedDraftBackup();
       const msg =
         vars.forcePublish === true
           ? "Article publié sur /guides"
           : vars.forcePublish === false
             ? "Article dépublié (remis en brouillon)"
-            : "Brouillon enregistré";
+            : saved.isPublished
+              ? "Modifications enregistrées"
+              : "Brouillon enregistré";
       setSavedNotice(msg);
       toast.success(msg);
       await qc.invalidateQueries({ queryKey: ["admin", "guides"] });
@@ -253,6 +284,7 @@ function StudioIaPage() {
             }
           : prev,
       );
+      setDirty(true);
       setSavedNotice("Modification IA appliquée (non enregistrée)");
       toast.success("Action IA appliquée. Pensez à enregistrer.");
     } catch (e) {
@@ -263,11 +295,33 @@ function StudioIaPage() {
   }
 
   function openGuideInEditor(g: Tables<"guides">) {
-    setDraft(rowToDraft(g));
-    setSavedNotice(null);
-    setAiEditError(null);
-    setTab("generate");
+    guard(() => {
+      setDraft(rowToDraft(g));
+      setDirty(false);
+      setSavedNotice(null);
+      setAiEditError(null);
+      setTab("generate");
+    });
   }
+
+  async function retry(h: HistoryRow) {
+    if (h.guide_id) {
+      const { data, error } = await supabase.from("guides").select("*").eq("id", h.guide_id).maybeSingle();
+      if (error || !data) toast.error("Cet article n’est plus disponible.");
+      else openGuideInEditor(data);
+      return;
+    }
+    const saved = generateArticleInputSchema.omit({ model: true }).safeParse(h.input);
+    const blank = generateArticleInputSchema.safeParse({ topic: h.topic, primaryKeyword: h.topic.slice(0, 100), audience: "Indépendants et petites entreprises" });
+    const input = saved.success ? { ...saved.data, model } : blank.success ? { ...blank.data, primaryKeyword: "" } : null;
+    setFormSeed((s) => ({ key: s.key + 1, input }));
+    setRunState("idle");
+    setGenError(null);
+    setTab("generate");
+    toast.info("Réglages repris : vérifiez-les puis lancez la génération.");
+  }
+
+  const locked = generateMut.isPending || saveMut.isPending || aiBusyAction !== null;
 
   return (
     <div className="space-y-6">
@@ -275,7 +329,7 @@ function StudioIaPage() {
         title="Studio IA"
         intro="Générez, modifiez, prévisualisez et publiez manuellement des articles SEO dans le CMS Guides existant."
         action={
-          <Button type="button" variant="outline" onClick={() => { setDraft(EMPTY_DRAFT); setTab("generate"); }}>
+          <Button type="button" variant="outline" disabled={locked} onClick={() => guard(() => { setDraft(EMPTY_DRAFT); setDirty(false); setSavedNotice(null); setTab("generate"); })}>
             Nouvel article vierge
           </Button>
         }
@@ -298,8 +352,8 @@ function StudioIaPage() {
         ))}
       </div>
 
-      {tab === "generate" && (
-        <div className="space-y-6">
+      {/* Reste monté : changer d’onglet ne vide pas le formulaire. */}
+        <div className="space-y-6" hidden={tab !== "generate"}>
           {hasBackup && !draft && (
             <Notice tone="info">
               Un brouillon local non enregistré a été retrouvé.{" "}
@@ -308,7 +362,10 @@ function StudioIaPage() {
                 className="font-semibold text-primary underline"
                 onClick={() => {
                   const b = readSavedDraftBackup();
-                  if (b) setDraft(b);
+                  if (b) {
+                    setDraft({ ...EMPTY_DRAFT, ...b });
+                    setDirty(true);
+                  }
                 }}
               >
                 Restaurer dans l’éditeur
@@ -316,18 +373,20 @@ function StudioIaPage() {
             </Notice>
           )}
           <AiStudioForm
+            key={formSeed.key}
+            initial={formSeed.input}
             model={model}
             keyConfigured={keyConfigured}
             categories={categories}
             products={products}
             runState={runState}
             errorText={genError}
-            onSubmit={(input) => generateMut.mutate(input)}
+            onSubmit={(input) => { if (!locked) guard(() => generateMut.mutate(input)); }}
           />
           {draft && (
             <AiStudioEditor
               draft={draft}
-              onChange={(next) => { setDraft(next); setSavedNotice(null); }}
+              onChange={(next) => { setDraft(next); setDirty(true); setSavedNotice(null); }}
               onSave={() => saveMut.mutate({ nextDraft: draft })}
               onTogglePublish={(pub) => saveMut.mutate({ nextDraft: draft, forcePublish: pub })}
               onAiAction={(a) => void handleAiAction(a)}
@@ -336,15 +395,22 @@ function StudioIaPage() {
               aiError={aiEditError}
               savedNotice={savedNotice}
               linkOptions={linkOptions}
+              dirty={dirty}
+              locked={locked}
             />
           )}
         </div>
-      )}
 
       {tab === "ai" && <GuidesTab filter="ai" onOpen={openGuideInEditor} />}
       {tab === "drafts" && <GuidesTab filter="drafts" onOpen={openGuideInEditor} />}
-      {tab === "published" && <GuidesTab filter="published" onOpen={openGuideInEditor} />}
-      {tab === "history" && <HistoryTab />}
+      {tab === "published" && (
+        <GuidesTab
+          filter="published"
+          onOpen={openGuideInEditor}
+          onUnpublished={(id) => setDraft((d) => (d?.id === id ? { ...d, isPublished: false } : d))}
+        />
+      )}
+      {tab === "history" && <HistoryTab onRetry={(h) => void retry(h)} />}
       {tab === "settings" && (
         <QueryView query={statusQuery}>
           {(s) => {
@@ -354,7 +420,7 @@ function StudioIaPage() {
                 <div className="grid gap-6 sm:grid-cols-3">
                   <Stat label="Générations enregistrées" value={s.totalGenerations} />
                   <Stat label="Erreurs / quotas" value={s.errorCount} />
-                  <Stat label="Dernière génération" value={s.lastGeneration ? formatDate(s.lastGeneration.created_at) : "Aucune"} />
+                  <Stat label="Dernière génération" value={s.lastGeneration ? formatDateTime(s.lastGeneration.created_at) : "Aucune"} />
                 </div>
                 <div className="space-y-4 rounded-lg border bg-card p-5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
@@ -363,15 +429,16 @@ function StudioIaPage() {
                       <p className="text-sm text-muted-foreground">Fournisseur prioritaire — architecture extensible à d’autres fournisseurs gratuits.</p>
                     </div>
                     <Pill tone={gemini?.configured ? "success" : "warning"}>
-                      {gemini?.configured ? "Clé GEMINI_API_KEY active" : "Clé GEMINI_API_KEY absente"}
+                      {gemini?.configured ? "Clé GEMINI_API_KEY enregistrée" : "Clé GEMINI_API_KEY absente"}
                     </Pill>
                   </div>
                   <div className="max-w-sm">
-                    <Choice label="Modèle Gemini" value={model} onChange={setModel} options={GEMINI_MODELS} />
+                    <Choice label="Modèle Gemini" value={model} onChange={(v) => setModel(v as GeminiModel)} options={GEMINI_MODELS} />
                   </div>
                   <Notice tone="info">
                     <p>{gemini?.freeTierNote}</p>
                     <p className="mt-1">Les quotas exacts ne sont pas renvoyés par l’API : aucune consommation estimée n’est affichée comme donnée réelle. En cas d’erreur 429, aucun basculement vers une offre payante n’est effectué.</p>
+                    <p className="mt-1">Au niveau gratuit, Google peut utiliser les textes envoyés pour améliorer ses produits : n’y mettez aucune donnée personnelle ou confidentielle.</p>
                   </Notice>
                   {!gemini?.configured && (
                     <div className="rounded-md bg-secondary p-4 text-sm">
@@ -389,11 +456,39 @@ function StudioIaPage() {
           }}
         </QueryView>
       )}
+
+      <AlertDialog open={pending !== null} onOpenChange={(open) => { if (!open) setPending(null); }}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Remplacer l’article en cours ?</AlertDialogTitle>
+            <AlertDialogDescription>
+              L’éditeur contient des modifications non enregistrées. Enregistrez-les d’abord si vous voulez les garder.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Annuler</AlertDialogCancel>
+            <AlertDialogAction onClick={() => pending?.()}>Remplacer</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }
 
-function GuidesTab({ filter, onOpen }: { filter: "ai" | "drafts" | "published"; onOpen: (g: Tables<"guides">) => void }) {
+function GuidesTab({
+  filter,
+  onOpen,
+  onUnpublished,
+}: {
+  filter: "ai" | "drafts" | "published";
+  onOpen: (g: Tables<"guides">) => void;
+  onUnpublished?: (id: string) => void;
+}) {
+  const unpublish = useAction(async (id: string) => {
+    const res = await supabase.from("guides").update({ is_published: false }).eq("id", id);
+    if (!res.error) onUnpublished?.(id);
+    return res;
+  }, "Article dépublié (remis en brouillon)");
   const list = usePaged(["admin", "ai-studio", "guides", filter], (a, b) => {
     let q = supabase.from("guides").select("*", { count: "exact" });
     if (filter === "ai") q = q.eq("ai_generated", true);
@@ -427,6 +522,15 @@ function GuidesTab({ filter, onOpen }: { filter: "ai" | "drafts" | "published"; 
                   <Link to="/guides/$slug" params={{ slug: g.slug }}>Voir</Link>
                 </Button>
               )}
+              {filter === "published" && (
+                <Confirm
+                  title="Dépublier cet article ?"
+                  text="L’article ne sera plus visible sur /guides mais restera conservé en brouillon."
+                  action="Dépublier"
+                  onConfirm={() => unpublish.mutate(g.id)}
+                  trigger={<Button type="button" size="sm" variant="outline" disabled={unpublish.isPending}>Dépublier</Button>}
+                />
+              )}
             </div>
           }
         />
@@ -435,11 +539,26 @@ function GuidesTab({ filter, onOpen }: { filter: "ai" | "drafts" | "published"; 
   );
 }
 
-function HistoryTab() {
+type HistoryRow = Pick<
+  Tables<"ai_generations">,
+  "id" | "provider" | "model" | "action" | "topic" | "status" | "http_status" | "error_message" | "created_at" | "guide_id" | "input"
+>;
+
+const ACTION_LABELS: Record<string, string> = {
+  generate: "Génération d’article",
+  proofread: "Correction",
+  rephrase: "Reformulation",
+  shorten: "Raccourcissement",
+  expand: "Développement",
+  regenerate_faq: "Nouvelle FAQ",
+  improve_seo: "Amélioration SEO",
+};
+
+function HistoryTab({ onRetry }: { onRetry: (h: HistoryRow) => void }) {
   const list = usePaged(["admin", "ai-studio", "history"], (a, b) =>
     supabase
       .from("ai_generations")
-      .select("id, provider, model, action, topic, status, http_status, error_message, created_at", { count: "exact" })
+      .select("id, provider, model, action, topic, status, http_status, error_message, created_at, guide_id, input", { count: "exact" })
       .order("created_at", { ascending: false })
       .order("id")
       .range(a, b),
@@ -453,8 +572,19 @@ function HistoryTab() {
       {(h) => (
         <Row
           main={<span>{h.topic || h.action}</span>}
-          sub={`${formatDate(h.created_at)} · ${h.provider} (${h.model}) · ${h.action}${h.error_message ? ` — ${h.error_message}` : ""}`}
-          aside={<Pill tone={toneOf(h.status)}>{labelOf(h.status)}</Pill>}
+          sub={`${formatDateTime(h.created_at)} · Google Gemini (${h.model}) · ${ACTION_LABELS[h.action] ?? h.action}${h.http_status ? ` · HTTP ${h.http_status}` : ""}${h.error_message ? ` — ${h.error_message}` : ""}`}
+          aside={
+            <>
+              <Pill tone={toneOf(h.status)}>{labelOf(h.status)}</Pill>
+              {h.guide_id ? (
+                <Button type="button" size="sm" variant="outline" onClick={() => onRetry(h)}>Ouvrir l’article</Button>
+              ) : (
+                h.action === "generate" && h.status !== "running" && (
+                  <Button type="button" size="sm" variant="outline" onClick={() => onRetry(h)}>Réessayer</Button>
+                )
+              )}
+            </>
+          }
         />
       )}
     </PagedList>

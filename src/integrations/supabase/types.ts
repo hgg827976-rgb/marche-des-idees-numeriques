@@ -24,6 +24,7 @@ export type Database = {
           guide_id: string | null
           http_status: number | null
           id: string
+          input: Json | null
           model: string
           provider: string
           status: string
@@ -39,6 +40,7 @@ export type Database = {
           guide_id?: string | null
           http_status?: number | null
           id?: string
+          input?: Json | null
           model: string
           provider: string
           status: string
@@ -53,6 +55,7 @@ export type Database = {
           guide_id?: string | null
           http_status?: number | null
           id?: string
+          input?: Json | null
           model?: string
           provider?: string
           status?: string

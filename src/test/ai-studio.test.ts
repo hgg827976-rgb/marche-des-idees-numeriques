@@ -1,9 +1,10 @@
 import { afterEach, describe, expect, it } from "vitest";
 import {
   generateArticleWithProvider,
+  missingParts,
   runEditActionWithProvider,
 } from "../lib/ai-studio.server";
-import type { GenerateArticleInput } from "../lib/ai-studio.types";
+import { aiEditInputSchema, generateArticleInputSchema, isInternalPath, type GenerateArticleInput } from "../lib/ai-studio.types";
 
 const allowAdmin = async () => ({ data: true, error: null });
 const denyAdmin = async () => ({ data: false, error: null });
@@ -11,7 +12,7 @@ const failAdmin = async () => ({ data: null, error: new Error("db error") });
 
 const sampleInput: GenerateArticleInput = {
   provider: "gemini",
-  model: "gemini-2.5-flash",
+  model: "gemini-3.5-flash-lite",
   topic: "Choisir des templates professionnels pour indépendants",
   primaryKeyword: "templates professionnels",
   secondaryKeywords: ["indépendants", "Belgique", "productivité"],
@@ -37,7 +38,19 @@ const validArticleJson = {
   secondaryKeywords: ["indépendants", "Belgique", "productivité", "documents", "modèles"],
   metaTitle: "Templates professionnels : guide pratique pour indépendants",
   metaDescription: "Méthode claire pour choisir des templates professionnels adaptés aux indépendants en Belgique, France, Luxembourg et Suisse.",
-  body: "## Pourquoi standardiser ses documents\n\nUn bon modèle évite de repartir de zéro à chaque devis ou compte rendu et améliore la cohérence.\n\n### Conseils pratiques\n\n- Vérifiez le format du fichier.\n- Testez la personnalisation.\n\n## Erreurs à éviter\n\nNe multipliez pas les outils incompatibles.\n\n## Conclusion\n\nExplorez le catalogue DigitalMarket pour trouver les ressources adaptées à votre activité.",
+  body: [
+    "Une introduction qui pose le sujet.",
+    "## Pourquoi standardiser ses documents",
+    "mot ".repeat(400).trim(),
+    "### Conseils pratiques",
+    "- Vérifiez le format du fichier.\n- Testez la personnalisation.",
+    "## Exemples concrets",
+    "mot ".repeat(400).trim(),
+    "## Erreurs à éviter",
+    "Ne multipliez pas les outils incompatibles.",
+    "## Conclusion",
+    "Explorez le catalogue DigitalMarket.",
+  ].join("\n\n"),
   faq: [
     { question: "Quel format de template choisir ?", answer: "Choisissez un format compatible avec vos outils actuels." },
     { question: "Peut-on adapter un template à sa marque ?", answer: "Oui, adaptez les couleurs, la typographie et vos mentions." },
@@ -48,6 +61,8 @@ const validArticleJson = {
   internalLinks: [
     { label: "Voir les templates", path: "/categories/templates" },
     { label: "Lien externe interdit", path: "https://evil.example/x" },
+    { label: "Lien externe déguisé", path: "//evil.example/x" },
+    { label: "Page inventée", path: "/produit/inexistant" },
   ],
   coverImageAlt: "Bureau minimaliste avec ordinateur affichant des modèles de documents professionnels",
 };
@@ -76,7 +91,7 @@ describe("Studio IA server rules", () => {
     await expect(
       runEditActionWithProvider(failAdmin, {
         provider: "gemini",
-        model: "gemini-2.5-flash",
+        model: "gemini-3.5-flash-lite",
         action: "proofread",
         title: "Test",
         primaryKeyword: "test",
@@ -113,7 +128,7 @@ describe("Studio IA server rules", () => {
     const respond = (reason: string) => async () =>
       new Response(JSON.stringify({ error: { code: 400, details: [{ reason }, { locale: "en-US" }] } }), { status: 400 });
     const badKey = await generateArticleWithProvider(allowAdmin, sampleInput, sampleCatalog, respond("API_KEY_INVALID"));
-    expect(badKey.ok).toBe(false);
+    expect(badKey.status).toBe("invalid_key");
     expect(badKey.error).toContain("Clé Gemini invalide");
     const badModel = await generateArticleWithProvider(allowAdmin, sampleInput, sampleCatalog, respond("OTHER"));
     expect(badModel.error).toContain("modèle");
@@ -164,7 +179,7 @@ describe("Studio IA server rules", () => {
       allowAdmin,
       {
         provider: "gemini",
-        model: "gemini-2.5-flash",
+        model: "gemini-3.5-flash-lite",
         action: "regenerate_faq",
         title: "Templates",
         primaryKeyword: "templates",
@@ -181,5 +196,64 @@ describe("Studio IA server rules", () => {
     );
     expect(res.ok).toBe(true);
     expect(res.data?.faq).toHaveLength(5);
+  });
+
+  const reply = (article: unknown, finishReason = "STOP") =>
+    new Response(JSON.stringify({ candidates: [{ finishReason, content: { parts: [{ text: JSON.stringify(article) }] } }] }));
+
+  it("redemande une seule fois un article incomplet, puis l'accepte", async () => {
+    process.env["GEMINI_API_KEY"] = "AIzaTestKey";
+    const answers = [{ ...validArticleJson, faq: validArticleJson.faq.slice(0, 4) }, validArticleJson];
+    let calls = 0;
+    const res = await generateArticleWithProvider(allowAdmin, sampleInput, sampleCatalog, async () => reply(answers[calls++]));
+    expect(calls).toBe(2);
+    expect(res.ok).toBe(true);
+  });
+
+  it("refuse un article toujours incomplet et dit ce qui manque", async () => {
+    process.env["GEMINI_API_KEY"] = "AIzaTestKey";
+    let calls = 0;
+    const noConclusion = { ...validArticleJson, body: validArticleJson.body.replace("## Conclusion", "## Suite") };
+    const res = await generateArticleWithProvider(allowAdmin, sampleInput, sampleCatalog, async () => {
+      calls++;
+      return reply(noConclusion);
+    });
+    expect(calls).toBe(2);
+    expect(res.data).toBeNull();
+    expect(res.error).toContain("conclusion");
+  });
+
+  it("raccourcit un meta title trop long au lieu de perdre l'article", async () => {
+    process.env["GEMINI_API_KEY"] = "AIzaTestKey";
+    const res = await generateArticleWithProvider(allowAdmin, sampleInput, sampleCatalog, async () =>
+      reply({ ...validArticleJson, metaTitle: "Templates professionnels ".repeat(6) }),
+    );
+    expect(res.ok).toBe(true);
+    expect(res.data?.metaTitle.length).toBeLessThanOrEqual(75);
+  });
+
+  it("refuse une réponse coupée et une action IA sans résultat utile", async () => {
+    process.env["GEMINI_API_KEY"] = "AIzaTestKey";
+    const cut = await generateArticleWithProvider(allowAdmin, sampleInput, sampleCatalog, async () => reply(validArticleJson, "MAX_TOKENS"));
+    expect(cut.error).toContain("coupée");
+    const edit = aiEditInputSchema.parse({ action: "regenerate_faq", title: "T", text: "Un texte de test suffisamment long." });
+    const useless = await runEditActionWithProvider(allowAdmin, edit, async () => reply({ text: "Pas de FAQ" }));
+    expect(useless.ok).toBe(false);
+  });
+
+  it("signale un délai dépassé", async () => {
+    process.env["GEMINI_API_KEY"] = "AIzaTestKey";
+    const res = await generateArticleWithProvider(allowAdmin, sampleInput, sampleCatalog, async () => {
+      throw new DOMException("timeout", "TimeoutError");
+    });
+    expect(res.error).toContain("trop de temps");
+  });
+
+  it("n'accepte que les modèles du niveau gratuit et les chemins internes", () => {
+    expect(generateArticleInputSchema.safeParse({ ...sampleInput, model: "gemini-4-carbon" }).success).toBe(false);
+    expect(generateArticleInputSchema.safeParse(sampleInput).success).toBe(true);
+    expect(isInternalPath("/catalogue")).toBe(true);
+    expect(isInternalPath("//evil.example")).toBe(false);
+    expect(missingParts(validArticleJson, "long")).toContain("texte trop court");
   });
 });

@@ -7,10 +7,11 @@ import {
   AI_LENGTHS,
   AI_OBJECTIVES,
   AI_TONES,
+  type GeminiModel,
   type GenerateArticleInput,
 } from "@/lib/ai-studio.types";
 
-export type StudioRunState = "idle" | "generating" | "done" | "error" | "quota_exceeded" | "missing_key";
+export type StudioRunState = "idle" | "generating" | "done" | "error" | "quota_exceeded" | "missing_key" | "invalid_key";
 
 const STATE_META: Record<StudioRunState, { label: string; tone: "neutral" | "info" | "success" | "warning" | "danger" }> = {
   idle: { label: "En attente", tone: "neutral" },
@@ -19,6 +20,7 @@ const STATE_META: Record<StudioRunState, { label: string; tone: "neutral" | "inf
   error: { label: "Erreur", tone: "danger" },
   quota_exceeded: { label: "Quota épuisé", tone: "warning" },
   missing_key: { label: "Clé API absente", tone: "warning" },
+  invalid_key: { label: "Clé API invalide", tone: "danger" },
 };
 
 export function AiStudioForm({
@@ -28,25 +30,27 @@ export function AiStudioForm({
   products,
   runState,
   errorText,
+  initial,
   onSubmit,
 }: {
-  model: string;
+  model: GeminiModel;
   keyConfigured: boolean;
   categories: { slug: string; name: string }[];
   products: { slug: string; title: string }[];
   runState: StudioRunState;
   errorText: string | null;
+  initial: GenerateArticleInput | null;
   onSubmit: (input: GenerateArticleInput) => void;
 }) {
-  const [topic, setTopic] = useState("");
-  const [primaryKeyword, setPrimaryKeyword] = useState("");
-  const [secondaryRaw, setSecondaryRaw] = useState("");
-  const [categoryName, setCategoryName] = useState("__none__");
-  const [audience, setAudience] = useState("Indépendants et petites entreprises (Belgique, France, Luxembourg, Suisse)");
-  const [length, setLength] = useState<GenerateArticleInput["length"]>("medium");
-  const [tone, setTone] = useState<GenerateArticleInput["tone"]>("pedagogique");
-  const [objective, setObjective] = useState<GenerateArticleInput["objective"]>("informer");
-  const [productSlug, setProductSlug] = useState("__none__");
+  const [topic, setTopic] = useState(initial?.topic ?? "");
+  const [primaryKeyword, setPrimaryKeyword] = useState(initial?.primaryKeyword ?? "");
+  const [secondaryRaw, setSecondaryRaw] = useState(initial?.secondaryKeywords.join(", ") ?? "");
+  const [categoryName, setCategoryName] = useState(initial?.categoryName || "__none__");
+  const [audience, setAudience] = useState(initial?.audience ?? "Indépendants et petites entreprises (Belgique, France, Luxembourg, Suisse)");
+  const [length, setLength] = useState<GenerateArticleInput["length"]>(initial?.length ?? "medium");
+  const [tone, setTone] = useState<GenerateArticleInput["tone"]>(initial?.tone ?? "pedagogique");
+  const [objective, setObjective] = useState<GenerateArticleInput["objective"]>(initial?.objective ?? "informer");
+  const [productSlug, setProductSlug] = useState(initial?.featuredProductSlug || "__none__");
 
   const secondaryKeywords = secondaryRaw
     .split(",")
@@ -111,7 +115,7 @@ export function AiStudioForm({
         </Field>
 
         <Field label={`Mots-clés secondaires (${secondaryKeywords.length}/5)`} hint="Séparés par des virgules (5 maximum).">
-          {(id) => <Input id={id} maxLength={260} value={secondaryRaw} onChange={(e) => setSecondaryRaw(e.target.value)} placeholder="productivité, modèles, gain de temps" />}
+          {(id) => <Input id={id} maxLength={420} value={secondaryRaw} onChange={(e) => setSecondaryRaw(e.target.value)} placeholder="productivité, modèles, gain de temps" />}
         </Field>
 
         <Field label="Catégorie">

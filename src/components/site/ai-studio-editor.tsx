@@ -32,6 +32,8 @@ export function AiStudioEditor({
   aiError,
   savedNotice,
   linkOptions,
+  dirty,
+  locked,
 }: {
   draft: GuideDraftData;
   onChange: (next: GuideDraftData) => void;
@@ -43,17 +45,22 @@ export function AiStudioEditor({
   aiError: string | null;
   savedNotice: string | null;
   linkOptions: { label: string; path: string }[];
+  /** Modifications non enregistrées : seules celles-ci sont copiées sur l’appareil. */
+  dirty: boolean;
+  /** Une génération ou un enregistrement est en cours : la saisie serait écrasée. */
+  locked: boolean;
 }) {
   const [view, setView] = useState<"edit" | "desktop" | "mobile">("edit");
   const [selectedLink, setSelectedLink] = useState(linkOptions[0]?.path ?? "/catalogue");
 
   useEffect(() => {
+    if (!dirty) return;
     try {
       localStorage.setItem(AUTOSAVE_KEY, JSON.stringify(draft));
     } catch {
       // Ignorer si le stockage local est indisponible.
     }
-  }, [draft]);
+  }, [draft, dirty]);
 
   const patch = (p: Partial<GuideDraftData>) => onChange({ ...draft, ...p });
   const appendHeading = (prefix: "## " | "### ") =>
@@ -74,6 +81,7 @@ export function AiStudioEditor({
           <Pill tone={draft.isPublished ? "success" : "neutral"}>
             {draft.isPublished ? "Article publié" : draft.id ? "Brouillon enregistré" : "Nouveau brouillon"}
           </Pill>
+          {dirty && !savedNotice && <Pill tone="warning">Modifications non enregistrées</Pill>}
           {savedNotice && <Pill tone="info">{savedNotice}</Pill>}
         </div>
         <div className="flex flex-wrap gap-1.5" role="group" aria-label="Mode d’affichage">
@@ -106,7 +114,7 @@ export function AiStudioEditor({
           />
         </div>
       ) : (
-        <div className="space-y-5">
+        <fieldset disabled={locked} aria-label="Champs de l’article" className="min-w-0 space-y-5">
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="sm:col-span-2">
               <Field label="Titre principal (H1)">
@@ -132,15 +140,7 @@ export function AiStudioEditor({
             </Field>
             <Field label={`Mots-clés secondaires (${draft.secondaryKeywords.length}/5)`} hint="Séparés par des virgules.">
               {(id) => (
-                <Input
-                  id={id}
-                  value={draft.secondaryKeywords.join(", ")}
-                  onChange={(e) =>
-                    patch({
-                      secondaryKeywords: e.target.value.split(",").map((s) => s.trim()).filter(Boolean).slice(0, 5),
-                    })
-                  }
-                />
+                <KeywordsInput id={id} value={draft.secondaryKeywords} onChange={(secondaryKeywords) => patch({ secondaryKeywords })} />
               )}
             </Field>
             <div className="sm:col-span-2">
@@ -165,7 +165,7 @@ export function AiStudioEditor({
             <p className="text-xs font-semibold text-foreground">Actions IA sur l’article (votre texte est conservé si l’appel échoue)</p>
             <div className="flex flex-wrap gap-2">
               {EDIT_TOOLS.map((t) => (
-                <Button key={t.action} type="button" size="sm" variant="outline" disabled={aiBusyAction !== null} onClick={() => onAiAction(t.action)}>
+                <Button key={t.action} type="button" size="sm" variant="outline" disabled={locked || draft.body.trim().length < 10} onClick={() => onAiAction(t.action)}>
                   {aiBusyAction === t.action ? <Loader2 className="mr-1.5 size-3.5 animate-spin" /> : <Sparkles className="mr-1.5 size-3.5 text-primary" />}
                   {t.label}
                 </Button>
@@ -181,7 +181,7 @@ export function AiStudioEditor({
                 <Button type="button" size="sm" variant="outline" onClick={() => appendHeading("### ")}>+ H3</Button>
               </div>
             </div>
-            <Textarea rows={16} value={draft.body} onChange={(e) => patch({ body: e.target.value })} className="font-mono text-sm" />
+            <Textarea aria-label="Contenu de l’article" rows={16} maxLength={30000} value={draft.body} onChange={(e) => patch({ body: e.target.value })} className="font-mono text-sm" />
           </div>
 
           <div className="space-y-3 border-t pt-4">
@@ -195,6 +195,8 @@ export function AiStudioEditor({
               <div key={idx} className="space-y-2 rounded-md border p-3">
                 <div className="flex gap-2">
                   <Input
+                    aria-label={`Question ${idx + 1}`}
+                    maxLength={240}
                     placeholder={`Question ${idx + 1}`}
                     value={item.question}
                     onChange={(e) => {
@@ -208,6 +210,8 @@ export function AiStudioEditor({
                 </div>
                 <Textarea
                   rows={2}
+                  aria-label={`Réponse ${idx + 1}`}
+                  maxLength={1200}
                   placeholder="Réponse claire et utile"
                   value={item.answer}
                   onChange={(e) => {
@@ -245,12 +249,12 @@ export function AiStudioEditor({
               </ul>
             )}
           </div>
-        </div>
+        </fieldset>
       )}
 
       <div className="flex flex-wrap items-center justify-between gap-3 border-t pt-4">
         <div className="flex flex-wrap gap-2">
-          <Button type="button" disabled={saving || !draft.title.trim() || !draft.body.trim()} onClick={() => onSave()}>
+          <Button type="button" disabled={locked || !draft.title.trim() || !draft.body.trim()} onClick={() => onSave()}>
             {saving ? <Loader2 className="mr-1.5 size-4 animate-spin" /> : <Save className="mr-1.5 size-4" />}
             {draft.isPublished ? "Enregistrer les modifications" : "Enregistrer en brouillon"}
           </Button>
@@ -260,7 +264,7 @@ export function AiStudioEditor({
               text="L’article ne sera plus visible sur /guides mais restera conservé en brouillon."
               action="Dépublier"
               onConfirm={() => onTogglePublish(false)}
-              trigger={<Button type="button" variant="outline" disabled={saving}>Dépublier</Button>}
+              trigger={<Button type="button" variant="outline" disabled={locked}>Dépublier</Button>}
             />
           ) : (
             <Confirm
@@ -268,7 +272,7 @@ export function AiStudioEditor({
               text="Vous confirmez avoir relu l’article. Il deviendra visible publiquement sur DigitalMarket et dans le sitemap."
               action="Publier maintenant"
               onConfirm={() => onTogglePublish(true)}
-              trigger={<Button type="button" variant="outline" disabled={saving || !draft.title.trim() || !draft.body.trim()}>Publier manuellement</Button>}
+              trigger={<Button type="button" variant="outline" disabled={locked || !draft.title.trim() || !draft.body.trim()}>Publier manuellement</Button>}
             />
           )}
         </div>
@@ -280,6 +284,33 @@ export function AiStudioEditor({
       </div>
     </section>
   );
+}
+
+const parseKeywords = (raw: string) => raw.split(",").map((s) => s.trim()).filter(Boolean).slice(0, 5);
+
+/** Garde le texte brut pendant la frappe, sinon la virgule disparaît dès qu'on la tape. */
+function KeywordsInput({ id, value, onChange }: { id: string; value: string[]; onChange: (v: string[]) => void }) {
+  const [raw, setRaw] = useState(value.join(", "));
+  const shown = parseKeywords(raw).join() === value.join() ? raw : value.join(", ");
+  return (
+    <Input
+      id={id}
+      maxLength={420}
+      value={shown}
+      onChange={(e) => {
+        setRaw(e.target.value);
+        onChange(parseKeywords(e.target.value));
+      }}
+    />
+  );
+}
+
+export function clearSavedDraftBackup() {
+  try {
+    localStorage.removeItem(AUTOSAVE_KEY);
+  } catch {
+    // Ignorer si le stockage local est indisponible.
+  }
 }
 
 export function readSavedDraftBackup(): GuideDraftData | null {

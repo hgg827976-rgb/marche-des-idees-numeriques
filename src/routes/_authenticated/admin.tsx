@@ -3,6 +3,7 @@ import { supabase } from "@/integrations/supabase/client";
 
 const NAV = [
   { to: "/admin", label: "Tableau de bord" },
+  { to: "/admin/studio-ia", label: "Studio IA" },
   { to: "/admin/produits", label: "Produits" },
   { to: "/admin/categories", label: "Catégories" },
   { to: "/admin/commandes", label: "Commandes" },
@@ -12,7 +13,6 @@ const NAV = [
   { to: "/admin/coupons", label: "Coupons" },
   { to: "/admin/messages", label: "Messages" },
   { to: "/admin/guides", label: "Guides" },
-  { to: "/admin/studio-ia", label: "Studio IA" },
   { to: "/admin/journaux", label: "Journaux" },
   { to: "/admin/github", label: "GitHub" },
   { to: "/admin/parametres", label: "Paramètres" },
