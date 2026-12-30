@@ -87,6 +87,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "google-site-verification", content: "0kjI3YNDCgnszAwP7QHP7yihAGQiVNel3rVOKv2eRuA" },
       { title: "DigitalMarket" },
       { name: "description", content: "Les meilleurs outils numériques, au même endroit." },
       { name: "author", content: "DigitalMarket" },
