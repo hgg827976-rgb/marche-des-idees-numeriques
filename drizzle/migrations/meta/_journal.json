@@ -43,6 +43,13 @@
       "when": 1798646859458,
       "tag": "0005_generateur_cv_quota",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798647339056,
+      "tag": "0006_cv_une_redaction_par_personne",
+      "breakpoints": true
     }
   ]
 }

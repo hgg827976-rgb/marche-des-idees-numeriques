@@ -139,15 +139,15 @@ function Workshop({ cv, setCv }: { cv: Cv; setCv: (cv: Cv) => void }) {
                     : quota.isError ? "La rédaction par IA est momentanément indisponible."
                     : !quota.data ? "Vérification…"
                     : !quota.data.siteOpen ? "La rédaction par IA est complète pour ce mois-ci. Vous pouvez toujours remplir et télécharger votre CV."
-                    : left === 0 ? "Vos 3 rédactions gratuites sont utilisées. Revenez dans 24 heures ; votre CV reste modifiable."
-                    : `${left} rédaction${left > 1 ? "s" : ""} gratuite${left > 1 ? "s" : ""} sur 24 heures.`}
+                    : left === 0 ? "Vous avez utilisé votre rédaction gratuite. Votre CV reste modifiable et téléchargeable."
+                    : "Une rédaction gratuite par personne : complétez votre CV avant de la lancer."}
                 </p>
               </div>
             ) : (
               !meLoading && (
                 <div className="mt-4">
                   <Button asChild size="lg"><Link to="/auth" search={{ redirect: "/generateur-cv" }}>Me connecter pour utiliser l’IA</Link></Button>
-                  <p className="mt-2 text-sm text-muted-foreground">Le compte est gratuit et ce que vous avez saisi vous attendra ici. Sans compte, vous pouvez remplir et télécharger votre CV vous-même.</p>
+                  <p className="mt-2 text-sm text-muted-foreground">Le compte est gratuit et donne droit à une rédaction par IA. Ce que vous avez saisi vous attendra ici. Sans compte, vous pouvez remplir et télécharger votre CV vous-même.</p>
                 </div>
               )
             )}
