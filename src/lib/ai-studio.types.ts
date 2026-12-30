@@ -121,6 +121,8 @@ export interface AiResult<T> {
   status: "completed" | "error" | "quota_exceeded" | "missing_key" | "invalid_key" | "busy";
   httpStatus: number | null;
   error: string | null;
+  /** Avertissement affiché alors que le résultat est utilisable. */
+  notice?: string;
 }
 
 export interface GuideDraftData {

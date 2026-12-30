@@ -168,6 +168,7 @@ function StudioIaPage() {
       }
       const g = res.data;
       setRunState("done");
+      setSavedNotice(res.notice ?? null);
       setDirty(true);
       setDraft({
         title: g.title,
@@ -285,7 +286,7 @@ function StudioIaPage() {
           : prev,
       );
       setDirty(true);
-      setSavedNotice("Modification IA appliquée (non enregistrée)");
+      setSavedNotice("Modification IA appliquée");
       toast.success("Action IA appliquée. Pensez à enregistrer.");
     } catch (e) {
       setAiEditError(errorMessage(e));

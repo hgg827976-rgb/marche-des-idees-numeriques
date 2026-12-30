@@ -135,8 +135,13 @@ function RootComponent() {
   const router = useRouter();
 
   useEffect(() => {
-    const { data } = supabase.auth.onAuthStateChange((event) => {
+    let knownUserId: string | null | undefined;
+    const { data } = supabase.auth.onAuthStateChange((event, session) => {
+      const previous = knownUserId;
+      knownUserId = session?.user.id ?? null;
       if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
+      // SIGNED_IN est réémis au chargement et à chaque retour sur l’onglet : recharger ici viderait les formulaires.
+      if (event === "SIGNED_IN" && (previous === undefined || previous === knownUserId)) return;
       void router.invalidate();
       if (event === "SIGNED_OUT") queryClient.setQueryData(["me"], null);
       else void queryClient.invalidateQueries();

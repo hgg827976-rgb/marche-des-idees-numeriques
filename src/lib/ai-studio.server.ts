@@ -26,6 +26,8 @@ export interface AiProviderAdapter {
 }
 
 const CALL_TIMEOUT_MS = 90_000;
+/** Attentes avant de relancer un modèle momentanément saturé (503). Un quota épuisé (429) n'est jamais relancé. */
+const BUSY_RETRY_MS = [2_000, 6_000];
 
 const text = { type: "STRING" };
 const object = (properties: Record<string, JsonSchema>): JsonSchema => ({
@@ -127,7 +129,7 @@ export const geminiAdapter: AiProviderAdapter = {
     }
     try {
       const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
-      const response = await fetcher(url, {
+      const send = () => fetcher(url, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -143,6 +145,13 @@ export const geminiAdapter: AiProviderAdapter = {
         }),
         signal: AbortSignal.timeout(CALL_TIMEOUT_MS),
       });
+      let response = await send();
+      for (const delay of BUSY_RETRY_MS) {
+        if (response.status !== 503) break;
+        await response.body?.cancel();
+        await new Promise((resolve) => setTimeout(resolve, delay));
+        response = await send();
+      }
       if (!response.ok) {
         console.error(`[StudioIA:gemini] HTTP ${response.status} model=${model}`);
         const mapped = mapProviderHttpError(response.status, await isInvalidKeyResponse(response));
@@ -277,15 +286,16 @@ FORMAT JSON EXACT ATTENDU :
 }
 
 function buildEditPrompt(input: AiEditInput): string {
+  const words = countWords(input.text);
   const instructions: Record<AiEditInput["action"], string> = {
     proofread:
       "Corrige uniquement l'orthographe, la grammaire, la ponctuation et la typographie française en conservant le sens, le ton et la structure ## / ###. Retourne {\"text\": \"...\"}.",
     rephrase:
-      "Reformule ce texte pour le rendre plus fluide, clair et naturel en français, sans inventer de faits ni modifier la structure ## / ###. Retourne {\"text\": \"...\"}.",
+      "Réécris chaque phrase avec d'autres tournures pour rendre le texte plus fluide, clair et naturel en français, sans inventer de faits ni modifier la structure ## / ###. Ne recopie pas les phrases d'origine. Retourne {\"text\": \"...\"}.",
     shorten:
-      "Raccourcis ce texte d'environ 30 % en gardant les idées essentielles et la structure ## / ###. Retourne {\"text\": \"...\"}.",
+      `Raccourcis ce texte de ${words} mots à environ ${Math.round(words * 0.7)} mots, pas moins, en gardant les idées essentielles et la structure ## / ###. Retourne {"text": "..."}.`,
     expand:
-      "Développe ce texte avec des explications pratiques et exemples concrets sans inventer de statistiques, citations ou sources. Garde la structure ## / ###. Retourne {\"text\": \"...\"}.",
+      `Développe ce texte de ${words} mots jusqu'à au moins ${Math.round(words * 1.5)} mots : ajoute dans chaque section un nouveau paragraphe d'explications pratiques et un exemple concret, sans inventer de statistiques, citations ou sources. Garde la structure ## / ###. Ne renvoie pas le texte inchangé. Retourne {"text": "..."}.`,
     regenerate_faq:
       "Génère exactement 5 questions-réponses pertinentes et utiles (sans inventer de faits) à partir de cet article DigitalMarket. Retourne {\"faq\": [{\"question\": \"...\", \"answer\": \"...\"}]}.",
     improve_seo:
@@ -297,11 +307,11 @@ Titre de l'article : ${input.title || "Sans titre"}
 Mot-clé principal : ${input.primaryKeyword || "non précisé"}
 Mots-clés secondaires : ${input.secondaryKeywords.join(", ") || "aucun"}
 
-TÂCHE :
-${instructions[input.action]}
-
 TEXTE :
-${input.text}`;
+${input.text}
+
+TÂCHE À APPLIQUER AU TEXTE CI-DESSUS :
+${instructions[input.action]}`;
 }
 
 export type AdminCheck = () => Promise<{ data: boolean | null; error: unknown }>;
@@ -318,29 +328,42 @@ export async function generateArticleWithProvider(
   const prompt = buildGeneratePrompt(input, catalog);
   let missing: string[] = [];
   let httpStatus: number | null = null;
+  let short: GeneratedArticle | null = null;
+  const allowed = allowedPaths(catalog);
+  const deliver = (article: GeneratedArticle, notice?: string): AiResult<GeneratedArticle> => ({
+    ok: true,
+    data: { ...article, internalLinks: article.internalLinks.filter((l) => allowed.has(l.path)).slice(0, 8) },
+    status: "completed",
+    httpStatus,
+    error: null,
+    ...(notice ? { notice } : {}),
+  });
   // Une seule reprise, sur le même modèle gratuit, quand l'article rendu est incomplet.
   for (let attempt = 0; attempt < 2; attempt++) {
-    const ask = missing.length
+    const ask = short
+      ? `${prompt}\n\nATTENTION : ton brouillon ci-dessous est trop court (${countWords(short.body)} mots). Reprends-le en entier et développe chaque section H2 avec deux ou trois paragraphes et un exemple de plus, pour atteindre la longueur souhaitée. Garde l'introduction, les H3, « Erreurs à éviter » et « Conclusion ».\n\nBROUILLON À DÉVELOPPER :\n${short.body}`
+      : missing.length
       ? `${prompt}\n\nATTENTION : ta réponse précédente était incomplète. Éléments à corriger : ${missing.join(" ; ")}.`
       : prompt;
     const raw = await adapter.callJson(input.model, ask, ARTICLE_JSON, fetcher);
-    if (!raw.ok) return { ...raw, data: null };
+    if (!raw.ok) {
+      if (short) break;
+      return { ...raw, data: null };
+    }
     httpStatus = raw.httpStatus;
     const parsed = generatedArticleSchema.safeParse(tidyArticle(raw.data));
     missing = parsed.success
       ? missingParts(parsed.data, input.length)
       : [...new Set(parsed.error.issues.map((i) => `champ ${String(i.path[0] ?? "article")}`))];
-    if (parsed.success && missing.length === 0) {
-      const allowed = allowedPaths(catalog);
-      return {
-        ok: true,
-        data: { ...parsed.data, internalLinks: parsed.data.internalLinks.filter((l) => allowed.has(l.path)).slice(0, 8) },
-        status: "completed",
-        httpStatus,
-        error: null,
-      };
+    if (parsed.success && missing.length === 0) return deliver(parsed.data);
+    if (parsed.success && missing.length === 1 && missing[0] === TOO_SHORT && (!short || countWords(parsed.data.body) > countWords(short.body))) {
+      short = parsed.data;
     }
     console.error(`[StudioIA] incomplete article attempt=${attempt + 1} parts=${missing.length}`);
+  }
+  // Seule la longueur manque : l'article est livré avec un avertissement plutôt que perdu.
+  if (short) {
+    return deliver(short, `Article complet, mais plus court que demandé (${countWords(short.body)} mots). Utilisez « Développer » pour l’allonger.`);
   }
   return {
     ok: false,
@@ -351,13 +374,15 @@ export async function generateArticleWithProvider(
   };
 }
 
+const TOO_SHORT = "texte trop court";
+const countWords = (body: string) => body.split(/\s+/).filter(Boolean).length;
 const MIN_WORDS: Record<GenerateArticleInput["length"], number> = { short: 450, medium: 750, long: 1100 };
 
 /** Ce qui manque à un article pour être considéré comme complet. */
 export function missingParts(article: GeneratedArticle, length: GenerateArticleInput["length"]): string[] {
   const h2 = article.body.match(/^## .+$/gm) ?? [];
   const missing: string[] = [];
-  if (article.body.split(/\s+/).length < MIN_WORDS[length]) missing.push("texte trop court");
+  if (countWords(article.body) < MIN_WORDS[length]) missing.push(TOO_SHORT);
   if (h2.length < 4) missing.push("sections H2");
   if (!/^### .+$/m.test(article.body)) missing.push("sous-sections H3");
   if (!/^#{2,3} .*erreurs?/im.test(article.body)) missing.push("section « Erreurs à éviter »");
@@ -428,19 +453,28 @@ export async function runEditActionWithProvider(
   const role = await checkAdmin();
   if (role.error || role.data !== true) throw new Error("Accès réservé aux administrateurs.");
   const adapter = getProviderAdapter(input.provider);
-  const raw = await adapter.callJson(input.model, buildEditPrompt(input), EDIT_JSON[input.action], fetcher);
-  if (!raw.ok) return { ...raw, data: null };
-  const edited = parseEdit(input.action, raw.data);
-  if (!edited) {
-    return {
-      ok: false,
-      data: null,
-      status: "error",
-      httpStatus: raw.httpStatus,
-      error: "La réponse d’édition IA était incomplète. Votre contenu n’a pas été modifié.",
-    };
+  let httpStatus: number | null = null;
+  let error = "";
+  // Une seule reprise, sur le même modèle gratuit, quand l'IA rend le texte tel quel.
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const raw = await adapter.callJson(input.model, buildEditPrompt(input), EDIT_JSON[input.action], fetcher);
+    if (!raw.ok) return { ...raw, data: null };
+    httpStatus = raw.httpStatus;
+    const edited = parseEdit(input.action, raw.data);
+    if (edited && !isUnchanged(input, edited)) return { ok: true, data: edited, status: "completed", httpStatus, error: null };
+    error = edited
+      ? "L’IA a renvoyé un texte presque identique. Votre contenu n’a pas été modifié : réessayez."
+      : "La réponse d’édition IA était incomplète. Votre contenu n’a pas été modifié.";
   }
-  return { ok: true, data: edited, status: "completed", httpStatus: raw.httpStatus, error: null };
+  return { ok: false, data: null, status: "error", httpStatus, error };
+}
+
+/** Une action annoncée comme appliquée doit avoir réellement changé le texte. */
+function isUnchanged(input: AiEditInput, edited: AiEditOutput): boolean {
+  if (edited.text === undefined) return false;
+  if (input.action === "expand") return countWords(edited.text) < countWords(input.text) * 1.1;
+  if (input.action === "shorten") return countWords(edited.text) >= countWords(input.text);
+  return input.action === "rephrase" && edited.text === input.text.trim();
 }
 
 export function getProviderStatuses(): Record<"gemini", boolean> {

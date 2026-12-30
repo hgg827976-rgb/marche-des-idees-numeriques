@@ -81,7 +81,7 @@ export function AiStudioEditor({
           <Pill tone={draft.isPublished ? "success" : "neutral"}>
             {draft.isPublished ? "Article publié" : draft.id ? "Brouillon enregistré" : "Nouveau brouillon"}
           </Pill>
-          {dirty && !savedNotice && <Pill tone="warning">Modifications non enregistrées</Pill>}
+          {dirty && <Pill tone="warning">Modifications non enregistrées</Pill>}
           {savedNotice && <Pill tone="info">{savedNotice}</Pill>}
         </div>
         <div className="flex flex-wrap gap-1.5" role="group" aria-label="Mode d’affichage">

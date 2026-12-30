@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   generateArticleWithProvider,
   missingParts,
@@ -221,6 +221,58 @@ describe("Studio IA server rules", () => {
     expect(calls).toBe(2);
     expect(res.data).toBeNull();
     expect(res.error).toContain("conclusion");
+  });
+
+  it("fait développer un article trop court, puis le livre avec un avertissement au lieu de le perdre", async () => {
+    process.env["GEMINI_API_KEY"] = "AIzaTestKey";
+    const brief = { ...validArticleJson, body: validArticleJson.body.replaceAll("mot ".repeat(400).trim(), "mot ".repeat(200).trim()) };
+    const prompts: string[] = [];
+    const res = await generateArticleWithProvider(allowAdmin, sampleInput, sampleCatalog, async (_url, init) => {
+      prompts.push(String(init?.body));
+      return reply(brief);
+    });
+    expect(prompts).toHaveLength(2);
+    expect(prompts[1]).toContain("BROUILLON À DÉVELOPPER");
+    expect(res.data?.body).toBe(brief.body);
+    expect(res.notice).toContain("plus court que demandé");
+  });
+
+  it("garde le premier article si la reprise tombe sur un quota épuisé", async () => {
+    process.env["GEMINI_API_KEY"] = "AIzaTestKey";
+    const brief = { ...validArticleJson, body: validArticleJson.body.replaceAll("mot ".repeat(400).trim(), "mot ".repeat(200).trim()) };
+    let calls = 0;
+    const res = await generateArticleWithProvider(allowAdmin, sampleInput, sampleCatalog, async () =>
+      calls++ === 0 ? reply(brief) : new Response("{}", { status: 429 }),
+    );
+    expect(res.data?.body).toBe(brief.body);
+  });
+
+  it("relance le même modèle quand Google est momentanément saturé (503)", async () => {
+    process.env["GEMINI_API_KEY"] = "AIzaTestKey";
+    vi.useFakeTimers();
+    const urls: string[] = [];
+    const pending = generateArticleWithProvider(allowAdmin, sampleInput, sampleCatalog, async (url) => {
+      urls.push(String(url));
+      return urls.length === 1 ? new Response("{}", { status: 503 }) : reply(validArticleJson);
+    });
+    await vi.runAllTimersAsync();
+    const res = await pending;
+    vi.useRealTimers();
+    expect(res.ok).toBe(true);
+    expect(urls).toHaveLength(2);
+    expect(new Set(urls).size).toBe(1);
+  });
+
+  it("n'annonce pas « Développer » comme réussi quand le texte revient inchangé", async () => {
+    process.env["GEMINI_API_KEY"] = "AIzaTestKey";
+    const text = "Un texte de test suffisamment long.";
+    const edit = aiEditInputSchema.parse({ action: "expand", title: "T", text });
+    const same = await runEditActionWithProvider(allowAdmin, edit, async () => reply({ text }));
+    expect(same.ok).toBe(false);
+    const longer = `${text} Voici un exemple concret en plus.`;
+    let calls = 0;
+    const retried = await runEditActionWithProvider(allowAdmin, edit, async () => reply({ text: calls++ === 0 ? text : longer }));
+    expect(retried.data?.text).toBe(longer);
   });
 
   it("raccourcit un meta title trop long au lieu de perdre l'article", async () => {
