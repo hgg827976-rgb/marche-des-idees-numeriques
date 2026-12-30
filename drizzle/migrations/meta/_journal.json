@@ -50,6 +50,13 @@
       "when": 1798647339056,
       "tag": "0006_cv_une_redaction_par_personne",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1798647994678,
+      "tag": "0007_fiches_ebook_completes",
+      "breakpoints": true
     }
   ]
 }

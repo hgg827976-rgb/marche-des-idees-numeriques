@@ -51,7 +51,7 @@ function CartPage() {
               <ul className="divide-y">
                 {products.map((p) => (
                   <li key={p.id} className="grid grid-cols-[5rem_minmax(0,1fr)_auto] items-center gap-4 py-5">
-                    <ProductCover format={p.format} category={p.categorySlug} isDemo={false} />
+                    <ProductCover format={p.format} category={p.categorySlug} isDemo={false} imageUrl={p.coverUrl} />
                     <div className="min-w-0">
                       <Link to="/produit/$slug" params={{ slug: p.slug }} className="font-bold hover:text-primary">{p.title}</Link>
                       <p className="mt-1 text-sm text-muted-foreground">{p.format}{p.isDemo ? " · Démo" : ""}</p>

@@ -32,11 +32,17 @@ export function ProductCover({
   format,
   category,
   isDemo,
+  imageUrl,
+  alt = "",
+  priority = false,
   className,
 }: {
   format: string;
   category: string;
   isDemo: boolean;
+  imageUrl?: string | null;
+  alt?: string;
+  priority?: boolean;
   className?: string;
 }) {
   return (
@@ -46,12 +52,16 @@ export function ProductCover({
         SKIN[category] ?? "bg-secondary text-night",
         className,
       )}
-      aria-hidden="true"
+      {...(alt ? {} : { "aria-hidden": true })}
     >
+      {imageUrl ? (
+        <img src={imageUrl} alt={alt} loading={priority ? "eager" : "lazy"} {...(priority ? { fetchPriority: "high" as const } : {})} className="absolute inset-0 size-full object-contain p-[5cqw]" />
+      ) : (<>
       <svg viewBox="0 0 100 60" className="absolute inset-x-0 top-0 w-full opacity-60">
         <Motif category={category} />
       </svg>
       <span className={cn("type-ext absolute -left-[1cqw] bottom-[6cqw]", format.length > 3 ? "text-[23cqw]" : "text-[27cqw]")}>.{format}</span>
+      </>)}
       {isDemo && (
         <span className="absolute left-3 top-3 rounded-sm bg-card px-2 py-1 text-xs font-bold text-card-foreground">
           Démo

@@ -1,10 +1,11 @@
 import { createServerFn } from "@tanstack/react-start";
 import { getRequest } from "@tanstack/react-start/server";
 import { z } from "zod";
+import { mediaUrl, parseEbook } from "./ebook";
 import { parseFaqJson, parseLinksJson } from "./ai-studio.types";
 
 const CARD =
-  "id, slug, title, short_description, price_cents, format, is_demo, is_featured, seller_id, published_at, categories!inner(slug, name)";
+  "id, slug, title, short_description, price_cents, format, is_demo, is_featured, seller_id, published_at, cover_path, categories!inner(slug, name)";
 export const PAGE_SIZE = 12;
 
 export interface ProductCard {
@@ -18,6 +19,7 @@ export interface ProductCard {
   purchasable: boolean;
   categorySlug: string;
   categoryName: string;
+  coverUrl: string | null;
 }
 interface Row {
   id: string;
@@ -28,6 +30,7 @@ interface Row {
   format: string;
   is_demo: boolean;
   seller_id: string | null;
+  cover_path: string | null;
   categories: { slug: string; name: string };
 }
 const toCard = (r: Row): ProductCard => ({
@@ -42,7 +45,15 @@ const toCard = (r: Row): ProductCard => ({
   purchasable: r.seller_id === null,
   categorySlug: r.categories.slug,
   categoryName: r.categories.name,
+  coverUrl: mediaUrl(r.id, "cover", r.cover_path),
 });
+/** Adresse complète du site, derrière le proxy de l'aperçu comme sur le site publié. */
+function publicOrigin(): string {
+  const req = getRequest();
+  const url = new URL(req.url);
+  const sandboxHost = url.hostname === "localhost" ? req.headers.get("x-forwarded-host") : null;
+  return sandboxHost ? `https://${sandboxHost}` : url.origin;
+}
 const db = async () => (await import("@/integrations/supabase/client.server")).supabasePublic;
 
 export const getCategories = createServerFn({ method: "GET" }).handler(async () => {
@@ -101,7 +112,7 @@ export const getProduct = createServerFn({ method: "GET" })
     const client = await db();
     const { data: r, error } = await client
       .from("products")
-      .select(`${CARD}, description, highlights, sellers(display_name)`)
+      .select(`${CARD}, description, highlights, ebook, preview_path, sellers(display_name)`)
       .eq("slug", data.slug)
       .eq("status", "approved")
       .maybeSingle();
@@ -119,6 +130,9 @@ export const getProduct = createServerFn({ method: "GET" })
       ...toCard(r),
       description: r.description,
       highlights: r.highlights,
+      ebook: r.categories.slug === "ebooks-guides" ? parseEbook(r.ebook) : null,
+      previewUrl: mediaUrl(r.id, "preview", r.preview_path),
+      origin: publicOrigin(),
       sellerName: r.sellers?.display_name ?? null,
       related: (related ?? []).map(toCard),
     };
@@ -163,10 +177,7 @@ export const getGuide = createServerFn({ method: "GET" })
       .maybeSingle();
     if (error) throw error;
     if (!g) return null;
-    const req = getRequest();
-    const url = new URL(req.url);
-    const sandboxHost = url.hostname === "localhost" ? req.headers.get("x-forwarded-host") : null;
-    const origin = sandboxHost ? `https://${sandboxHost}` : url.origin;
+    const origin = publicOrigin();
     return {
       ...g,
       faq: parseFaqJson(g.faq),

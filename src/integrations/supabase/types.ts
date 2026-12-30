@@ -746,14 +746,17 @@ export type Database = {
       products: {
         Row: {
           category_id: string
+          cover_path: string | null
           created_at: string
           currency: string
           description: string
+          ebook: NonNullable<Json>
           format: string
           highlights: string[]
           id: string
           is_demo: boolean
           is_featured: boolean
+          preview_path: string | null
           price_cents: number
           published_at: string | null
           review_note: string
@@ -767,14 +770,17 @@ export type Database = {
         ComputedFields: never
         Insert: {
           category_id: string
+          cover_path?: string | null
           created_at?: string
           currency?: string
           description: string
+          ebook?: NonNullable<Json>
           format: string
           highlights?: string[]
           id?: string
           is_demo?: boolean
           is_featured?: boolean
+          preview_path?: string | null
           price_cents: number
           published_at?: string | null
           review_note?: string
@@ -787,14 +793,17 @@ export type Database = {
         }
         Update: {
           category_id?: string
+          cover_path?: string | null
           created_at?: string
           currency?: string
           description?: string
+          ebook?: NonNullable<Json>
           format?: string
           highlights?: string[]
           id?: string
           is_demo?: boolean
           is_featured?: boolean
+          preview_path?: string | null
           price_cents?: number
           published_at?: string | null
           review_note?: string

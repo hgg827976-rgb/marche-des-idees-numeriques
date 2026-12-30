@@ -6,10 +6,12 @@ import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { Confirm } from "@/components/site/confirm";
+import { EbookFields, readEbook } from "@/components/site/ebook-editor";
 import { Choice, Field, QueryView } from "@/components/site/ui";
 import { useAction } from "@/hooks/use-data";
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
+import { EBOOK_CATEGORY_ID } from "@/lib/ebook";
 import { errorMessage, formatSize, parsePrice, slugify, STATUS, UserError } from "@/lib/format";
 
 const MAX_FILE = 50 * 1024 * 1024;
@@ -46,6 +48,7 @@ export function ProductForm({ product: p, sellerId, admin, locked, onSaved }: { 
         highlights: get("highlights").split("\n").map((s) => s.trim()).filter(Boolean).slice(0, 10),
         price_cents: price,
         format: get("format").toUpperCase(),
+        ...(category === EBOOK_CATEGORY_ID ? { ebook: readEbook(f) } : {}),
         ...(admin ? { status: status as Tables<"products">["status"], is_demo: demo, is_featured: featured } : { status: "draft" as const }),
       };
       const q = p
@@ -77,6 +80,7 @@ export function ProductForm({ product: p, sellerId, admin, locked, onSaved }: { 
         <Field label="Résumé" hint="De 10 à 240 caractères.">{(id) => <Textarea id={id} name="short" required minLength={10} maxLength={240} rows={2} defaultValue={p?.short_description} />}</Field>
         <Field label="Description" hint="20 caractères minimum.">{(id) => <Textarea id={id} name="description" required minLength={20} maxLength={8000} rows={8} defaultValue={p?.description} />}</Field>
         <Field label="Points clés" hint="Un par ligne, 10 au maximum.">{(id) => <Textarea id={id} name="highlights" rows={4} defaultValue={p?.highlights.join("\n")} />}</Field>
+        {category === EBOOK_CATEGORY_ID && <EbookFields value={p?.ebook} />}
         {admin && (
           <>
             <Field label="Statut">{(id) => <Choice id={id} value={status} onChange={setStatus} options={["draft", ...(p?.seller_id ? ["pending", "rejected"] : []), "approved", "archived"].map((s) => ({ value: s, label: STATUS[s]?.label ?? s }))} />}</Field>

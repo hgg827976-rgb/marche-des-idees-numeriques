@@ -10,6 +10,7 @@ export function ProductCard({ product: p }: { product: Product }) {
         format={p.format}
         category={p.categorySlug}
         isDemo={p.isDemo}
+        imageUrl={p.coverUrl}
         className="transition-transform duration-300 motion-safe:group-hover:-translate-y-1"
       />
       <div className="mt-4 flex flex-1 flex-col">

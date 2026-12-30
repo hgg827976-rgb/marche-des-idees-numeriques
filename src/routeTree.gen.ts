@@ -60,6 +60,7 @@ import { Route as AuthenticatedAdminProduitsIndexRouteImport } from './routes/_a
 import { Route as AuthenticatedAdminProduitsIdRouteImport } from './routes/_authenticated/admin.produits.$id'
 import { Route as AuthenticatedCompteCommandesIdRouteImport } from './routes/_authenticated/compte.commandes.$id'
 import { Route as AuthenticatedVendeurProduitsIdRouteImport } from './routes/_authenticated/vendeur.produits.$id'
+import { Route as ApiPublicProductMediaIdKindRouteImport } from './routes/api/public/product-media.$id.$kind'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -337,6 +338,12 @@ const AuthenticatedVendeurProduitsIdRoute =
     path: '/produits/$id',
     getParentRoute: () => AuthenticatedVendeurRoute,
   } as any)
+const ApiPublicProductMediaIdKindRoute =
+  ApiPublicProductMediaIdKindRouteImport.update({
+    id: '/api/public/product-media/$id/$kind',
+    path: '/api/public/product-media/$id/$kind',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -389,6 +396,7 @@ export interface FileRoutesByFullPath {
   '/admin/commandes/': typeof AuthenticatedAdminCommandesIndexRoute
   '/admin/guides/': typeof AuthenticatedAdminGuidesIndexRoute
   '/admin/produits/': typeof AuthenticatedAdminProduitsIndexRoute
+  '/api/public/product-media/$id/$kind': typeof ApiPublicProductMediaIdKindRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -438,6 +446,7 @@ export interface FileRoutesByTo {
   '/admin/commandes': typeof AuthenticatedAdminCommandesIndexRoute
   '/admin/guides': typeof AuthenticatedAdminGuidesIndexRoute
   '/admin/produits': typeof AuthenticatedAdminProduitsIndexRoute
+  '/api/public/product-media/$id/$kind': typeof ApiPublicProductMediaIdKindRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -492,6 +501,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/commandes/': typeof AuthenticatedAdminCommandesIndexRoute
   '/_authenticated/admin/guides/': typeof AuthenticatedAdminGuidesIndexRoute
   '/_authenticated/admin/produits/': typeof AuthenticatedAdminProduitsIndexRoute
+  '/api/public/product-media/$id/$kind': typeof ApiPublicProductMediaIdKindRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -546,6 +556,7 @@ export interface FileRouteTypes {
     | '/admin/commandes/'
     | '/admin/guides/'
     | '/admin/produits/'
+    | '/api/public/product-media/$id/$kind'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -595,6 +606,7 @@ export interface FileRouteTypes {
     | '/admin/commandes'
     | '/admin/guides'
     | '/admin/produits'
+    | '/api/public/product-media/$id/$kind'
   id:
     | '__root__'
     | '/'
@@ -648,6 +660,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/commandes/'
     | '/_authenticated/admin/guides/'
     | '/_authenticated/admin/produits/'
+    | '/api/public/product-media/$id/$kind'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -676,6 +689,7 @@ export interface RootRouteChildren {
   CategoriesIndexRoute: typeof CategoriesIndexRoute
   GuidesIndexRoute: typeof GuidesIndexRoute
   ApiPublicStripeWebhookRoute: typeof ApiPublicStripeWebhookRoute
+  ApiPublicProductMediaIdKindRoute: typeof ApiPublicProductMediaIdKindRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -1037,6 +1051,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedVendeurProduitsIdRouteImport
       parentRoute: typeof AuthenticatedVendeurRoute
     }
+    '/api/public/product-media/$id/$kind': {
+      id: '/api/public/product-media/$id/$kind'
+      path: '/api/public/product-media/$id/$kind'
+      fullPath: '/api/public/product-media/$id/$kind'
+      preLoaderRoute: typeof ApiPublicProductMediaIdKindRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -1154,6 +1175,7 @@ const rootRouteChildren: RootRouteChildren = {
   CategoriesIndexRoute: CategoriesIndexRoute,
   GuidesIndexRoute: GuidesIndexRoute,
   ApiPublicStripeWebhookRoute: ApiPublicStripeWebhookRoute,
+  ApiPublicProductMediaIdKindRoute: ApiPublicProductMediaIdKindRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

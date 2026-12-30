@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Confirm } from "@/components/site/confirm";
+import { EbookMedia } from "@/components/site/ebook-editor";
 import { FileManager, ProductForm } from "@/components/site/product-editor";
 import { Empty, Field, Notice, PageTitle, QueryView, StatusPill } from "@/components/site/ui";
 import { useAction } from "@/hooks/use-data";
@@ -26,7 +27,7 @@ function Edit() {
   const review = useAction((ok: boolean) => supabase.rpc("review_product", { _product_id: id, _approve: ok, _note: note }), "Décision enregistrée", () => setNote(""));
   const del = useAction((_: null) => supabase.from("products").delete().eq("id", id), "Produit supprimé", () => void navigate({ to: "/admin/produits" }));
   const saved = (next: string) => void navigate({ to: "/admin/produits/$id", params: { id: next } });
-  if (id === "nouveau") return <div className="max-w-2xl"><PageTitle title="Nouveau produit" intro="Enregistrez la fiche, puis ajoutez ses fichiers." /><div className="mt-8"><ProductForm product={null} admin onSaved={saved} /></div></div>;
+  if (id === "nouveau") return <div className="max-w-2xl"><PageTitle title="Nouveau produit" intro="Enregistrez la fiche en brouillon, puis ajoutez la couverture et les fichiers." /><div className="mt-8"><ProductForm product={null} admin onSaved={saved} /></div></div>;
   return (
     <div className="max-w-2xl">
       <Link to="/admin/produits" className="text-sm font-medium text-primary hover:underline">Tous les produits</Link>
@@ -43,7 +44,8 @@ function Edit() {
               </section>
             )}
             {p.is_demo && <Notice tone="warning">Fiche de démonstration. Avant de la vendre, remplacez son contenu, ajoutez le vrai fichier et désactivez l’option « Démo ».</Notice>}
-            <ProductForm key={p.updated_at} product={p} admin onSaved={saved} />
+            <ProductForm key={`${p.id}-${p.status}`} product={p} admin onSaved={saved} />
+            <EbookMedia product={p} admin />
             <FileManager productId={p.id} />
             <Confirm title="Supprimer ce produit ?" text="Cette action est définitive. Un produit déjà commandé ne peut pas être supprimé : archivez-le." action="Supprimer" onConfirm={() => del.mutate(null)} trigger={<Button variant="outline">Supprimer le produit</Button>} />
           </div>

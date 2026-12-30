@@ -6,8 +6,10 @@ import { Button } from "@/components/ui/button";
 import { ProductCover } from "@/components/site/product-cover";
 import { ProductGrid } from "@/components/site/product-card";
 import { Empty, Notice, RouteError } from "@/components/site/ui";
+import { EbookDetails } from "@/components/site/ebook-details";
 import { cart, useCart } from "@/lib/cart";
-import { formatPrice } from "@/lib/format";
+import { EBOOK_AI_USE, EBOOK_LANGUAGES, EBOOK_LEVELS, EBOOK_LICENSES, EBOOK_PROTECTIONS, labelOf } from "@/lib/ebook";
+import { formatDate, formatPrice } from "@/lib/format";
 import { meQuery, productQuery } from "@/lib/queries";
 import { pageHead } from "@/lib/seo";
 
@@ -20,7 +22,8 @@ export const Route = createFileRoute("/produit/$slug")({
   head: ({ loaderData: p }) => {
     if (!p) return pageHead("Produit introuvable", "Ce produit n’est pas disponible.", { noindex: true });
     // Les démos ne sont ni indexées ni déclarées comme produits réels aux moteurs de recherche.
-    const base = pageHead(p.title, p.shortDescription, { noindex: p.isDemo });
+    const base = pageHead(p.title, p.shortDescription, { noindex: p.isDemo, canonical: `${p.origin}/produit/${p.slug}`, ...(p.coverUrl ? { image: p.origin + p.coverUrl } : {}) });
+    const e = p.ebook;
     if (p.isDemo || !p.purchasable) return base;
     return {
       ...base,
@@ -29,10 +32,20 @@ export const Route = createFileRoute("/produit/$slug")({
           type: "application/ld+json",
           children: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "Product",
+            "@type": e ? ["Product", "Book"] : "Product",
             name: p.title,
             description: p.shortDescription,
             category: p.categoryName,
+            ...(p.coverUrl ? { image: p.origin + p.coverUrl } : {}),
+            ...(e ? {
+              bookFormat: "https://schema.org/EBook",
+              ...(e.authors ? { author: { "@type": "Person", name: e.authors } } : {}),
+              ...(e.publisher ? { publisher: { "@type": "Organization", name: e.publisher } } : {}),
+              ...(e.language ? { inLanguage: e.language } : {}),
+              ...(e.pages ? { numberOfPages: e.pages } : {}),
+              ...(e.isbn ? { isbn: e.isbn.replace(/[\s-]/g, "") } : {}),
+              ...(e.publicationDate ? { datePublished: e.publicationDate } : {}),
+            } : {}),
             offers: { "@type": "Offer", price: (p.priceCents / 100).toFixed(2), priceCurrency: "EUR" },
           }).replace(/</g, "\\u003c"),
         },
@@ -56,6 +69,18 @@ function Product() {
   const inCart = useCart();
   const { data: me } = useQuery(meQuery);
   if (!p) return null;
+  const e = p.ebook;
+  const facts: [string, string][] = [
+    ["Format", [p.format, e?.otherFormats].filter(Boolean).join(", ")],
+    ...(e ? [
+      ["Auteur", e.authors], ["Langue", labelOf(EBOOK_LANGUAGES, e.language)], ["Pages", e.pages ? String(e.pages) : ""],
+      ["Niveau", labelOf(EBOOK_LEVELS, e.level)], ["Éditeur", e.publisher], ["Édition", e.edition],
+      ["Parution", e.publicationDate ? formatDate(e.publicationDate) : ""], ["ISBN", e.isbn],
+      ["Licence", labelOf(EBOOK_LICENSES, e.license)], ["Protection", labelOf(EBOOK_PROTECTIONS, e.protection)],
+      ["Usage de l’IA", labelOf(EBOOK_AI_USE, e.aiUse)], ["Mises à jour", e.updates],
+    ] as [string, string][] : []),
+    ["Catégorie", p.categoryName], ["Proposé par", p.sellerName ?? "DigitalMarket"], ["Livraison", "Bibliothèque en ligne, après paiement confirmé"],
+  ];
   const has = inCart.includes(p.id);
   return (
     <div className="shell py-8 md:py-12">
@@ -66,11 +91,12 @@ function Product() {
       </nav>
       <div className="mt-6 grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
         <div>
-          <ProductCover format={p.format} category={p.categorySlug} isDemo={p.isDemo} />
-          <p className="mt-2 text-xs text-muted-foreground">Visuel provisoire</p>
+          <ProductCover format={p.format} category={p.categorySlug} isDemo={p.isDemo} imageUrl={p.coverUrl} alt={p.coverUrl ? `Couverture de ${p.title}` : ""} priority />
+          {!p.coverUrl && <p className="mt-2 text-xs text-muted-foreground">Visuel provisoire</p>}
         </div>
         <div>
           <h1 className="text-3xl font-extrabold leading-tight sm:text-4xl">{p.title}</h1>
+          {e?.subtitle && <p className="mt-2 text-xl font-semibold">{e.subtitle}</p>}
           <p className="mt-4 text-lg text-muted-foreground">{p.shortDescription}</p>
           <p className="mt-6 text-3xl font-extrabold tabular-nums">{formatPrice(p.priceCents)}</p>
           <p className="mt-1 text-sm text-muted-foreground">Traitement de la TVA à confirmer selon votre pays.</p>
@@ -93,7 +119,7 @@ function Product() {
             )}
           </div>
           <dl className="mt-8 divide-y border-y text-sm">
-            {[["Format", p.format], ["Catégorie", p.categoryName], ["Proposé par", p.sellerName ?? "DigitalMarket"], ["Livraison", "Bibliothèque en ligne, après paiement confirmé"]].map(([k, v]) => (
+            {facts.filter(([, v]) => v).map(([k, v]) => (
               <div key={k} className="grid grid-cols-[8rem_1fr] gap-4 py-3">
                 <dt className="text-muted-foreground">{k}</dt>
                 <dd className="font-medium">{v}</dd>
@@ -118,6 +144,7 @@ function Product() {
           </section>
         )}
       </div>
+      {e && <EbookDetails ebook={e} previewUrl={p.previewUrl} />}
       {p.related.length > 0 && (
         <section className="mt-20">
           <h2 className="text-2xl font-extrabold">Dans la même catégorie</h2>

@@ -1,4 +1,5 @@
 # À faire (kit : prompts/PROMPT_UNIQUE_LOVABLE.md)
+- [x] Fiches ebook complètes : couverture, extrait, détails, contrôle avant mise en ligne
 - [x] Générateur de CV gratuit (AI Gateway) : formulaire, rédaction IA limitée, PDF
 - [x] Studio IA (Google Gemini) : génération réelle, six actions IA, brouillon, publication et dépublication vérifiés sur ordinateur et téléphone
 - [x] Enregistrer 20 nouveaux articles complets dans Guides en brouillon uniquement, sans doublons ni publication ; données vérifiées, deux articles publiés existants conservés

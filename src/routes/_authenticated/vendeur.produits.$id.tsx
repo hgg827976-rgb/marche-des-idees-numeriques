@@ -2,6 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Confirm } from "@/components/site/confirm";
+import { EbookMedia } from "@/components/site/ebook-editor";
 import { FileManager, ProductForm } from "@/components/site/product-editor";
 import { Empty, Notice, PageTitle, QueryView, StatusPill } from "@/components/site/ui";
 import { useAction } from "@/hooks/use-data";
@@ -44,7 +45,8 @@ function Edit() {
               {p.review_note && p.status === "rejected" && <Notice tone="warning"><strong>Motif du refus :</strong> {p.review_note}</Notice>}
               {p.status === "pending" && <Notice>Votre produit est en cours d’examen et ne peut pas être modifié.</Notice>}
               {p.status === "approved" && <Notice>Produit approuvé et visible. Les ventes de créateurs ne sont pas encore ouvertes.</Notice>}
-              <ProductForm key={p.updated_at} product={p} sellerId={d.sellerId} locked={!editable} onSaved={saved} />
+              <ProductForm key={p.id} product={p} sellerId={d.sellerId} locked={!editable} onSaved={saved} />
+              <EbookMedia product={p} locked={!editable} />
               <FileManager productId={p.id} locked={!editable} />
               <div className="flex flex-wrap gap-3">
                 {editable && <Button disabled={status.isPending} onClick={() => status.mutate("pending")}>Soumettre à validation</Button>}
