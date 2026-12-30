@@ -25,7 +25,6 @@ export const AI_OBJECTIVES = [
 export const GEMINI_MODELS = [
   { value: "gemini-2.5-flash", label: "Gemini 2.5 Flash (recommandé)" },
   { value: "gemini-2.5-flash-lite", label: "Gemini 2.5 Flash-Lite (léger)" },
-  { value: "gemini-2.0-flash", label: "Gemini 2.0 Flash" },
 ] as const;
 
 export const AI_PROVIDERS = [

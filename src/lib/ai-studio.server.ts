@@ -30,7 +30,27 @@ function extractJsonBlock(raw: string): unknown {
   return JSON.parse(candidate);
 }
 
-function mapProviderHttpError(status: number): { status: AiResult<never>["status"]; message: string } {
+const providerErrorSchema = z.object({
+  error: z.object({ details: z.array(z.object({ reason: z.string().optional() })).default([]) }),
+});
+
+/** Google renvoie aussi un 400 pour une clé refusée : seul ce code de raison est lu, jamais journalisé ni affiché. */
+async function isInvalidKeyResponse(response: Response): Promise<boolean> {
+  const parsed = providerErrorSchema.safeParse(await response.json().catch(() => null));
+  return parsed.success && parsed.data.error.details.some((d) => d.reason === "API_KEY_INVALID");
+}
+
+function mapProviderHttpError(
+  status: number,
+  invalidKey: boolean,
+): { status: AiResult<never>["status"]; message: string } {
+  if (invalidKey) {
+    return {
+      status: "error",
+      message:
+        "Clé Gemini invalide : Google refuse la clé enregistrée. Remplacez GEMINI_API_KEY dans les secrets du projet par une clé copiée depuis Google AI Studio.",
+    };
+  }
   if (status === 429) {
     return {
       status: "quota_exceeded",
@@ -96,7 +116,7 @@ export const geminiAdapter: AiProviderAdapter = {
       });
       if (!response.ok) {
         console.error(`[StudioIA:gemini] HTTP ${response.status} model=${model}`);
-        const mapped = mapProviderHttpError(response.status);
+        const mapped = mapProviderHttpError(response.status, await isInvalidKeyResponse(response));
         return { ok: false, data: null, status: mapped.status, httpStatus: response.status, error: mapped.message };
       }
       const payload = (await response.json()) as {

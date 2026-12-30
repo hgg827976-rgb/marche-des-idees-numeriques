@@ -108,6 +108,18 @@ describe("Studio IA server rules", () => {
     expect(res.error).toContain("quota");
   });
 
+  it("signale une clé invalide au lieu d'accuser le modèle (400 API_KEY_INVALID)", async () => {
+    process.env["GEMINI_API_KEY"] = "AIzaTestKey";
+    const respond = (reason: string) => async () =>
+      new Response(JSON.stringify({ error: { code: 400, details: [{ reason }, { locale: "en-US" }] } }), { status: 400 });
+    const badKey = await generateArticleWithProvider(allowAdmin, sampleInput, sampleCatalog, respond("API_KEY_INVALID"));
+    expect(badKey.ok).toBe(false);
+    expect(badKey.error).toContain("Clé Gemini invalide");
+    const badModel = await generateArticleWithProvider(allowAdmin, sampleInput, sampleCatalog, respond("OTHER"));
+    expect(badModel.error).toContain("modèle");
+    expect(badModel.error).not.toContain("Clé Gemini invalide");
+  });
+
   it("gère l'erreur 403 sans exposer la clé ni le corps brut", async () => {
     process.env["GEMINI_API_KEY"] = "AIzaSecretValue12345";
     const res = await generateArticleWithProvider(
