@@ -78,6 +78,72 @@ export type Database = {
           },
         ]
       }
+      article_notes: {
+        Row: {
+          guide_id: string
+          notes: NonNullable<Json>
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          guide_id: string
+          notes?: NonNullable<Json>
+          updated_at?: string
+        }
+        Update: {
+          guide_id?: string
+          notes?: NonNullable<Json>
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "article_notes_guide_id_fkey"
+            columns: ["guide_id"]
+            isOneToOne: true
+            referencedRelation: "guides"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      article_revisions: {
+        Row: {
+          action: string
+          actor_id: string | null
+          created_at: string
+          fields: string[]
+          guide_id: string
+          id: string
+          previous: Json | null
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          actor_id?: string | null
+          created_at?: string
+          fields?: string[]
+          guide_id: string
+          id?: string
+          previous?: Json | null
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          created_at?: string
+          fields?: string[]
+          guide_id?: string
+          id?: string
+          previous?: Json | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "article_revisions_guide_id_fkey"
+            columns: ["guide_id"]
+            isOneToOne: false
+            referencedRelation: "guides"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       audit_logs: {
         Row: {
           action: string
@@ -420,9 +486,16 @@ export type Database = {
           ai_generated: boolean
           ai_model: string | null
           ai_provider: string | null
+          author_name: string
           body: string
+          content_updated_at: string
+          cover_caption: string
+          cover_credit: string
           cover_image_alt: string
           cover_image_url: string
+          cover_license: string
+          cover_path: string | null
+          cover_source_url: string
           created_at: string
           created_by: string | null
           excerpt: string
@@ -430,23 +503,39 @@ export type Database = {
           id: string
           internal_links: NonNullable<Json>
           is_published: boolean
+          key_facts: NonNullable<Json>
           meta_description: string
           meta_title: string
+          noindex: boolean
           primary_keyword: string
           published_at: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
           secondary_keywords: string[]
+          section: string
           slug: string
+          sources: NonNullable<Json>
+          timeline: NonNullable<Json>
           title: string
+          topic_id: string | null
           updated_at: string
+          workflow_status: string
         }
         ComputedFields: never
         Insert: {
           ai_generated?: boolean
           ai_model?: string | null
           ai_provider?: string | null
+          author_name?: string
           body?: string
+          content_updated_at?: string
+          cover_caption?: string
+          cover_credit?: string
           cover_image_alt?: string
           cover_image_url?: string
+          cover_license?: string
+          cover_path?: string | null
+          cover_source_url?: string
           created_at?: string
           created_by?: string | null
           excerpt?: string
@@ -454,22 +543,38 @@ export type Database = {
           id?: string
           internal_links?: NonNullable<Json>
           is_published?: boolean
+          key_facts?: NonNullable<Json>
           meta_description?: string
           meta_title?: string
+          noindex?: boolean
           primary_keyword?: string
           published_at?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
           secondary_keywords?: string[]
+          section?: string
           slug: string
+          sources?: NonNullable<Json>
+          timeline?: NonNullable<Json>
           title: string
+          topic_id?: string | null
           updated_at?: string
+          workflow_status?: string
         }
         Update: {
           ai_generated?: boolean
           ai_model?: string | null
           ai_provider?: string | null
+          author_name?: string
           body?: string
+          content_updated_at?: string
+          cover_caption?: string
+          cover_credit?: string
           cover_image_alt?: string
           cover_image_url?: string
+          cover_license?: string
+          cover_path?: string | null
+          cover_source_url?: string
           created_at?: string
           created_by?: string | null
           excerpt?: string
@@ -477,14 +582,23 @@ export type Database = {
           id?: string
           internal_links?: NonNullable<Json>
           is_published?: boolean
+          key_facts?: NonNullable<Json>
           meta_description?: string
           meta_title?: string
+          noindex?: boolean
           primary_keyword?: string
           published_at?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
           secondary_keywords?: string[]
+          section?: string
           slug?: string
+          sources?: NonNullable<Json>
+          timeline?: NonNullable<Json>
           title?: string
+          topic_id?: string | null
           updated_at?: string
+          workflow_status?: string
         }
         Relationships: [
           {
@@ -494,7 +608,52 @@ export type Database = {
             referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "guides_reviewed_by_fkey"
+            columns: ["reviewed_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "guides_topic_id_fkey"
+            columns: ["topic_id"]
+            isOneToOne: false
+            referencedRelation: "news_topics"
+            referencedColumns: ["id"]
+          },
         ]
+      }
+      news_topics: {
+        Row: {
+          created_at: string
+          description: string
+          id: string
+          is_active: boolean
+          name: string
+          slug: string
+          sort_order: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          description?: string
+          id?: string
+          is_active?: boolean
+          name: string
+          slug: string
+          sort_order?: number
+        }
+        Update: {
+          created_at?: string
+          description?: string
+          id?: string
+          is_active?: boolean
+          name?: string
+          slug?: string
+          sort_order?: number
+        }
+        Relationships: []
       }
       order_items: {
         Row: {
@@ -964,6 +1123,309 @@ export type Database = {
           },
         ]
       }
+      seo_audits: {
+        Row: {
+          created_at: string
+          details: NonNullable<Json>
+          error: string | null
+          id: string
+          issues: number
+          origin: string
+          pages: number
+          score: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          details?: NonNullable<Json>
+          error?: string | null
+          id?: string
+          issues: number
+          origin?: string
+          pages: number
+          score: number
+        }
+        Update: {
+          created_at?: string
+          details?: NonNullable<Json>
+          error?: string | null
+          id?: string
+          issues?: number
+          origin?: string
+          pages?: number
+          score?: number
+        }
+        Relationships: []
+      }
+      seo_calendar: {
+        Row: {
+          audience: string
+          created_at: string
+          guide_id: string | null
+          id: string
+          intent: string
+          objective: string
+          outline: string
+          planned_on: string | null
+          primary_keyword: string
+          priority: string
+          secondary_keywords: string[]
+          section: string
+          status: string
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          audience?: string
+          created_at?: string
+          guide_id?: string | null
+          id?: string
+          intent?: string
+          objective?: string
+          outline?: string
+          planned_on?: string | null
+          primary_keyword?: string
+          priority?: string
+          secondary_keywords?: string[]
+          section?: string
+          status?: string
+          title: string
+        }
+        Update: {
+          audience?: string
+          created_at?: string
+          guide_id?: string | null
+          id?: string
+          intent?: string
+          objective?: string
+          outline?: string
+          planned_on?: string | null
+          primary_keyword?: string
+          priority?: string
+          secondary_keywords?: string[]
+          section?: string
+          status?: string
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "seo_calendar_guide_id_fkey"
+            columns: ["guide_id"]
+            isOneToOne: false
+            referencedRelation: "guides"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      seo_keyword_assignments: {
+        Row: {
+          created_at: string
+          id: string
+          is_primary: boolean
+          keyword_id: string
+          page_id: string
+          page_type: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          is_primary?: boolean
+          keyword_id: string
+          page_id: string
+          page_type: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          is_primary?: boolean
+          keyword_id?: string
+          page_id?: string
+          page_type?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "seo_keyword_assignments_keyword_id_fkey"
+            columns: ["keyword_id"]
+            isOneToOne: false
+            referencedRelation: "seo_keywords"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      seo_keywords: {
+        Row: {
+          category: string
+          created_at: string
+          expression: string
+          id: string
+          intent: string
+          norm: string | null
+          source: string
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          category?: string
+          created_at?: string
+          expression: string
+          id?: string
+          intent?: string
+          norm?: never
+          source?: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          expression?: string
+          id?: string
+          intent?: string
+          norm?: never
+          source?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      seo_metadata: {
+        Row: {
+          description: string
+          id: string
+          image_url: string
+          noindex: boolean
+          page_id: string
+          page_type: string
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          description?: string
+          id?: string
+          image_url?: string
+          noindex?: boolean
+          page_id: string
+          page_type: string
+          title?: string
+          updated_at?: string
+        }
+        Update: {
+          description?: string
+          id?: string
+          image_url?: string
+          noindex?: boolean
+          page_id?: string
+          page_type?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      seo_redirects: {
+        Row: {
+          created_at: string
+          from_path: string
+          id: string
+          note: string
+          to_path: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          from_path: string
+          id?: string
+          note?: string
+          to_path?: string | null
+        }
+        Update: {
+          created_at?: string
+          from_path?: string
+          id?: string
+          note?: string
+          to_path?: string | null
+        }
+        Relationships: []
+      }
+      seo_search_metrics: {
+        Row: {
+          clicks: number
+          ctr: number
+          dimension: string
+          id: string
+          impressions: number
+          label: string
+          position: number
+          synced_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          clicks: number
+          ctr: number
+          dimension: string
+          id?: string
+          impressions: number
+          label: string
+          position: number
+          synced_at?: string
+        }
+        Update: {
+          clicks?: number
+          ctr?: number
+          dimension?: string
+          id?: string
+          impressions?: number
+          label?: string
+          position?: number
+          synced_at?: string
+        }
+        Relationships: []
+      }
+      seo_suggestions: {
+        Row: {
+          content_hash: string
+          created_at: string
+          decided_at: string | null
+          decided_by: string | null
+          id: string
+          page_id: string
+          page_label: string
+          page_path: string
+          page_type: string
+          payload: NonNullable<Json>
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          content_hash?: string
+          created_at?: string
+          decided_at?: string | null
+          decided_by?: string | null
+          id?: string
+          page_id: string
+          page_label?: string
+          page_path?: string
+          page_type: string
+          payload: NonNullable<Json>
+          status?: string
+        }
+        Update: {
+          content_hash?: string
+          created_at?: string
+          decided_at?: string | null
+          decided_by?: string | null
+          id?: string
+          page_id?: string
+          page_label?: string
+          page_path?: string
+          page_type?: string
+          payload?: NonNullable<Json>
+          status?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           created_at: string
@@ -1006,6 +1468,7 @@ export type Database = {
         Returns: string
       }
       assert_admin: { Args: Record<PropertyKey, never>; Returns: undefined }
+      can_edit_content: { Args: { _user_id: string }; Returns: boolean }
       can_edit_product_files: {
         Args: { _product_id: string }
         Returns: boolean
@@ -1055,6 +1518,10 @@ export type Database = {
         Args: { _grant: boolean; _user_id: string }
         Returns: undefined
       }
+      set_editor_role: {
+        Args: { _grant: boolean; _user_id: string }
+        Returns: undefined
+      }
       set_payment_mode: { Args: { _mode: string }; Returns: undefined }
       set_seller_status: {
         Args: {
@@ -1065,7 +1532,7 @@ export type Database = {
       }
     }
     Enums: {
-      app_role: "admin" | "seller" | "customer"
+      app_role: "admin" | "seller" | "customer" | "editor"
       application_status: "pending" | "approved" | "rejected"
       order_status: "pending" | "paid" | "failed" | "refunded"
       product_status: "draft" | "pending" | "approved" | "rejected" | "archived"
@@ -1197,7 +1664,7 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      app_role: ["admin", "seller", "customer"],
+      app_role: ["admin", "seller", "customer", "editor"],
       application_status: ["pending", "approved", "rejected"],
       order_status: ["pending", "paid", "failed", "refunded"],
       product_status: ["draft", "pending", "approved", "rejected", "archived"],

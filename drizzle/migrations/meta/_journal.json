@@ -57,6 +57,13 @@
       "when": 1798647994678,
       "tag": "0007_fiches_ebook_completes",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1798649709023,
+      "tag": "0008_actualite_ia_et_centre_seo",
+      "breakpoints": true
     }
   ]
 }
