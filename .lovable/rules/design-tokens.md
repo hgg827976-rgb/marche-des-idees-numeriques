@@ -1,6 +1,6 @@
 # Design Tokens
 
-Token reference for **Marche Des Idees Numeriques**. Use utility classes and CSS variables — never raw values.
+Token reference for **Digital Market Ia**. Use utility classes and CSS variables — never raw values.
 
 ## Colors
 

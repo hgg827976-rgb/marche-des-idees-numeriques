@@ -1,6 +1,6 @@
 # Components
 
-Component catalog for **Marche Des Idees Numeriques**. Import all components from `@ws-1ed0c55be48c1725f5d0/6620f052-bfbf-4d59-96a7-419ab0dd0286`.
+Component catalog for **Digital Market Ia**. Import all components from `@ws-1ed0c55be48c1725f5d0/6620f052-bfbf-4d59-96a7-419ab0dd0286`.
 
 ### AiStudioEditor
 
@@ -80,6 +80,37 @@ import { AlertDialogTitle } from "@ws-1ed0c55be48c1725f5d0/6620f052-bfbf-4d59-96
 import { AlertDialogTrigger } from "@ws-1ed0c55be48c1725f5d0/6620f052-bfbf-4d59-96a7-419ab0dd0286"
 ```
 
+### ArticleCover
+
+```ts
+import { ArticleCover } from "@ws-1ed0c55be48c1725f5d0/6620f052-bfbf-4d59-96a7-419ab0dd0286"
+```
+
+**Props:**
+
+| Prop | Type | Default |
+|---|---|---|
+| `guideId` | string | `—` |
+| `value` | any | `—` |
+| `onChange` | function | `—` |
+| `imagePrompt` | string | `—` |
+| `visualIdeas` | any | `—` |
+| `searchHint` | string | `—` |
+
+### ArticleEditor
+
+```ts
+import { ArticleEditor } from "@ws-1ed0c55be48c1725f5d0/6620f052-bfbf-4d59-96a7-419ab0dd0286"
+```
+
+**Props:**
+
+| Prop | Type | Default |
+|---|---|---|
+| `initial` | any | `—` |
+| `isNew` | boolean | `—` |
+| `onSaved` | function | `—` |
+
 ### Button
 
 ```ts
@@ -135,6 +166,33 @@ import { Constants } from "@ws-1ed0c55be48c1725f5d0/6620f052-bfbf-4d59-96a7-419a
 ```ts
 import { CookieBanner } from "@ws-1ed0c55be48c1725f5d0/6620f052-bfbf-4d59-96a7-419ab0dd0286"
 ```
+
+### CvForm
+
+```ts
+import { CvForm } from "@ws-1ed0c55be48c1725f5d0/6620f052-bfbf-4d59-96a7-419ab0dd0286"
+```
+
+**Props:**
+
+| Prop | Type | Default |
+|---|---|---|
+| `cv` | any | `—` |
+| `onChange` | function | `—` |
+| `disabled` | boolean | `false` |
+
+### CvPreview
+
+```ts
+import { CvPreview } from "@ws-1ed0c55be48c1725f5d0/6620f052-bfbf-4d59-96a7-419ab0dd0286"
+```
+
+**Props:**
+
+| Prop | Type | Default |
+|---|---|---|
+| `cv` | any | `—` |
+| `className` | string | `space-y-6 px-6 py-7 sm:px-10` |
 
 ### Dialog
 
@@ -286,6 +344,45 @@ import { DropdownMenuSubTrigger } from "@ws-1ed0c55be48c1725f5d0/6620f052-bfbf-4
 import { DropdownMenuTrigger } from "@ws-1ed0c55be48c1725f5d0/6620f052-bfbf-4d59-96a7-419ab0dd0286"
 ```
 
+### EbookDetails
+
+```ts
+import { EbookDetails } from "@ws-1ed0c55be48c1725f5d0/6620f052-bfbf-4d59-96a7-419ab0dd0286"
+```
+
+**Props:**
+
+| Prop | Type | Default |
+|---|---|---|
+| `ebook` | any | `—` |
+| `previewUrl` | string | `—` |
+
+### EbookFields
+
+```ts
+import { EbookFields } from "@ws-1ed0c55be48c1725f5d0/6620f052-bfbf-4d59-96a7-419ab0dd0286"
+```
+
+**Props:**
+
+| Prop | Type | Default |
+|---|---|---|
+| `value` | any | `—` |
+
+### EbookMedia
+
+```ts
+import { EbookMedia } from "@ws-1ed0c55be48c1725f5d0/6620f052-bfbf-4d59-96a7-419ab0dd0286"
+```
+
+**Props:**
+
+| Prop | Type | Default |
+|---|---|---|
+| `product` | any | `—` |
+| `locked` | boolean | `false` |
+| `admin` | boolean | `false` |
+
 ### Empty
 
 ```ts
@@ -308,6 +405,12 @@ import { FileManager } from "@ws-1ed0c55be48c1725f5d0/6620f052-bfbf-4d59-96a7-41
 
 ```ts
 import { Footer } from "@ws-1ed0c55be48c1725f5d0/6620f052-bfbf-4d59-96a7-419ab0dd0286"
+```
+
+### GscError
+
+```ts
+import { GscError } from "@ws-1ed0c55be48c1725f5d0/6620f052-bfbf-4d59-96a7-419ab0dd0286"
 ```
 
 ### GuideArticleView
@@ -334,6 +437,12 @@ import { Input } from "@ws-1ed0c55be48c1725f5d0/6620f052-bfbf-4d59-96a7-419ab0dd
 import { Label } from "@ws-1ed0c55be48c1725f5d0/6620f052-bfbf-4d59-96a7-419ab0dd0286"
 ```
 
+### LatestNews
+
+```ts
+import { LatestNews } from "@ws-1ed0c55be48c1725f5d0/6620f052-bfbf-4d59-96a7-419ab0dd0286"
+```
+
 ### LegalPage
 
 ```ts
@@ -357,6 +466,31 @@ import { Loading } from "@ws-1ed0c55be48c1725f5d0/6620f052-bfbf-4d59-96a7-419ab0
 ```ts
 import { Logo } from "@ws-1ed0c55be48c1725f5d0/6620f052-bfbf-4d59-96a7-419ab0dd0286"
 ```
+
+### NewsBrowser
+
+```ts
+import { NewsBrowser } from "@ws-1ed0c55be48c1725f5d0/6620f052-bfbf-4d59-96a7-419ab0dd0286"
+```
+
+### NewsCover
+
+```ts
+import { NewsCover } from "@ws-1ed0c55be48c1725f5d0/6620f052-bfbf-4d59-96a7-419ab0dd0286"
+```
+
+### NewsGrid
+
+```ts
+import { NewsGrid } from "@ws-1ed0c55be48c1725f5d0/6620f052-bfbf-4d59-96a7-419ab0dd0286"
+```
+
+**Props:**
+
+| Prop | Type | Default |
+|---|---|---|
+| `items` | any | `—` |
+| `level` | h2 · h3 | `h3` |
 
 ### Notice
 
@@ -490,6 +624,21 @@ import { SelectTrigger } from "@ws-1ed0c55be48c1725f5d0/6620f052-bfbf-4d59-96a7-
 import { SelectValue } from "@ws-1ed0c55be48c1725f5d0/6620f052-bfbf-4d59-96a7-419ab0dd0286"
 ```
 
+### SerpPreview
+
+```ts
+import { SerpPreview } from "@ws-1ed0c55be48c1725f5d0/6620f052-bfbf-4d59-96a7-419ab0dd0286"
+```
+
+**Props:**
+
+| Prop | Type | Default |
+|---|---|---|
+| `title` | string | `—` |
+| `description` | string | `—` |
+| `path` | string | `—` |
+| `image` | string | `—` |
+
 ### Sheet
 
 ```ts
@@ -556,6 +705,12 @@ import { SheetTitle } from "@ws-1ed0c55be48c1725f5d0/6620f052-bfbf-4d59-96a7-419
 import { SheetTrigger } from "@ws-1ed0c55be48c1725f5d0/6620f052-bfbf-4d59-96a7-419ab0dd0286"
 ```
 
+### SourceError
+
+```ts
+import { SourceError } from "@ws-1ed0c55be48c1725f5d0/6620f052-bfbf-4d59-96a7-419ab0dd0286"
+```
+
 ### Stat
 
 ```ts
@@ -590,6 +745,12 @@ import { Todo } from "@ws-1ed0c55be48c1725f5d0/6620f052-bfbf-4d59-96a7-419ab0dd0
 
 ```ts
 import { Toggle } from "@ws-1ed0c55be48c1725f5d0/6620f052-bfbf-4d59-96a7-419ab0dd0286"
+```
+
+### TopicLinks
+
+```ts
+import { TopicLinks } from "@ws-1ed0c55be48c1725f5d0/6620f052-bfbf-4d59-96a7-419ab0dd0286"
 ```
 
 ### UserError

@@ -1,8 +1,8 @@
 {
   "meta": {
-    "name": "Marche Des Idees Numeriques",
+    "name": "Digital Market Ia",
     "package": "@ws-1ed0c55be48c1725f5d0/6620f052-bfbf-4d59-96a7-419ab0dd0286",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "framework": "react",
     "css_framework": "tailwind",
     "starter_template": "custom_design_system_tailwind",
@@ -11,16 +11,17 @@
     ],
     "source_type": "local",
     "source_manifest": {
-      "#enrichment": "6497c12972b4d2304b3bd05b2621006882764c55c6be4b0d050df95cae570b9a",
+      "#enrichment": "ab448ab468b4c023912410d62e812d60dce9a78286a00df7153d83a7fd13587c",
       ".gitignore": "6d9e901a692b46a83707c245fb03bc91",
       ".lovable/meta.yaml": "954a981e8847ec1692669dbb04ae9ae9",
       ".lovable/north-star/north-star.md": "ce05de6674e00a210b4ac2df8b9643dc",
+      ".lovable/plan.md": "701751b1de137f1b6ed89e7e811708c9",
       ".lovable/plan/faire-fonctionner-le-studio-ia-avec-une-clé-gemini-valide-2026-12-30.md": "c3c4849086000f0e60fd287811ac561c",
       ".lovable/project.json": "f2dddaf7673c2899ebdd0a8a099cde96",
       ".lovable/sources.yaml": "ee6247f6fe77fe1387244cd3c757e6a3",
       ".prettierignore": "7279a476f196a2da5f7edd18db568dc6",
       ".prettierrc": "185ef0234746ab738ac1ab6cec5e2bd9",
-      "AGENTS.md": "ddbfd76f82f3a6904cb07100f467e29b",
+      "AGENTS.md": "d6d675784bea75d7d9cbea240f06748d",
       "README.md": "8faee645cfc0ab315f696d880f985929",
       "bunfig.toml": "02c11aa7752f7340eb381baf51963668",
       "components.json": "30d3d035361ce807021f5c54620962e9",
@@ -30,32 +31,51 @@
       "drizzle/migrations/0002_demos_non_achetables.sql": "15c6189fb3cd7e48ff77eb290f8e5e79",
       "drizzle/migrations/0003_studio_ia_guides_and_history.sql": "14dd40451f7cb2e11ac9acee3161e8f7",
       "drizzle/migrations/0004_studio_ia_verrou_et_reprise.sql": "fdf8e02ab9c931bb3965b43e65f7a55a",
+      "drizzle/migrations/0005_generateur_cv_quota.sql": "4fb96aaa17716ffe88c4069c4b8a60ff",
+      "drizzle/migrations/0006_cv_une_redaction_par_personne.sql": "3623f291c542145c9eec5678cbe781f2",
+      "drizzle/migrations/0007_fiches_ebook_completes.sql": "333987d35780afdcde3e29875537599a",
+      "drizzle/migrations/0008_actualite_ia_et_centre_seo.sql": "719a93811403ef8dcb9bb10982d1d554",
       "drizzle/migrations/meta/0000_snapshot.json": "a4525f8a807c0281f9c6222c608341cc",
       "drizzle/migrations/meta/0001_snapshot.json": "d2fe93a704c0a805e01c1ddcd973874d",
       "drizzle/migrations/meta/0002_snapshot.json": "abb8bf19281584b035a37289d11e49e2",
       "drizzle/migrations/meta/0003_snapshot.json": "281cf49c956aa00d43222a079cceb7b9",
       "drizzle/migrations/meta/0004_snapshot.json": "edf255a64b315db2856bc2c1dfdccd4a",
-      "drizzle/migrations/meta/_journal.json": "8f9bcc2bc0d41b022a38dd118d187934",
+      "drizzle/migrations/meta/0005_snapshot.json": "0525696894519353e7092a3999a7fe1d",
+      "drizzle/migrations/meta/0006_snapshot.json": "508cfb6f49730a5b2d93aff7c6a06b63",
+      "drizzle/migrations/meta/0007_snapshot.json": "70f98e516af8ef8276ab1482e8442df7",
+      "drizzle/migrations/meta/0008_snapshot.json": "141a3330837f33cd2afb7a8657bb6cbe",
+      "drizzle/migrations/meta/_journal.json": "8cc30cde273dbe9435860b59e6363a65",
       "drizzle/schema.ts": "a60267d05d7dd11572f02686241f37c6",
       "eslint.config.js": "653b9933038bf5dcf6fcfd0889774f99",
-      "package.json": "998f695b3b2fe8b64fbfcb4b25170274",
+      "package.json": "64757b6cfd8297ac1ce1253ed486764b",
       "public/favicon.svg": "eec524af345adaad8a3ed583b63f17ba",
-      "roadmap.md": "f2fb7f5110e164dc6a0f20af67cf6d22",
+      "public/llms.txt": "c08a2abc92b20aed219db21123b59022",
+      "roadmap.md": "cd226da7d74cbd653e430a7236a63843",
+      "src/assets/fonts/cv-noto-sans-400.ttf": "5d75b7079ebb619e226dc126e758aebc",
+      "src/assets/fonts/cv-noto-sans-700.ttf": "8ee8e1fce80db4aa9cdada660e44ae45",
       "src/components/site/ai-studio-editor.tsx": "f775e753cfd5eda774e6a7dd47e752a7",
       "src/components/site/ai-studio-form.tsx": "0ffa9cf2fa43f8fd3c86e46acd12e424",
+      "src/components/site/article-cover.tsx": "32e72645e0d8168bdb06484de3fe3c05",
+      "src/components/site/article-editor.tsx": "ab9e02a54ea1327d8d23f2b6f284f4cf",
       "src/components/site/cart-reminder.tsx": "ab565deea5456bcd3d01f2110680b2bc",
       "src/components/site/catalog-view.tsx": "19ddc4ae1bd8be25eb323287e869ba4f",
       "src/components/site/confirm.tsx": "94d7eb1cea75201d374b69b43f0bf23c",
       "src/components/site/cookie-banner.tsx": "396ef16eedc3c2363debb7b33105377d",
-      "src/components/site/footer.tsx": "4298b17350e00e9765fdf3ed92b006be",
-      "src/components/site/guide-content.tsx": "df47cadcc74b4de804808d3ce4f782d3",
-      "src/components/site/header.tsx": "abe304b4ef7231c481a751e143d98af4",
+      "src/components/site/cv-form.tsx": "61e5887a04a95d82cdec01dafca2377b",
+      "src/components/site/cv-preview.tsx": "ba5fd832433d1351af2300765efab6be",
+      "src/components/site/ebook-details.tsx": "0fae546dcc40fcd38df3b36aed300ffc",
+      "src/components/site/ebook-editor.tsx": "c5b4cf6870e927b425b03bcafac2c74d",
+      "src/components/site/footer.tsx": "769e8c954fb515c862025ca4e55f0e40",
+      "src/components/site/guide-content.tsx": "be0fa291cb922cd5e2c08ef460886844",
+      "src/components/site/header.tsx": "360a551fcad8a23da92297ae9f7f9266",
       "src/components/site/legal.tsx": "8ceabac9ac35e9e401c766b784d17ee6",
       "src/components/site/logo.tsx": "24ac8f5d42b119256cc9e1ee4c68a3ee",
+      "src/components/site/news-list.tsx": "7d25d8f82ac0ba91246c3d0391ee2578",
       "src/components/site/paged-list.tsx": "99f617fb579649b79413a8e8782f085a",
-      "src/components/site/product-card.tsx": "7d2cc405ff06f465135e9692c55ceb9e",
-      "src/components/site/product-cover.tsx": "afe5843bf1404af1b21e7c6792327e45",
-      "src/components/site/product-editor.tsx": "045fd1b128ff444f4f6be0673ecda344",
+      "src/components/site/product-card.tsx": "81068058a495855af9c437277a1321c4",
+      "src/components/site/product-cover.tsx": "188ac698621e0e4b3792464954cd6ddb",
+      "src/components/site/product-editor.tsx": "7ee053530429706940d4578dcdae5099",
+      "src/components/site/serp-preview.tsx": "b3746a0cd6114163d743ea292b29befc",
       "src/components/site/ui.tsx": "b3d3a142fc82b67f5c87ce30dfc23fbf",
       "src/components/ui/accordion.tsx": "55f9dda62b4e3913c9b23e5015a86aef",
       "src/components/ui/alert-dialog.tsx": "96350e949e9b7b674545430a410ab89c",
@@ -103,11 +123,13 @@
       "src/components/ui/toggle-group.tsx": "ac26383acf721d116ca8e3ab5c5355d5",
       "src/components/ui/toggle.tsx": "1033d783f674b408dd3d1e15a637c07b",
       "src/components/ui/tooltip.tsx": "67d71db5a1ab935695d1def497f5b8a6",
+      "src/generated/ai-gateway/models.d.cts": "da4147535184e80f3828f188e739f53f",
+      "src/generated/ai-gateway/models.d.ts": "da4147535184e80f3828f188e739f53f",
       "src/hooks/use-cart-products.ts": "08091259e66a9516a8d6eafa0a72524a",
       "src/hooks/use-data.ts": "e5b7df1ab95fd0ea3fab1727b519dc0f",
       "src/hooks/use-mobile.tsx": "c0a0bdd4638c391a1dd06ac82074e60b",
       "src/hooks/use-sign-out.ts": "45115357933fd768d6ffa928a8a445bb",
-      "src/index.ts": "9219ecf2be3a8c4c84822500433ad2c5",
+      "src/index.ts": "3ae6d2033317ae36d7e57933aa652314",
       "src/integrations/lovable/index.ts": "e9cf6e6968dd0392b2222ee0745ecece",
       "src/integrations/supabase/auth-attacher.ts": "dad043cda134d909e52de0346c16625e",
       "src/integrations/supabase/auth-middleware.ts": "eabaf8c8ba32205717921ce5f255185e",
@@ -115,31 +137,52 @@
       "src/integrations/supabase/client.ts": "a34fff98ffd5501f65a07e0b1fb5b283",
       "src/integrations/supabase/cron-auth.ts": "6c04781ff98ada5977945fae55d39385",
       "src/integrations/supabase/previewAuthStorage.ts": "7cdafad5272902b4d6c93a03ff5e7f6d",
-      "src/integrations/supabase/types.ts": "bafc1ea4c04fff0ed3a5159dc0f7053e",
+      "src/integrations/supabase/types.ts": "27735f4472d122da671ac73023f6f126",
       "src/lib/ai-studio.functions.ts": "71ac8eb48acba0bb0a768b5f1f18e2d0",
-      "src/lib/ai-studio.server.ts": "3cdf267eb88df1d4cc6327f810dd0674",
-      "src/lib/ai-studio.types.ts": "ef7efb806211bc4b72c36f004e62cb54",
+      "src/lib/ai-studio.server.ts": "9625e824764ea71970d9646ffe5bcfea",
+      "src/lib/ai-studio.types.ts": "2890dbe1e11b825bb240c1684c2afc14",
+      "src/lib/article-ai.server.ts": "a257284209fc33377f6a41c931cee0a7",
+      "src/lib/article-head.ts": "a8eeb3b1a9ae5c77d888bf09b1ae41c9",
+      "src/lib/article-store.ts": "536624ec81eb240708263e635370a0c2",
+      "src/lib/articles.functions.ts": "3717f73651ac46d12d14bc491141a9b3",
+      "src/lib/articles.ts": "d285dd63491573a132bd729fb51c98bf",
       "src/lib/cart.ts": "6ef3807dfc2c5d7f50771a06aa7dff0c",
-      "src/lib/catalog.functions.ts": "09c358259c58cf5e2d907642a12f27cb",
+      "src/lib/catalog.functions.ts": "3bd784496bb50586a55c57538c710490",
       "src/lib/consent-defaults.ts": "6c9a59fd90a786fdafc45781546ff22b",
       "src/lib/consent.ts": "ae5db24b349ab652d65dace776e5ed8c",
+      "src/lib/cv-pdf.ts": "230a74a6a09ad9e2be5ee5dc1cf23a70",
+      "src/lib/cv.functions.ts": "ce804d81dbeff3881ec24393e40a296a",
+      "src/lib/cv.server.ts": "d287ec976c79f58eda3fc03587b64b98",
+      "src/lib/cv.ts": "42b0a646089442b484968ecdfc99813f",
+      "src/lib/ebook.ts": "73466f9fddd4c8d28a8a9c9a1da2b2ba",
       "src/lib/error-capture.ts": "f630d9686a9a989170f22eff4de7b30d",
       "src/lib/error-page.ts": "1c834ad2d52771027361509f58e129a6",
-      "src/lib/filters.ts": "77ce23838e419dc0c2430c228c9836e9",
+      "src/lib/filters.ts": "f42e561ff5aa164599669e6ea3493cbd",
       "src/lib/format.ts": "b4721df32ee61cda30150ad4886bd0f1",
       "src/lib/github.functions.ts": "c34b9b3da01277718115bc8efa8b99fc",
       "src/lib/github.server.ts": "8ddc2d8183174a6487085c0b9bfa5af2",
       "src/lib/lovable-error-reporting.ts": "920280997099588d609de792663bcbf0",
+      "src/lib/news.functions.ts": "e82098a03ec92131093a6461035ad159",
       "src/lib/payment.functions.ts": "3a07c1ffc14c0be23cc914ff09ff11d0",
-      "src/lib/queries.ts": "6dd802ba114e56366f3054153b81b5c4",
-      "src/lib/seo.ts": "c4a37654644fe42827d4b1f4bb22de18",
+      "src/lib/queries.ts": "024df7790c4807191e595865dfd8637e",
+      "src/lib/seo-audit.ts": "203b7bb698369042fff85e541434dec3",
+      "src/lib/seo-center.functions.ts": "2473f35e946bdc0c970d79c2ee711049",
+      "src/lib/seo-center.server.ts": "e293095108ea1db14464018c3aad0455",
+      "src/lib/seo-overrides.server.ts": "25b853fd487db75665102251b6177c55",
+      "src/lib/seo.ts": "9a60537b0be483076b8753943f6a70de",
       "src/lib/shop.functions.ts": "58962089c99f5054df3e7be20e368cbf",
+      "src/lib/source-fetch.server.ts": "2101d4a5b18cb694cd96443193833951",
+      "src/lib/static-pages.ts": "77e4998bf840fae7c90aac2fb10223a5",
       "src/lib/stripe.server.ts": "9bd988f3634b5048f96b9ce467cb9574",
       "src/lib/utils.ts": "d9837f38cc05303254571985e3164050",
-      "src/routeTree.gen.ts": "833020e0fbd42bb16a5ba3ae44276fd3",
+      "src/routeTree.gen.ts": "71037347cd33351f25e652c1608b0373",
       "src/router.tsx": "d448cb947dcf9afe7d0cf849cd6ad7f0",
       "src/routes/README.md": "b3a2f259b66fd1a11f54b6d5ac83bf57",
-      "src/routes/__root.tsx": "1bcfd1f0bd0772f84c122acd7c97ad17",
+      "src/routes/__root.tsx": "b5083d6d20349e50c7fa315479daa116",
+      "src/routes/_authenticated/admin.articles.$id.tsx": "99ba60cd0de41bf10da78038c09a08a1",
+      "src/routes/_authenticated/admin.articles.generator.tsx": "8eaccd14699ed3a9c27cbfe11042a6ec",
+      "src/routes/_authenticated/admin.articles.index.tsx": "cd490716331365529ea8572a58559638",
+      "src/routes/_authenticated/admin.articles.themes.tsx": "6823b86715cf381041575d1406ebf898",
       "src/routes/_authenticated/admin.categories.tsx": "5583047c718f582859d50082fa16dbb5",
       "src/routes/_authenticated/admin.commandes.$id.tsx": "69dc96dcc39aca332df09da89d925b3d",
       "src/routes/_authenticated/admin.commandes.index.tsx": "aa240bb38a8c691e72b231e5e47da554",
@@ -151,11 +194,11 @@
       "src/routes/_authenticated/admin.index.tsx": "a060425a5d6b943fa2e669ef321f99fc",
       "src/routes/_authenticated/admin.journaux.tsx": "f8abf3bcd0c375c1b45ef27f62473741",
       "src/routes/_authenticated/admin.messages.tsx": "6a4dc32b5138c377d6261ce0bc8591c7",
-      "src/routes/_authenticated/admin.parametres.tsx": "e8a0fac1669426b0a154c0c431c93c29",
-      "src/routes/_authenticated/admin.produits.$id.tsx": "e7a5bd279a7d0c1345300ff0f2992c47",
+      "src/routes/_authenticated/admin.parametres.tsx": "991597ff1390bbf565e9526afc9ae1ab",
+      "src/routes/_authenticated/admin.produits.$id.tsx": "b1976e9742f02fd25e6238dd17403b1c",
       "src/routes/_authenticated/admin.produits.index.tsx": "14325a6eaea25c135795730a201db174",
       "src/routes/_authenticated/admin.studio-ia.tsx": "3bd7b38a4502fe249c51ef88e865a74b",
-      "src/routes/_authenticated/admin.tsx": "2b99184388b4114e1d5c20ece6d10563",
+      "src/routes/_authenticated/admin.tsx": "a019adc397182a29c67471aee3b22f15",
       "src/routes/_authenticated/admin.utilisateurs.tsx": "68bbb31a78c4612137c9e775d47b710b",
       "src/routes/_authenticated/admin.vendeurs.tsx": "5247d29421ac909f8c4b67bd0ef20caf",
       "src/routes/_authenticated/compte.bibliotheque.tsx": "1a7085917473ce7895a99cf01602a929",
@@ -165,37 +208,46 @@
       "src/routes/_authenticated/compte.tsx": "72aee26e7f0b35441d0368260ad50c76",
       "src/routes/_authenticated/route.tsx": "9592c8e3da6b14a76ec2c64e978534e6",
       "src/routes/_authenticated/vendeur.index.tsx": "39cc7a381fadc52a6de6cdf8bd48ffd3",
-      "src/routes/_authenticated/vendeur.produits.$id.tsx": "5394f6cf4328abfadf89d3995d171341",
+      "src/routes/_authenticated/vendeur.produits.$id.tsx": "a8c55039aa82819878f463fce4e7a578",
       "src/routes/_authenticated/vendeur.tsx": "a2d0c13dc5c819ebaeb17cd122df581f",
-      "src/routes/a-propos.tsx": "9ec4e774560caad66f5e3d1893def195",
+      "src/routes/a-propos.tsx": "24c546e1494ecfbd8b8ea228165d4f1b",
+      "src/routes/actualite-ia-tech.$slug.tsx": "463a8060e3d0687387c370e40635b934",
+      "src/routes/actualite-ia-tech.index.tsx": "e7e2161d91f8390c1508af61bea969bb",
+      "src/routes/actualite-ia-tech.themes.$topic.tsx": "1837bcc39676a16fc67544d298a98fe0",
+      "src/routes/api/public/article-media.$id.ts": "e878f984bcb1c438074edce7ba39df56",
+      "src/routes/api/public/product-media.$id.$kind.ts": "09dd8a9eac14fe3178b46912188b8686",
       "src/routes/api/public/stripe-webhook.ts": "3dbc15e2e56f444fbeba5c199ebbdd58",
       "src/routes/auth.tsx": "d294eba1a4a4d825e25c398018963e41",
-      "src/routes/catalogue.tsx": "e2ea15ea965e827b10883d0aecee86b9",
-      "src/routes/categories.$slug.tsx": "ca4a14e77cd612ff5545c9767b9d6f32",
-      "src/routes/categories.index.tsx": "21bde88cfc2b79d4509f79c54750fa08",
-      "src/routes/cgv.tsx": "2c62f3904e804ef5a21bfc898d8f4eef",
-      "src/routes/confidentialite.tsx": "579f4c2cac16d3f54925a31b8a89827c",
-      "src/routes/contact.tsx": "791c439220a431ce8f82e922b0e6be80",
-      "src/routes/cookies.tsx": "445e640491bde1c6fba2ed4f72ad4170",
-      "src/routes/faq.tsx": "906c0df4aa13629c72a83d0bf4152bbe",
-      "src/routes/guides.$slug.tsx": "9249afa11f30aba54e76415caee01bd4",
-      "src/routes/guides.index.tsx": "76627018430d6f60e26a3d8e783d6a55",
-      "src/routes/index.tsx": "b6b8b9ee898c6f1f8e5ade586b37ee5f",
-      "src/routes/mentions-legales.tsx": "c949a40f5dac3d2264703e01c6eaa04e",
+      "src/routes/catalogue.tsx": "215ff13685dbfa9a184d07ea9ebabec0",
+      "src/routes/categories.$slug.tsx": "81f8f23b73a399bbc177fd3422286016",
+      "src/routes/categories.index.tsx": "a329d7e9194cedbdafdbdd112455f403",
+      "src/routes/cgv.tsx": "2d3a6e78fbf0b41044c92688e1f26556",
+      "src/routes/confidentialite.tsx": "10e093e85b545fa1bf78b062a8178e5b",
+      "src/routes/contact.tsx": "7b77594027d06820f976a3b51d60d9b3",
+      "src/routes/cookies.tsx": "12e66c4f6533cdac8a722c7fd4f7967d",
+      "src/routes/faq.tsx": "fad7657f9d6dd19bd082cf9d419ad4c9",
+      "src/routes/generateur-cv.tsx": "e5a93ecd6c1f82ab0be0951b967d3b67",
+      "src/routes/guides.$slug.tsx": "bde73466cbf9ed52f98619c0a9f63ce2",
+      "src/routes/guides.index.tsx": "24e80525bfbd2ad8bf74f6b86660b556",
+      "src/routes/index.tsx": "55e142f23abb8fa6cbf073ddea237bc5",
+      "src/routes/mentions-legales.tsx": "86bc3dd50a199dc7fd33daed5d22347f",
       "src/routes/paiement.tsx": "8297b57bb8a44c5784792b2d4f18c3e8",
-      "src/routes/panier.tsx": "35a8e2528df39fe75b8bb7ac1c12e3bc",
-      "src/routes/produit.$slug.tsx": "bc772ae21afcc8a5361bc85381d8a4eb",
-      "src/routes/remboursement.tsx": "5ff4206b96239e3e7c980cc14bbd9241",
+      "src/routes/panier.tsx": "24992f8472bb438fba79725e66a4b1bc",
+      "src/routes/produit.$slug.tsx": "bca014c35434f7f4236ec3d8aa89a7b9",
+      "src/routes/remboursement.tsx": "5ffd79d3eafb7a01ee81cb15eda28956",
       "src/routes/reset-password.tsx": "1e16d8cd44674c0751d11b6f0133165b",
-      "src/routes/robots[.]txt.ts": "77e854e66f107d1f1d305e1d01e3a7d6",
-      "src/routes/sitemap[.]xml.ts": "301f9ef9e52f40edf329b1d24155c67d",
-      "src/routes/vendre.tsx": "3afda869c55253b6b255704c60a8673b",
+      "src/routes/robots[.]txt.ts": "b657bfaf27333d725c91b3198eda4994",
+      "src/routes/sitemap[.]xml.ts": "72859e2e26f3ad6479d732d833a8694a",
+      "src/routes/vendre.tsx": "38f2cca4ac105e4858230b922a7809c0",
       "src/server.ts": "16a35a258f789c0a0225a691374baacd",
-      "src/start.ts": "376e3ef31dcaf46ebf76439f89a0ea0d",
+      "src/start.ts": "f82491ba4e698da690f4d182334fffbd",
       "src/styles.css": "9e03d9973290a5f3f354e28a75ec7adf",
       "src/test/ai-studio.test.ts": "fb7c48478a79a07f0d65a8d449447f62",
       "src/test/app-routing.test.tsx": "dda0393c89450a1e5b7874b424dca80d",
+      "src/test/cv.test.ts": "3c34d7725100240c2f23f001f50c3a0d",
+      "src/test/ebook.test.ts": "46f35a7b67fd426b851386eef2b0628d",
       "src/test/github.test.ts": "6dc210fa85cd222d75d131a033dffbcc",
+      "src/test/seo.test.ts": "44b359ec27232513556f7af408271479",
       "src/test/setup.ts": "ef5807c07db57482ab718e40246688a2",
       "src/test/stripe.test.ts": "69446b04da8e844ab48fb822904133fc",
       "supabase/config.toml": "c51602d5a0a7924b4508b69a76c559e1",
@@ -470,6 +522,62 @@
       "import_path": ""
     },
     {
+      "name": "ArticleCover",
+      "file": "src/components/site/article-cover",
+      "import_path": "",
+      "props": [
+        {
+          "name": "guideId",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "value",
+          "type": "any",
+          "required": true
+        },
+        {
+          "name": "onChange",
+          "type": "function",
+          "required": true
+        },
+        {
+          "name": "imagePrompt",
+          "type": "string"
+        },
+        {
+          "name": "visualIdeas",
+          "type": "any"
+        },
+        {
+          "name": "searchHint",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "ArticleEditor",
+      "file": "src/components/site/article-editor",
+      "import_path": "",
+      "props": [
+        {
+          "name": "initial",
+          "type": "any",
+          "required": true
+        },
+        {
+          "name": "isNew",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "name": "onSaved",
+          "type": "function",
+          "required": true
+        }
+      ]
+    },
+    {
       "name": "CartReminder",
       "file": "src/components/site/cart-reminder",
       "import_path": ""
@@ -488,6 +596,96 @@
       "name": "CookieBanner",
       "file": "src/components/site/cookie-banner",
       "import_path": ""
+    },
+    {
+      "name": "CvForm",
+      "file": "src/components/site/cv-form",
+      "import_path": "",
+      "props": [
+        {
+          "name": "cv",
+          "type": "any",
+          "required": true
+        },
+        {
+          "name": "onChange",
+          "type": "function",
+          "required": true
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false"
+        }
+      ]
+    },
+    {
+      "name": "CvPreview",
+      "file": "src/components/site/cv-preview",
+      "import_path": "",
+      "props": [
+        {
+          "name": "cv",
+          "type": "any",
+          "required": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "default": "space-y-6 px-6 py-7 sm:px-10"
+        }
+      ]
+    },
+    {
+      "name": "EbookDetails",
+      "file": "src/components/site/ebook-details",
+      "import_path": "",
+      "props": [
+        {
+          "name": "ebook",
+          "type": "any",
+          "required": true
+        },
+        {
+          "name": "previewUrl",
+          "type": "string",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "EbookFields",
+      "file": "src/components/site/ebook-editor",
+      "import_path": "",
+      "props": [
+        {
+          "name": "value",
+          "type": "any",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "EbookMedia",
+      "file": "src/components/site/ebook-editor",
+      "import_path": "",
+      "props": [
+        {
+          "name": "product",
+          "type": "any",
+          "required": true
+        },
+        {
+          "name": "locked",
+          "type": "boolean",
+          "default": "false"
+        },
+        {
+          "name": "admin",
+          "type": "boolean",
+          "default": "false"
+        }
+      ]
     },
     {
       "name": "Footer",
@@ -522,6 +720,47 @@
     {
       "name": "Logo",
       "file": "src/components/site/logo",
+      "import_path": ""
+    },
+    {
+      "name": "TopicLinks",
+      "file": "src/components/site/news-list",
+      "import_path": ""
+    },
+    {
+      "name": "NewsCover",
+      "file": "src/components/site/news-list",
+      "import_path": ""
+    },
+    {
+      "name": "NewsGrid",
+      "file": "src/components/site/news-list",
+      "import_path": "",
+      "props": [
+        {
+          "name": "items",
+          "type": "any",
+          "required": true
+        },
+        {
+          "name": "level",
+          "type": "enum",
+          "values": [
+            "h2",
+            "h3"
+          ],
+          "default": "h3"
+        }
+      ]
+    },
+    {
+      "name": "LatestNews",
+      "file": "src/components/site/news-list",
+      "import_path": ""
+    },
+    {
+      "name": "NewsBrowser",
+      "file": "src/components/site/news-list",
       "import_path": ""
     },
     {
@@ -563,6 +802,32 @@
       "name": "FileManager",
       "file": "src/components/site/product-editor",
       "import_path": ""
+    },
+    {
+      "name": "SerpPreview",
+      "file": "src/components/site/serp-preview",
+      "import_path": "",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "image",
+          "type": "string"
+        }
+      ]
     },
     {
       "name": "Pill",
@@ -991,6 +1256,28 @@
       "name": "UserError",
       "file": "src/lib/format",
       "import_path": ""
+    },
+    {
+      "name": "GscError",
+      "file": "src/lib/seo-center.server",
+      "import_path": ""
+    },
+    {
+      "name": "SourceError",
+      "file": "src/lib/source-fetch.server",
+      "import_path": ""
+    }
+  ],
+  "assets": [
+    {
+      "file": "src/assets/fonts/cv-noto-sans-400.ttf",
+      "kind": "font",
+      "format": "ttf"
+    },
+    {
+      "file": "src/assets/fonts/cv-noto-sans-700.ttf",
+      "kind": "font",
+      "format": "ttf"
     }
   ]
 }
