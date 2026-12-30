@@ -13,6 +13,7 @@ const NAV = [
   { to: "/admin/messages", label: "Messages" },
   { to: "/admin/guides", label: "Guides" },
   { to: "/admin/journaux", label: "Journaux" },
+  { to: "/admin/github", label: "GitHub" },
   { to: "/admin/parametres", label: "Paramètres" },
 ] as const;
 

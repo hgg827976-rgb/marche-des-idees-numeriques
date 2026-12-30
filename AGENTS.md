@@ -33,3 +33,4 @@ use the editor.
 - Les règles métier et droits vivent en base (RLS + fonctions SQL) : l'interface n'est jamais la barrière de sécurité.
 - Tout changement d'état de paiement passe par `apply_payment_event` (service serveur uniquement), pour garder l'idempotence.
 - Prix, remises et disponibilité sont calculés par `quote_order` / `create_order`, jamais par le navigateur.
+- GitHub monitoring uses server-only gateway GET calls after a caller-scoped `has_role` admin check; never expose connection credentials or add repository writes, to preserve read-only access.

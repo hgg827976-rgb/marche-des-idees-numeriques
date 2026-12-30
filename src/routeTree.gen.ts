@@ -39,6 +39,7 @@ import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authentic
 import { Route as AuthenticatedAdminCategoriesRouteImport } from './routes/_authenticated/admin.categories'
 import { Route as AuthenticatedAdminCouponsRouteImport } from './routes/_authenticated/admin.coupons'
 import { Route as AuthenticatedAdminDemandesRouteImport } from './routes/_authenticated/admin.demandes'
+import { Route as AuthenticatedAdminGithubRouteImport } from './routes/_authenticated/admin.github'
 import { Route as AuthenticatedAdminJournauxRouteImport } from './routes/_authenticated/admin.journaux'
 import { Route as AuthenticatedAdminMessagesRouteImport } from './routes/_authenticated/admin.messages'
 import { Route as AuthenticatedAdminParametresRouteImport } from './routes/_authenticated/admin.parametres'
@@ -210,6 +211,12 @@ const AuthenticatedAdminDemandesRoute =
     path: '/demandes',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const AuthenticatedAdminGithubRoute =
+  AuthenticatedAdminGithubRouteImport.update({
+    id: '/github',
+    path: '/github',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedAdminJournauxRoute =
   AuthenticatedAdminJournauxRouteImport.update({
     id: '/journaux',
@@ -347,6 +354,7 @@ export interface FileRoutesByFullPath {
   '/admin/categories': typeof AuthenticatedAdminCategoriesRoute
   '/admin/coupons': typeof AuthenticatedAdminCouponsRoute
   '/admin/demandes': typeof AuthenticatedAdminDemandesRoute
+  '/admin/github': typeof AuthenticatedAdminGithubRoute
   '/admin/journaux': typeof AuthenticatedAdminJournauxRoute
   '/admin/messages': typeof AuthenticatedAdminMessagesRoute
   '/admin/parametres': typeof AuthenticatedAdminParametresRoute
@@ -393,6 +401,7 @@ export interface FileRoutesByTo {
   '/admin/categories': typeof AuthenticatedAdminCategoriesRoute
   '/admin/coupons': typeof AuthenticatedAdminCouponsRoute
   '/admin/demandes': typeof AuthenticatedAdminDemandesRoute
+  '/admin/github': typeof AuthenticatedAdminGithubRoute
   '/admin/journaux': typeof AuthenticatedAdminJournauxRoute
   '/admin/messages': typeof AuthenticatedAdminMessagesRoute
   '/admin/parametres': typeof AuthenticatedAdminParametresRoute
@@ -444,6 +453,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/categories': typeof AuthenticatedAdminCategoriesRoute
   '/_authenticated/admin/coupons': typeof AuthenticatedAdminCouponsRoute
   '/_authenticated/admin/demandes': typeof AuthenticatedAdminDemandesRoute
+  '/_authenticated/admin/github': typeof AuthenticatedAdminGithubRoute
   '/_authenticated/admin/journaux': typeof AuthenticatedAdminJournauxRoute
   '/_authenticated/admin/messages': typeof AuthenticatedAdminMessagesRoute
   '/_authenticated/admin/parametres': typeof AuthenticatedAdminParametresRoute
@@ -495,6 +505,7 @@ export interface FileRouteTypes {
     | '/admin/categories'
     | '/admin/coupons'
     | '/admin/demandes'
+    | '/admin/github'
     | '/admin/journaux'
     | '/admin/messages'
     | '/admin/parametres'
@@ -541,6 +552,7 @@ export interface FileRouteTypes {
     | '/admin/categories'
     | '/admin/coupons'
     | '/admin/demandes'
+    | '/admin/github'
     | '/admin/journaux'
     | '/admin/messages'
     | '/admin/parametres'
@@ -591,6 +603,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/categories'
     | '/_authenticated/admin/coupons'
     | '/_authenticated/admin/demandes'
+    | '/_authenticated/admin/github'
     | '/_authenticated/admin/journaux'
     | '/_authenticated/admin/messages'
     | '/_authenticated/admin/parametres'
@@ -851,6 +864,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminDemandesRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/github': {
+      id: '/_authenticated/admin/github'
+      path: '/github'
+      fullPath: '/admin/github'
+      preLoaderRoute: typeof AuthenticatedAdminGithubRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/journaux': {
       id: '/_authenticated/admin/journaux'
       path: '/journaux'
@@ -984,6 +1004,7 @@ interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminCategoriesRoute: typeof AuthenticatedAdminCategoriesRoute
   AuthenticatedAdminCouponsRoute: typeof AuthenticatedAdminCouponsRoute
   AuthenticatedAdminDemandesRoute: typeof AuthenticatedAdminDemandesRoute
+  AuthenticatedAdminGithubRoute: typeof AuthenticatedAdminGithubRoute
   AuthenticatedAdminJournauxRoute: typeof AuthenticatedAdminJournauxRoute
   AuthenticatedAdminMessagesRoute: typeof AuthenticatedAdminMessagesRoute
   AuthenticatedAdminParametresRoute: typeof AuthenticatedAdminParametresRoute
@@ -1002,6 +1023,7 @@ const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminCategoriesRoute: AuthenticatedAdminCategoriesRoute,
   AuthenticatedAdminCouponsRoute: AuthenticatedAdminCouponsRoute,
   AuthenticatedAdminDemandesRoute: AuthenticatedAdminDemandesRoute,
+  AuthenticatedAdminGithubRoute: AuthenticatedAdminGithubRoute,
   AuthenticatedAdminJournauxRoute: AuthenticatedAdminJournauxRoute,
   AuthenticatedAdminMessagesRoute: AuthenticatedAdminMessagesRoute,
   AuthenticatedAdminParametresRoute: AuthenticatedAdminParametresRoute,
