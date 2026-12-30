@@ -4,11 +4,11 @@ import { Button } from "@/components/ui/button";
 import { Empty, PageTitle, RouteError } from "@/components/site/ui";
 import { formatDate } from "@/lib/format";
 import { guidesQuery } from "@/lib/queries";
-import { pageHead } from "@/lib/seo";
+import { staticHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/guides/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(guidesQuery),
-  head: ({ loaderData }) => pageHead("Guides pratiques sur les outils numériques", "Conseils en français pour choisir et utiliser des ebooks, templates, prompts IA, tableurs et autres produits numériques.", { path: "/guides", noindex: !loaderData?.length }),
+  head: ({ loaderData, matches }) => staticHead("/guides", { matches, noindex: !loaderData?.length }),
   errorComponent: RouteError,
   notFoundComponent: () => null,
   component: Guides,

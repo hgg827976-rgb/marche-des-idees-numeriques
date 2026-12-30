@@ -18,6 +18,23 @@ const errorMiddleware = createMiddleware().server(async ({ next }) => {
   }
 });
 
+/** Une adresse introuvable est comparée aux redirections enregistrées ; une page existante n'est jamais détournée. */
+const redirectMiddleware = createMiddleware().server(async ({ next, request, pathname }) => {
+  const result = await next();
+  if (result.response?.status !== 404 || request.method !== "GET" || pathname.startsWith("/api/") || pathname.startsWith("/_")) return result;
+  let from: string;
+  try {
+    from = decodeURI(pathname).replace(/(.)\/$/, "$1");
+  } catch {
+    return result;
+  }
+  const { supabasePublic } = await import("@/integrations/supabase/client.server");
+  const { data } = await supabasePublic.from("seo_redirects").select("to_path").eq("from_path", from).maybeSingle();
+  if (!data) return result;
+  if (data.to_path) return new Response(null, { status: 301, headers: { Location: data.to_path } });
+  return new Response(result.response.body, { status: 410, headers: result.response.headers });
+});
+
 // Start installs this automatically when src/start.ts is absent; defining the
 // file opts out, so re-add it explicitly to keep server functions protected
 // from cross-site requests.
@@ -33,5 +50,5 @@ const csrfMiddleware = createCsrfMiddleware({
 // project did not intentionally replace it.
 export const startInstance = createStart(() => ({
   functionMiddleware: [attachSupabaseAuth],
-  requestMiddleware: [errorMiddleware, csrfMiddleware],
+  requestMiddleware: [errorMiddleware, csrfMiddleware, redirectMiddleware],
 }));

@@ -16,6 +16,7 @@ import { CookieBanner } from "@/components/site/cookie-banner";
 import { Footer } from "@/components/site/footer";
 import { Header } from "@/components/site/header";
 import { Toaster } from "@/components/ui/sonner";
+import { getSeoOverrides } from "@/lib/news.functions";
 import { consentDefaults } from "@/lib/consent-defaults";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -80,6 +81,9 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  // Un centre SEO injoignable ne doit jamais empêcher une page de s’afficher.
+  loader: async () => ({ seo: await getSeoOverrides().catch(() => ({})) }),
+  staleTime: 5 * 60_000,
   head: () => ({
     // Replace these placeholders with the app's name and description when first building the app.
     // Each content route, / included, must still set its own head(). Never add og:image or

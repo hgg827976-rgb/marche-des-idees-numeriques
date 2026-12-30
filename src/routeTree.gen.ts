@@ -31,6 +31,8 @@ import { Route as VendreRouteImport } from './routes/vendre'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedCompteRouteImport } from './routes/_authenticated/compte'
 import { Route as AuthenticatedVendeurRouteImport } from './routes/_authenticated/vendeur'
+import { Route as ActualiteIaTechIndexRouteImport } from './routes/actualite-ia-tech.index'
+import { Route as ActualiteIaTechSlugRouteImport } from './routes/actualite-ia-tech.$slug'
 import { Route as CategoriesIndexRouteImport } from './routes/categories.index'
 import { Route as CategoriesSlugRouteImport } from './routes/categories.$slug'
 import { Route as GuidesIndexRouteImport } from './routes/guides.index'
@@ -51,7 +53,12 @@ import { Route as AuthenticatedCompteIndexRouteImport } from './routes/_authenti
 import { Route as AuthenticatedCompteBibliothequeRouteImport } from './routes/_authenticated/compte.bibliotheque'
 import { Route as AuthenticatedCompteProfilRouteImport } from './routes/_authenticated/compte.profil'
 import { Route as AuthenticatedVendeurIndexRouteImport } from './routes/_authenticated/vendeur.index'
+import { Route as ActualiteIaTechThemesTopicRouteImport } from './routes/actualite-ia-tech.themes.$topic'
 import { Route as ApiPublicStripeWebhookRouteImport } from './routes/api/public/stripe-webhook'
+import { Route as AuthenticatedAdminArticlesIndexRouteImport } from './routes/_authenticated/admin.articles.index'
+import { Route as AuthenticatedAdminArticlesIdRouteImport } from './routes/_authenticated/admin.articles.$id'
+import { Route as AuthenticatedAdminArticlesGeneratorRouteImport } from './routes/_authenticated/admin.articles.generator'
+import { Route as AuthenticatedAdminArticlesThemesRouteImport } from './routes/_authenticated/admin.articles.themes'
 import { Route as AuthenticatedAdminCommandesIndexRouteImport } from './routes/_authenticated/admin.commandes.index'
 import { Route as AuthenticatedAdminCommandesIdRouteImport } from './routes/_authenticated/admin.commandes.$id'
 import { Route as AuthenticatedAdminGuidesIndexRouteImport } from './routes/_authenticated/admin.guides.index'
@@ -60,6 +67,7 @@ import { Route as AuthenticatedAdminProduitsIndexRouteImport } from './routes/_a
 import { Route as AuthenticatedAdminProduitsIdRouteImport } from './routes/_authenticated/admin.produits.$id'
 import { Route as AuthenticatedCompteCommandesIdRouteImport } from './routes/_authenticated/compte.commandes.$id'
 import { Route as AuthenticatedVendeurProduitsIdRouteImport } from './routes/_authenticated/vendeur.produits.$id'
+import { Route as ApiPublicArticleMediaIdRouteImport } from './routes/api/public/article-media.$id'
 import { Route as ApiPublicProductMediaIdKindRouteImport } from './routes/api/public/product-media.$id.$kind'
 
 const IndexRoute = IndexRouteImport.update({
@@ -170,6 +178,16 @@ const AuthenticatedVendeurRoute = AuthenticatedVendeurRouteImport.update({
   id: '/vendeur',
   path: '/vendeur',
   getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const ActualiteIaTechIndexRoute = ActualiteIaTechIndexRouteImport.update({
+  id: '/actualite-ia-tech/',
+  path: '/actualite-ia-tech/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ActualiteIaTechSlugRoute = ActualiteIaTechSlugRouteImport.update({
+  id: '/actualite-ia-tech/$slug',
+  path: '/actualite-ia-tech/$slug',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const CategoriesIndexRoute = CategoriesIndexRouteImport.update({
   id: '/categories/',
@@ -285,11 +303,41 @@ const AuthenticatedVendeurIndexRoute =
     path: '/',
     getParentRoute: () => AuthenticatedVendeurRoute,
   } as any)
+const ActualiteIaTechThemesTopicRoute =
+  ActualiteIaTechThemesTopicRouteImport.update({
+    id: '/actualite-ia-tech/themes/$topic',
+    path: '/actualite-ia-tech/themes/$topic',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicStripeWebhookRoute = ApiPublicStripeWebhookRouteImport.update({
   id: '/api/public/stripe-webhook',
   path: '/api/public/stripe-webhook',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAdminArticlesIndexRoute =
+  AuthenticatedAdminArticlesIndexRouteImport.update({
+    id: '/articles/',
+    path: '/articles/',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminArticlesIdRoute =
+  AuthenticatedAdminArticlesIdRouteImport.update({
+    id: '/articles/$id',
+    path: '/articles/$id',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminArticlesGeneratorRoute =
+  AuthenticatedAdminArticlesGeneratorRouteImport.update({
+    id: '/articles/generator',
+    path: '/articles/generator',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminArticlesThemesRoute =
+  AuthenticatedAdminArticlesThemesRouteImport.update({
+    id: '/articles/themes',
+    path: '/articles/themes',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedAdminCommandesIndexRoute =
   AuthenticatedAdminCommandesIndexRouteImport.update({
     id: '/commandes/',
@@ -338,6 +386,11 @@ const AuthenticatedVendeurProduitsIdRoute =
     path: '/produits/$id',
     getParentRoute: () => AuthenticatedVendeurRoute,
   } as any)
+const ApiPublicArticleMediaIdRoute = ApiPublicArticleMediaIdRouteImport.update({
+  id: '/api/public/article-media/$id',
+  path: '/api/public/article-media/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicProductMediaIdKindRoute =
   ApiPublicProductMediaIdKindRouteImport.update({
     id: '/api/public/product-media/$id/$kind',
@@ -367,9 +420,11 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AuthenticatedAdminRouteWithChildren
   '/compte': typeof AuthenticatedCompteRouteWithChildren
   '/vendeur': typeof AuthenticatedVendeurRouteWithChildren
+  '/actualite-ia-tech/$slug': typeof ActualiteIaTechSlugRoute
   '/categories/$slug': typeof CategoriesSlugRoute
   '/guides/$slug': typeof GuidesSlugRoute
   '/produit/$slug': typeof ProduitSlugRoute
+  '/actualite-ia-tech/': typeof ActualiteIaTechIndexRoute
   '/categories/': typeof CategoriesIndexRoute
   '/guides/': typeof GuidesIndexRoute
   '/admin/categories': typeof AuthenticatedAdminCategoriesRoute
@@ -384,15 +439,21 @@ export interface FileRoutesByFullPath {
   '/admin/vendeurs': typeof AuthenticatedAdminVendeursRoute
   '/compte/bibliotheque': typeof AuthenticatedCompteBibliothequeRoute
   '/compte/profil': typeof AuthenticatedCompteProfilRoute
+  '/actualite-ia-tech/themes/$topic': typeof ActualiteIaTechThemesTopicRoute
   '/api/public/stripe-webhook': typeof ApiPublicStripeWebhookRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/compte/': typeof AuthenticatedCompteIndexRoute
   '/vendeur/': typeof AuthenticatedVendeurIndexRoute
+  '/admin/articles/$id': typeof AuthenticatedAdminArticlesIdRoute
+  '/admin/articles/generator': typeof AuthenticatedAdminArticlesGeneratorRoute
+  '/admin/articles/themes': typeof AuthenticatedAdminArticlesThemesRoute
   '/admin/commandes/$id': typeof AuthenticatedAdminCommandesIdRoute
   '/admin/guides/$id': typeof AuthenticatedAdminGuidesIdRoute
   '/admin/produits/$id': typeof AuthenticatedAdminProduitsIdRoute
   '/compte/commandes/$id': typeof AuthenticatedCompteCommandesIdRoute
   '/vendeur/produits/$id': typeof AuthenticatedVendeurProduitsIdRoute
+  '/api/public/article-media/$id': typeof ApiPublicArticleMediaIdRoute
+  '/admin/articles/': typeof AuthenticatedAdminArticlesIndexRoute
   '/admin/commandes/': typeof AuthenticatedAdminCommandesIndexRoute
   '/admin/guides/': typeof AuthenticatedAdminGuidesIndexRoute
   '/admin/produits/': typeof AuthenticatedAdminProduitsIndexRoute
@@ -417,9 +478,11 @@ export interface FileRoutesByTo {
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/vendre': typeof VendreRoute
+  '/actualite-ia-tech/$slug': typeof ActualiteIaTechSlugRoute
   '/categories/$slug': typeof CategoriesSlugRoute
   '/guides/$slug': typeof GuidesSlugRoute
   '/produit/$slug': typeof ProduitSlugRoute
+  '/actualite-ia-tech': typeof ActualiteIaTechIndexRoute
   '/categories': typeof CategoriesIndexRoute
   '/guides': typeof GuidesIndexRoute
   '/admin/categories': typeof AuthenticatedAdminCategoriesRoute
@@ -434,15 +497,21 @@ export interface FileRoutesByTo {
   '/admin/vendeurs': typeof AuthenticatedAdminVendeursRoute
   '/compte/bibliotheque': typeof AuthenticatedCompteBibliothequeRoute
   '/compte/profil': typeof AuthenticatedCompteProfilRoute
+  '/actualite-ia-tech/themes/$topic': typeof ActualiteIaTechThemesTopicRoute
   '/api/public/stripe-webhook': typeof ApiPublicStripeWebhookRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/compte': typeof AuthenticatedCompteIndexRoute
   '/vendeur': typeof AuthenticatedVendeurIndexRoute
+  '/admin/articles/$id': typeof AuthenticatedAdminArticlesIdRoute
+  '/admin/articles/generator': typeof AuthenticatedAdminArticlesGeneratorRoute
+  '/admin/articles/themes': typeof AuthenticatedAdminArticlesThemesRoute
   '/admin/commandes/$id': typeof AuthenticatedAdminCommandesIdRoute
   '/admin/guides/$id': typeof AuthenticatedAdminGuidesIdRoute
   '/admin/produits/$id': typeof AuthenticatedAdminProduitsIdRoute
   '/compte/commandes/$id': typeof AuthenticatedCompteCommandesIdRoute
   '/vendeur/produits/$id': typeof AuthenticatedVendeurProduitsIdRoute
+  '/api/public/article-media/$id': typeof ApiPublicArticleMediaIdRoute
+  '/admin/articles': typeof AuthenticatedAdminArticlesIndexRoute
   '/admin/commandes': typeof AuthenticatedAdminCommandesIndexRoute
   '/admin/guides': typeof AuthenticatedAdminGuidesIndexRoute
   '/admin/produits': typeof AuthenticatedAdminProduitsIndexRoute
@@ -472,9 +541,11 @@ export interface FileRoutesById {
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
   '/_authenticated/compte': typeof AuthenticatedCompteRouteWithChildren
   '/_authenticated/vendeur': typeof AuthenticatedVendeurRouteWithChildren
+  '/actualite-ia-tech/$slug': typeof ActualiteIaTechSlugRoute
   '/categories/$slug': typeof CategoriesSlugRoute
   '/guides/$slug': typeof GuidesSlugRoute
   '/produit/$slug': typeof ProduitSlugRoute
+  '/actualite-ia-tech/': typeof ActualiteIaTechIndexRoute
   '/categories/': typeof CategoriesIndexRoute
   '/guides/': typeof GuidesIndexRoute
   '/_authenticated/admin/categories': typeof AuthenticatedAdminCategoriesRoute
@@ -489,15 +560,21 @@ export interface FileRoutesById {
   '/_authenticated/admin/vendeurs': typeof AuthenticatedAdminVendeursRoute
   '/_authenticated/compte/bibliotheque': typeof AuthenticatedCompteBibliothequeRoute
   '/_authenticated/compte/profil': typeof AuthenticatedCompteProfilRoute
+  '/actualite-ia-tech/themes/$topic': typeof ActualiteIaTechThemesTopicRoute
   '/api/public/stripe-webhook': typeof ApiPublicStripeWebhookRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/compte/': typeof AuthenticatedCompteIndexRoute
   '/_authenticated/vendeur/': typeof AuthenticatedVendeurIndexRoute
+  '/_authenticated/admin/articles/$id': typeof AuthenticatedAdminArticlesIdRoute
+  '/_authenticated/admin/articles/generator': typeof AuthenticatedAdminArticlesGeneratorRoute
+  '/_authenticated/admin/articles/themes': typeof AuthenticatedAdminArticlesThemesRoute
   '/_authenticated/admin/commandes/$id': typeof AuthenticatedAdminCommandesIdRoute
   '/_authenticated/admin/guides/$id': typeof AuthenticatedAdminGuidesIdRoute
   '/_authenticated/admin/produits/$id': typeof AuthenticatedAdminProduitsIdRoute
   '/_authenticated/compte/commandes/$id': typeof AuthenticatedCompteCommandesIdRoute
   '/_authenticated/vendeur/produits/$id': typeof AuthenticatedVendeurProduitsIdRoute
+  '/api/public/article-media/$id': typeof ApiPublicArticleMediaIdRoute
+  '/_authenticated/admin/articles/': typeof AuthenticatedAdminArticlesIndexRoute
   '/_authenticated/admin/commandes/': typeof AuthenticatedAdminCommandesIndexRoute
   '/_authenticated/admin/guides/': typeof AuthenticatedAdminGuidesIndexRoute
   '/_authenticated/admin/produits/': typeof AuthenticatedAdminProduitsIndexRoute
@@ -527,9 +604,11 @@ export interface FileRouteTypes {
     | '/admin'
     | '/compte'
     | '/vendeur'
+    | '/actualite-ia-tech/$slug'
     | '/categories/$slug'
     | '/guides/$slug'
     | '/produit/$slug'
+    | '/actualite-ia-tech/'
     | '/categories/'
     | '/guides/'
     | '/admin/categories'
@@ -544,15 +623,21 @@ export interface FileRouteTypes {
     | '/admin/vendeurs'
     | '/compte/bibliotheque'
     | '/compte/profil'
+    | '/actualite-ia-tech/themes/$topic'
     | '/api/public/stripe-webhook'
     | '/admin/'
     | '/compte/'
     | '/vendeur/'
+    | '/admin/articles/$id'
+    | '/admin/articles/generator'
+    | '/admin/articles/themes'
     | '/admin/commandes/$id'
     | '/admin/guides/$id'
     | '/admin/produits/$id'
     | '/compte/commandes/$id'
     | '/vendeur/produits/$id'
+    | '/api/public/article-media/$id'
+    | '/admin/articles/'
     | '/admin/commandes/'
     | '/admin/guides/'
     | '/admin/produits/'
@@ -577,9 +662,11 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/sitemap.xml'
     | '/vendre'
+    | '/actualite-ia-tech/$slug'
     | '/categories/$slug'
     | '/guides/$slug'
     | '/produit/$slug'
+    | '/actualite-ia-tech'
     | '/categories'
     | '/guides'
     | '/admin/categories'
@@ -594,15 +681,21 @@ export interface FileRouteTypes {
     | '/admin/vendeurs'
     | '/compte/bibliotheque'
     | '/compte/profil'
+    | '/actualite-ia-tech/themes/$topic'
     | '/api/public/stripe-webhook'
     | '/admin'
     | '/compte'
     | '/vendeur'
+    | '/admin/articles/$id'
+    | '/admin/articles/generator'
+    | '/admin/articles/themes'
     | '/admin/commandes/$id'
     | '/admin/guides/$id'
     | '/admin/produits/$id'
     | '/compte/commandes/$id'
     | '/vendeur/produits/$id'
+    | '/api/public/article-media/$id'
+    | '/admin/articles'
     | '/admin/commandes'
     | '/admin/guides'
     | '/admin/produits'
@@ -631,9 +724,11 @@ export interface FileRouteTypes {
     | '/_authenticated/admin'
     | '/_authenticated/compte'
     | '/_authenticated/vendeur'
+    | '/actualite-ia-tech/$slug'
     | '/categories/$slug'
     | '/guides/$slug'
     | '/produit/$slug'
+    | '/actualite-ia-tech/'
     | '/categories/'
     | '/guides/'
     | '/_authenticated/admin/categories'
@@ -648,15 +743,21 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/vendeurs'
     | '/_authenticated/compte/bibliotheque'
     | '/_authenticated/compte/profil'
+    | '/actualite-ia-tech/themes/$topic'
     | '/api/public/stripe-webhook'
     | '/_authenticated/admin/'
     | '/_authenticated/compte/'
     | '/_authenticated/vendeur/'
+    | '/_authenticated/admin/articles/$id'
+    | '/_authenticated/admin/articles/generator'
+    | '/_authenticated/admin/articles/themes'
     | '/_authenticated/admin/commandes/$id'
     | '/_authenticated/admin/guides/$id'
     | '/_authenticated/admin/produits/$id'
     | '/_authenticated/compte/commandes/$id'
     | '/_authenticated/vendeur/produits/$id'
+    | '/api/public/article-media/$id'
+    | '/_authenticated/admin/articles/'
     | '/_authenticated/admin/commandes/'
     | '/_authenticated/admin/guides/'
     | '/_authenticated/admin/produits/'
@@ -683,12 +784,16 @@ export interface RootRouteChildren {
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   VendreRoute: typeof VendreRoute
+  ActualiteIaTechSlugRoute: typeof ActualiteIaTechSlugRoute
   CategoriesSlugRoute: typeof CategoriesSlugRoute
   GuidesSlugRoute: typeof GuidesSlugRoute
   ProduitSlugRoute: typeof ProduitSlugRoute
+  ActualiteIaTechIndexRoute: typeof ActualiteIaTechIndexRoute
   CategoriesIndexRoute: typeof CategoriesIndexRoute
   GuidesIndexRoute: typeof GuidesIndexRoute
+  ActualiteIaTechThemesTopicRoute: typeof ActualiteIaTechThemesTopicRoute
   ApiPublicStripeWebhookRoute: typeof ApiPublicStripeWebhookRoute
+  ApiPublicArticleMediaIdRoute: typeof ApiPublicArticleMediaIdRoute
   ApiPublicProductMediaIdKindRoute: typeof ApiPublicProductMediaIdKindRoute
 }
 
@@ -848,6 +953,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedVendeurRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/actualite-ia-tech/': {
+      id: '/actualite-ia-tech/'
+      path: '/actualite-ia-tech'
+      fullPath: '/actualite-ia-tech/'
+      preLoaderRoute: typeof ActualiteIaTechIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/actualite-ia-tech/$slug': {
+      id: '/actualite-ia-tech/$slug'
+      path: '/actualite-ia-tech/$slug'
+      fullPath: '/actualite-ia-tech/$slug'
+      preLoaderRoute: typeof ActualiteIaTechSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/categories/': {
       id: '/categories/'
       path: '/categories'
@@ -988,12 +1107,47 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedVendeurIndexRouteImport
       parentRoute: typeof AuthenticatedVendeurRoute
     }
+    '/actualite-ia-tech/themes/$topic': {
+      id: '/actualite-ia-tech/themes/$topic'
+      path: '/actualite-ia-tech/themes/$topic'
+      fullPath: '/actualite-ia-tech/themes/$topic'
+      preLoaderRoute: typeof ActualiteIaTechThemesTopicRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/stripe-webhook': {
       id: '/api/public/stripe-webhook'
       path: '/api/public/stripe-webhook'
       fullPath: '/api/public/stripe-webhook'
       preLoaderRoute: typeof ApiPublicStripeWebhookRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/admin/articles/': {
+      id: '/_authenticated/admin/articles/'
+      path: '/articles'
+      fullPath: '/admin/articles/'
+      preLoaderRoute: typeof AuthenticatedAdminArticlesIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/articles/$id': {
+      id: '/_authenticated/admin/articles/$id'
+      path: '/articles/$id'
+      fullPath: '/admin/articles/$id'
+      preLoaderRoute: typeof AuthenticatedAdminArticlesIdRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/articles/generator': {
+      id: '/_authenticated/admin/articles/generator'
+      path: '/articles/generator'
+      fullPath: '/admin/articles/generator'
+      preLoaderRoute: typeof AuthenticatedAdminArticlesGeneratorRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/articles/themes': {
+      id: '/_authenticated/admin/articles/themes'
+      path: '/articles/themes'
+      fullPath: '/admin/articles/themes'
+      preLoaderRoute: typeof AuthenticatedAdminArticlesThemesRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_authenticated/admin/commandes/': {
       id: '/_authenticated/admin/commandes/'
@@ -1051,6 +1205,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedVendeurProduitsIdRouteImport
       parentRoute: typeof AuthenticatedVendeurRoute
     }
+    '/api/public/article-media/$id': {
+      id: '/api/public/article-media/$id'
+      path: '/api/public/article-media/$id'
+      fullPath: '/api/public/article-media/$id'
+      preLoaderRoute: typeof ApiPublicArticleMediaIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/product-media/$id/$kind': {
       id: '/api/public/product-media/$id/$kind'
       path: '/api/public/product-media/$id/$kind'
@@ -1073,9 +1234,13 @@ interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminUtilisateursRoute: typeof AuthenticatedAdminUtilisateursRoute
   AuthenticatedAdminVendeursRoute: typeof AuthenticatedAdminVendeursRoute
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
+  AuthenticatedAdminArticlesIdRoute: typeof AuthenticatedAdminArticlesIdRoute
+  AuthenticatedAdminArticlesGeneratorRoute: typeof AuthenticatedAdminArticlesGeneratorRoute
+  AuthenticatedAdminArticlesThemesRoute: typeof AuthenticatedAdminArticlesThemesRoute
   AuthenticatedAdminCommandesIdRoute: typeof AuthenticatedAdminCommandesIdRoute
   AuthenticatedAdminGuidesIdRoute: typeof AuthenticatedAdminGuidesIdRoute
   AuthenticatedAdminProduitsIdRoute: typeof AuthenticatedAdminProduitsIdRoute
+  AuthenticatedAdminArticlesIndexRoute: typeof AuthenticatedAdminArticlesIndexRoute
   AuthenticatedAdminCommandesIndexRoute: typeof AuthenticatedAdminCommandesIndexRoute
   AuthenticatedAdminGuidesIndexRoute: typeof AuthenticatedAdminGuidesIndexRoute
   AuthenticatedAdminProduitsIndexRoute: typeof AuthenticatedAdminProduitsIndexRoute
@@ -1093,9 +1258,14 @@ const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminUtilisateursRoute: AuthenticatedAdminUtilisateursRoute,
   AuthenticatedAdminVendeursRoute: AuthenticatedAdminVendeursRoute,
   AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
+  AuthenticatedAdminArticlesIdRoute: AuthenticatedAdminArticlesIdRoute,
+  AuthenticatedAdminArticlesGeneratorRoute:
+    AuthenticatedAdminArticlesGeneratorRoute,
+  AuthenticatedAdminArticlesThemesRoute: AuthenticatedAdminArticlesThemesRoute,
   AuthenticatedAdminCommandesIdRoute: AuthenticatedAdminCommandesIdRoute,
   AuthenticatedAdminGuidesIdRoute: AuthenticatedAdminGuidesIdRoute,
   AuthenticatedAdminProduitsIdRoute: AuthenticatedAdminProduitsIdRoute,
+  AuthenticatedAdminArticlesIndexRoute: AuthenticatedAdminArticlesIndexRoute,
   AuthenticatedAdminCommandesIndexRoute: AuthenticatedAdminCommandesIndexRoute,
   AuthenticatedAdminGuidesIndexRoute: AuthenticatedAdminGuidesIndexRoute,
   AuthenticatedAdminProduitsIndexRoute: AuthenticatedAdminProduitsIndexRoute,
@@ -1169,12 +1339,16 @@ const rootRouteChildren: RootRouteChildren = {
   RobotsDottxtRoute: RobotsDottxtRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   VendreRoute: VendreRoute,
+  ActualiteIaTechSlugRoute: ActualiteIaTechSlugRoute,
   CategoriesSlugRoute: CategoriesSlugRoute,
   GuidesSlugRoute: GuidesSlugRoute,
   ProduitSlugRoute: ProduitSlugRoute,
+  ActualiteIaTechIndexRoute: ActualiteIaTechIndexRoute,
   CategoriesIndexRoute: CategoriesIndexRoute,
   GuidesIndexRoute: GuidesIndexRoute,
+  ActualiteIaTechThemesTopicRoute: ActualiteIaTechThemesTopicRoute,
   ApiPublicStripeWebhookRoute: ApiPublicStripeWebhookRoute,
+  ApiPublicArticleMediaIdRoute: ApiPublicArticleMediaIdRoute,
   ApiPublicProductMediaIdKindRoute: ApiPublicProductMediaIdKindRoute,
 }
 export const routeTree = rootRouteImport

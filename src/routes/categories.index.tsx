@@ -2,14 +2,16 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { ProductCover } from "@/components/site/product-cover";
 import { PageTitle, RouteError } from "@/components/site/ui";
-import { categoriesQuery } from "@/lib/queries";
-import { pageHead } from "@/lib/seo";
+import { TopicLinks } from "@/components/site/news-list";
+import { NEWS_NAME, NEWS_PATH } from "@/lib/articles";
+import { categoriesQuery, topicsQuery } from "@/lib/queries";
+import { staticHead } from "@/lib/seo";
 
 const EXT: Record<string, string> = { "ebooks-guides": "PDF", "prompts-ia": "TXT", templates: "DOCX", formations: "MP4", "fichiers-excel": "XLSX", "ressources-marketing": "ZIP" };
 
 export const Route = createFileRoute("/categories/")({
-  loader: ({ context }) => context.queryClient.ensureQueryData(categoriesQuery),
-  head: () => pageHead("Catégories de produits numériques", "Ebooks et guides, prompts IA, templates, formations, fichiers Excel et ressources marketing : choisissez votre type de produit.", { path: "/categories" }),
+  loader: ({ context }) => Promise.all([context.queryClient.ensureQueryData(categoriesQuery), context.queryClient.ensureQueryData(topicsQuery)]),
+  head: ({ matches }) => staticHead("/categories", { matches }),
   errorComponent: RouteError,
   notFoundComponent: () => null,
   component: Categories,
@@ -17,6 +19,7 @@ export const Route = createFileRoute("/categories/")({
 
 function Categories() {
   const { data } = useSuspenseQuery(categoriesQuery);
+  const { data: topics } = useSuspenseQuery(topicsQuery);
   return (
     <div className="shell py-10 md:py-14">
       <PageTitle title="Catégories" />
@@ -29,6 +32,11 @@ function Categories() {
           </Link>
         ))}
       </div>
+      <section className="mt-14 border-t pt-10">
+        <h2 className="text-2xl font-extrabold"><Link to={NEWS_PATH} className="hover:text-primary">{NEWS_NAME}</Link></h2>
+        <p className="mt-2 max-w-2xl text-muted-foreground">Nos articles d’actualité, rangés par thème.</p>
+        <TopicLinks topics={topics} className="mt-5" />
+      </section>
     </div>
   );
 }

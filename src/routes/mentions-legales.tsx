@@ -3,11 +3,11 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { LegalPage, Todo } from "@/components/site/legal";
 import { RouteError } from "@/components/site/ui";
 import { settingsQuery } from "@/lib/queries";
-import { pageHead } from "@/lib/seo";
+import { staticHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/mentions-legales")({
   loader: ({ context }) => context.queryClient.ensureQueryData(settingsQuery),
-  head: () => pageHead("Mentions légales", "Identité de l’éditeur de DigitalMarket et informations légales du site.", { path: "/mentions-legales" }),
+  head: ({ matches }) => staticHead("/mentions-legales", { matches }),
   errorComponent: RouteError,
   notFoundComponent: () => null,
   component: Page,

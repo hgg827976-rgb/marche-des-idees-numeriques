@@ -6,25 +6,23 @@ import { SearchBar } from "@/components/site/header";
 import { ProductCover } from "@/components/site/product-cover";
 import { ProductGrid } from "@/components/site/product-card";
 import { RouteError } from "@/components/site/ui";
-import { categoriesQuery, productsQuery } from "@/lib/queries";
-import { pageHead, siteUrl } from "@/lib/seo";
+import { LatestNews } from "@/components/site/news-list";
+import { categoriesQuery, newsQuery, productsQuery, topicsQuery } from "@/lib/queries";
+import { staticHead, siteUrl } from "@/lib/seo";
 
 const featured = productsQuery({ featured: true });
+const latest = newsQuery({ size: 3 });
 
 export const Route = createFileRoute("/")({
   loader: async ({ context }) => {
     await Promise.all([
       context.queryClient.ensureQueryData(categoriesQuery),
       context.queryClient.ensureQueryData(featured),
+      context.queryClient.ensureQueryData(latest),
+      context.queryClient.ensureQueryData(topicsQuery),
     ]);
   },
-  head: () =>
-    pageHead(
-      "DigitalMarket : ebooks, templates, prompts et fichiers Excel",
-      "Ebooks, prompts IA, templates, formations, fichiers Excel et ressources marketing réunis dans une boutique francophone.",
-      {
-        path: "/",
-        jsonLd: [
+  head: ({ matches }) => staticHead("/", { matches, jsonLd: [
           { "@context": "https://schema.org", "@type": "WebSite", name: "DigitalMarket", url: siteUrl("/"), inLanguage: "fr" },
           { "@context": "https://schema.org", "@type": "Organization", name: "DigitalMarket", url: siteUrl("/"), logo: siteUrl("/favicon.svg"), slogan: "Les meilleurs outils numériques, au même endroit." },
         ],
@@ -53,6 +51,8 @@ const STEPS = [
 function Home() {
   const { data: categories } = useSuspenseQuery(categoriesQuery);
   const { data: products } = useSuspenseQuery(featured);
+  const { data: news } = useSuspenseQuery(latest);
+  const { data: topics } = useSuspenseQuery(topicsQuery);
   return (
     <>
       <section className="overflow-hidden bg-night text-night-foreground">
@@ -115,6 +115,8 @@ function Home() {
           </ul>
         </div>
       </section>
+
+      <LatestNews items={news.items} topics={topics} />
 
       <section className="shell pt-16 md:pt-24">
         <div className="flex flex-col gap-6 rounded-lg bg-accent p-6 sm:p-10 md:flex-row md:items-center md:justify-between">

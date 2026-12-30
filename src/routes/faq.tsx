@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { PageTitle } from "@/components/site/ui";
-import { pageHead } from "@/lib/seo";
+import { staticHead } from "@/lib/seo";
 
 const QA = [
   ["Puis-je acheter dès maintenant ?", "Pas encore. Le paiement n’est pas ouvert et les produits visibles sont des exemples. Les fiches marquées « Démo » ne sont pas disponibles à l’achat."],
@@ -14,7 +14,7 @@ const QA = [
 ] as const;
 
 export const Route = createFileRoute("/faq")({
-  head: () => pageHead("Questions fréquentes", "Commandes, téléchargements, rétractation et espace vendeur : les réponses aux questions sur DigitalMarket.", { path: "/faq" }),
+  head: ({ matches }) => staticHead("/faq", { matches }),
   component: () => (
     <div className="shell max-w-3xl py-10 md:py-14">
       <PageTitle title="Questions fréquentes" />

@@ -2,13 +2,13 @@ import { queryOptions } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import {
   getCategories,
-  getGuide,
   getProduct,
   getSettings,
   listFormats,
   listGuides,
   listProducts,
 } from "./catalog.functions";
+import { getArticle, listNews, listTopics } from "./news.functions";
 
 export interface CatalogFilters {
   q?: string;
@@ -54,9 +54,16 @@ export const guidesQuery = queryOptions({
 export const guideQuery = (slug: string) =>
   queryOptions({
     queryKey: ["public", "guide", slug],
-    queryFn: () => getGuide({ data: { slug } }),
+    queryFn: () => getArticle({ data: { slug, section: "guide" } }),
     staleTime: 30_000,
   });
+
+export const topicsQuery = queryOptions({ queryKey: ["public", "topics"], queryFn: () => listTopics(), staleTime: 60_000 });
+export interface NewsFilters { q?: string; topic?: string; days?: number; sort?: string; page?: number; size?: number }
+export const newsQuery = (f: NewsFilters) =>
+  queryOptions({ queryKey: ["public", "news", f], queryFn: () => listNews({ data: f }), staleTime: 30_000 });
+export const newsArticleQuery = (slug: string) =>
+  queryOptions({ queryKey: ["public", "news-article", slug], queryFn: () => getArticle({ data: { slug, section: "actualite" } }), staleTime: 30_000 });
 
 /** Personne connectée et rôles : sert à l'affichage ; les droits réels sont appliqués en base. */
 export const meQuery = queryOptions({
@@ -76,6 +83,7 @@ export const meQuery = queryOptions({
       displayName: profile.data?.display_name ?? "",
       country: profile.data?.country ?? null,
       isAdmin: roles.data.some((r) => r.role === "admin"),
+      isEditor: roles.data.some((r) => r.role === "editor"),
       isSeller: roles.data.some((r) => r.role === "seller"),
       hasPassword: user.identities?.some((i) => i.provider === "email") ?? false,
     };

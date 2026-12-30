@@ -9,7 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Choice, Empty, Field, PageTitle } from "@/components/site/ui";
 import { UserError, errorMessage } from "@/lib/format";
 import { sendContact } from "@/lib/shop.functions";
-import { pageHead } from "@/lib/seo";
+import { staticHead } from "@/lib/seo";
 
 const TOPICS = [
   { value: "question", label: "Question générale" },
@@ -22,7 +22,7 @@ type Topic = (typeof TOPICS)[number]["value"];
 
 export const Route = createFileRoute("/contact")({
   validateSearch: z.object({ sujet: z.string().optional().catch(undefined) }),
-  head: () => pageHead("Contact", "Posez une question à DigitalMarket sur une commande, vos données ou l’espace vendeur.", { path: "/contact" }),
+  head: ({ matches }) => staticHead("/contact", { matches }),
   component: Contact,
 });
 

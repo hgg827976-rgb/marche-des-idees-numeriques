@@ -7,6 +7,7 @@
 - [Catalogue](https://digital-market-ia.lovable.app/catalogue): toutes les fiches, filtrables par catégorie, format et prix
 - [Catégories](https://digital-market-ia.lovable.app/categories): les six types de produits
 - [Générateur de CV gratuit](https://digital-market-ia.lovable.app/generateur-cv): création d'un CV en français et téléchargement en PDF
+- [Actualité IA & Tech](https://digital-market-ia.lovable.app/actualite-ia-tech): actualités datées et sourcées sur l'intelligence artificielle et la tech
 - [Guides](https://digital-market-ia.lovable.app/guides): conseils pour choisir et utiliser des outils numériques
 - [Devenir vendeur](https://digital-market-ia.lovable.app/vendre): demande d'espace vendeur
 

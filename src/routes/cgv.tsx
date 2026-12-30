@@ -3,11 +3,11 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { LegalPage, Todo } from "@/components/site/legal";
 import { RouteError } from "@/components/site/ui";
 import { settingsQuery } from "@/lib/queries";
-import { pageHead } from "@/lib/seo";
+import { staticHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/cgv")({
   loader: ({ context }) => context.queryClient.ensureQueryData(settingsQuery),
-  head: () => pageHead("Conditions générales de vente", "Conditions de commande, de prix et de livraison des produits numériques DigitalMarket.", { path: "/cgv" }),
+  head: ({ matches }) => staticHead("/cgv", { matches }),
   errorComponent: RouteError,
   notFoundComponent: () => null,
   component: Page,

@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/site/ui";
-import { pageHead } from "@/lib/seo";
+import { staticHead } from "@/lib/seo";
 
 const STEPS = [
   ["Envoyez votre demande", "Présentez votre boutique, votre pays et les produits que vous souhaitez proposer."],
@@ -9,7 +9,7 @@ const STEPS = [
   ["Préparez vos fiches", "Créez vos produits et envoyez vos fichiers. Aucun produit n’est publié sans approbation."],
 ];
 export const Route = createFileRoute("/vendre")({
-  head: () => pageHead("Devenir vendeur", "Demandez un espace vendeur DigitalMarket et préparez vos fiches produits avant l’ouverture des ventes de créateurs.", { path: "/vendre" }),
+  head: ({ matches }) => staticHead("/vendre", { matches }),
   component: () => (
     <>
       <section className="bg-night text-night-foreground">

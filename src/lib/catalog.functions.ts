@@ -2,7 +2,6 @@ import { createServerFn } from "@tanstack/react-start";
 import { getRequest } from "@tanstack/react-start/server";
 import { z } from "zod";
 import { mediaUrl, parseEbook } from "./ebook";
-import { parseFaqJson, parseLinksJson } from "./ai-studio.types";
 
 const CARD =
   "id, slug, title, short_description, price_cents, format, is_demo, is_featured, seller_id, published_at, cover_path, categories!inner(slug, name)";
@@ -161,25 +160,10 @@ export const listGuides = createServerFn({ method: "GET" }).handler(async () => 
   const { data, error } = await (await db())
     .from("guides")
     .select("slug, title, excerpt, published_at")
+    .eq("section", "guide")
+    .eq("is_published", true)
     .order("published_at", { ascending: false })
     .limit(100);
   if (error) throw error;
   return data;
 });
-
-export const getGuide = createServerFn({ method: "GET" })
-  .inputValidator((d) => z.object({ slug: z.string() }).parse(d))
-  .handler(async ({ data }) => {
-    const { data: g, error } = await (await db())
-      .from("guides")
-      .select("slug, title, excerpt, body, published_at, updated_at, meta_title, meta_description, cover_image_url, cover_image_alt, faq, internal_links")
-      .eq("slug", data.slug)
-      .maybeSingle();
-    if (error) throw error;
-    if (!g) return null;
-    return {
-      ...g,
-      faq: parseFaqJson(g.faq),
-      internal_links: parseLinksJson(g.internal_links),
-    };
-  });

@@ -1,3 +1,5 @@
+import { STATIC_PAGES, type StaticPath } from "./static-pages";
+
 /** Adresse publique du site, fixe : une adresse d'aperçu ne doit jamais devenir l'adresse officielle d'une page. */
 export const SITE_URL = "https://digital-market-ia.lovable.app";
 export const siteUrl = (path: string) => (path === "/" ? `${SITE_URL}/` : SITE_URL + path);
@@ -16,26 +18,38 @@ export function breadcrumbs(...items: [name: string, path: string][]): Record<st
   };
 }
 
-export function pageHead(
-  title: string,
-  description: string,
-  opts: {
+export interface SeoOverride { title: string; description: string; image: string; noindex: boolean }
+type Matches = readonly { loaderData?: unknown }[];
+export interface HeadOptions {
     noindex?: boolean;
     ogType?: "website" | "article";
     /** Chemin de la page, sans filtres : donne l’adresse officielle (canonical et og:url). */
     path?: string;
     image?: string;
     jsonLd?: Record<string, unknown>[];
-  } = {},
-) {
+    /** Pages actives du routeur : la première porte les métadonnées validées dans le centre SEO. */
+    matches?: Matches;
+}
+function overrideFor(matches: Matches | undefined, path: string | undefined): SeoOverride | undefined {
+  const root = matches?.[0]?.loaderData as { seo?: Record<string, SeoOverride> } | undefined;
+  return path ? root?.seo?.[path] : undefined;
+}
+
+export function pageHead(baseTitle: string, baseDescription: string, opts: HeadOptions = {}) {
+  const custom = overrideFor(opts.matches, opts.path);
+  const title = custom?.title || baseTitle;
+  const description = custom?.description || baseDescription;
+  const image = custom?.image || opts.image;
   // Au-delà de 60 caractères, Google coupe : le titre utile passe avant le nom du site.
   const full = title.includes("DigitalMarket") || title.length > 45 ? title : `${title} | DigitalMarket`;
-  const safeImage = opts.image && /^https:\/\/[^\s]+$/i.test(opts.image) ? opts.image : null;
+  const safeImage = image && /^https:\/\/[^\s]+$/i.test(image) ? image : null;
   return {
     meta: [
       { title: full },
       { name: "description", content: description },
       { property: "og:title", content: full },
+      { name: "twitter:title", content: full },
+      { name: "twitter:description", content: description },
       { property: "og:description", content: description },
       { property: "og:type", content: opts.ogType ?? "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -46,7 +60,7 @@ export function pageHead(
           ]
         : []),
       ...(opts.path ? [{ property: "og:url", content: siteUrl(opts.path) }] : []),
-      ...(opts.noindex ? [{ name: "robots", content: "noindex, follow" }] : []),
+      ...(opts.noindex || custom?.noindex ? [{ name: "robots", content: "noindex, follow" }] : []),
     ],
     ...(opts.path ? { links: [{ rel: "canonical", href: siteUrl(opts.path) }] } : {}),
     ...(opts.jsonLd && opts.jsonLd.length > 0
@@ -60,3 +74,5 @@ export function pageHead(
       : {}),
   };
 }
+
+export const staticHead = (path: StaticPath, opts: Omit<HeadOptions, "path"> = {}) => pageHead(STATIC_PAGES[path].title, STATIC_PAGES[path].description, { ...opts, path });

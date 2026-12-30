@@ -13,3 +13,5 @@
 - [x] SEO complet : adresses officielles, données structurées, sitemap, robots, llms.txt, liens entre guides
 - [ ] SEO Intelligence Center (`/admin/seo` + `/admin/seo/calendrier`) : schéma SEO, mots-clés CRUD, IA configurable (Gemini/OpenAI/Claude), audit technique, maillage interne, cannibalisation, redirections 301, Search Console, automatisations, paramètres et tests
 - [ ] Finaliser la vérification Google Search Console (balise en ligne, vérification propriété + soumission sitemap)
+- [ ] Rubrique « Actualité IA & Tech » : pages publiques, thèmes, générateur depuis des liens, éditeur, images sous licence, relecture, tests
+- [ ] Import d'image pour les produits (toutes catégories) et les guides

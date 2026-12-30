@@ -19,6 +19,7 @@ import { Logo } from "./logo";
 const NAV = [
   { to: "/catalogue", label: "Catalogue" },
   { to: "/categories", label: "Catégories" },
+  { to: "/actualite-ia-tech", label: "Actualité IA & Tech" },
   { to: "/generateur-cv", label: "CV gratuit" },
   { to: "/guides", label: "Guides" },
   { to: "/vendre", label: "Vendre" },
@@ -72,9 +73,9 @@ export function Header() {
         <Link to="/" className="shrink-0 rounded-md focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-sky">
           <Logo />
         </Link>
-        <nav aria-label="Navigation principale" className="hidden items-center gap-6 lg:flex">
+        <nav aria-label="Navigation principale" className="hidden items-center gap-5 xl:flex">
           {NAV.map((n) => (
-            <Link key={n.to} to={n.to} className="text-sm font-medium text-night-muted hover:text-night-foreground" activeProps={{ className: "text-night-foreground" }}>
+            <Link key={n.to} to={n.to} className="whitespace-nowrap text-sm font-medium text-night-muted hover:text-night-foreground" activeProps={{ className: "text-night-foreground" }}>
               {n.label}
             </Link>
           ))}
@@ -93,6 +94,7 @@ export function Header() {
                 <DropdownMenuItem asChild><Link to="/compte/bibliotheque">Ma bibliothèque</Link></DropdownMenuItem>
                 <DropdownMenuItem asChild><Link to="/compte/profil">Mon profil</Link></DropdownMenuItem>
                 <DropdownMenuItem asChild><Link to="/vendeur">Espace vendeur</Link></DropdownMenuItem>
+                {!me.isAdmin && me.isEditor && <DropdownMenuItem asChild><Link to="/admin/articles">Espace rédaction</Link></DropdownMenuItem>}
                 {me.isAdmin && <DropdownMenuItem asChild><Link to="/admin">Administration</Link></DropdownMenuItem>}
                 <DropdownMenuSeparator />
                 <DropdownMenuItem onSelect={() => void signOut()}>Se déconnecter</DropdownMenuItem>
@@ -111,7 +113,7 @@ export function Header() {
             )}
           </Link>
           <Sheet open={open} onOpenChange={setOpen}>
-            <SheetTrigger className={`${iconBtn} lg:hidden`} aria-label="Ouvrir le menu">
+            <SheetTrigger className={`${iconBtn} xl:hidden`} aria-label="Ouvrir le menu">
               <Menu className="size-5" />
             </SheetTrigger>
             <SheetContent className="border-night-raised bg-night text-night-foreground">

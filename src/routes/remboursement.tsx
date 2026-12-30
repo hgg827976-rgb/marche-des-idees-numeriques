@@ -3,11 +3,11 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { LegalPage, Todo } from "@/components/site/legal";
 import { RouteError } from "@/components/site/ui";
 import { settingsQuery } from "@/lib/queries";
-import { pageHead } from "@/lib/seo";
+import { staticHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/remboursement")({
   loader: ({ context }) => context.queryClient.ensureQueryData(settingsQuery),
-  head: () => pageHead("Politique de remboursement", "Droit de rétractation, contenus numériques et demandes de remboursement sur DigitalMarket.", { path: "/remboursement" }),
+  head: ({ matches }) => staticHead("/remboursement", { matches }),
   errorComponent: RouteError,
   notFoundComponent: () => null,
   component: Page,

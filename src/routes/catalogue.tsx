@@ -4,7 +4,7 @@ import { CatalogView } from "@/components/site/catalog-view";
 import { PageTitle, RouteError } from "@/components/site/ui";
 import { categoriesQuery, formatsQuery, productsQuery } from "@/lib/queries";
 import { filtersSchema, cleanFilters } from "@/lib/filters";
-import { pageHead } from "@/lib/seo";
+import { staticHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/catalogue")({
   validateSearch: filtersSchema.extend({ category: z.string().optional().catch(undefined) }),
@@ -16,7 +16,7 @@ export const Route = createFileRoute("/catalogue")({
       context.queryClient.ensureQueryData(productsQuery(cleanFilters(deps))),
     ]);
   },
-  head: () => pageHead("Catalogue de produits numériques", "Parcourez les produits numériques de DigitalMarket et filtrez-les par catégorie, format et prix.", { path: "/catalogue" }),
+  head: ({ matches }) => staticHead("/catalogue", { matches }),
   errorComponent: RouteError,
   notFoundComponent: () => null,
   component: Catalogue,

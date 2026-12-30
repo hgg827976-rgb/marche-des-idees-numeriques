@@ -29,7 +29,7 @@ export const GEMINI_MODELS = [
 ] as const;
 export const DEFAULT_GEMINI_MODEL = GEMINI_MODELS[0].value;
 export type GeminiModel = (typeof GEMINI_MODELS)[number]["value"];
-const geminiModelSchema = z
+export const geminiModelSchema = z
   .enum(GEMINI_MODELS.map((m) => m.value) as [GeminiModel, ...GeminiModel[]])
   .default(DEFAULT_GEMINI_MODEL);
 

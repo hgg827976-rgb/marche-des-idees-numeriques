@@ -19,11 +19,11 @@ export const Route = createFileRoute("/produit/$slug")({
     if (!p) throw notFound();
     return p;
   },
-  head: ({ loaderData: p }) => {
+  head: ({ matches, loaderData: p }) => {
     if (!p) return pageHead("Produit introuvable", "Ce produit n’est pas disponible.", { noindex: true });
     // Les démos ne sont ni indexées ni déclarées comme produits réels aux moteurs de recherche.
     const path = `/produit/${p.slug}`;
-    const base = pageHead(p.title, p.shortDescription, { noindex: p.isDemo, path, ...(p.coverUrl ? { image: p.origin + p.coverUrl } : {}) });
+    const base = pageHead(p.title, p.shortDescription, { matches, noindex: p.isDemo, path, ...(p.coverUrl ? { image: p.origin + p.coverUrl } : {}) });
     const e = p.ebook;
     if (p.isDemo || !p.purchasable) return base;
     return {

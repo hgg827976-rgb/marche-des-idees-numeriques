@@ -29,8 +29,8 @@ const CALL_TIMEOUT_MS = 90_000;
 /** Attentes avant de relancer un modèle momentanément saturé (503). Un quota épuisé (429) n'est jamais relancé. */
 const BUSY_RETRY_MS = [2_000, 6_000];
 
-const text = { type: "STRING" };
-const object = (properties: Record<string, JsonSchema>): JsonSchema => ({
+export const text = { type: "STRING" };
+export const object = (properties: Record<string, JsonSchema>): JsonSchema => ({
   type: "OBJECT",
   properties,
   required: Object.keys(properties),
@@ -399,7 +399,7 @@ function allowedPaths(catalog: CatalogContext): Set<string> {
   ]);
 }
 
-function clip(value: unknown, max: number): unknown {
+export function clip(value: unknown, max: number): unknown {
   if (typeof value !== "string" || value.trim().length <= max) return value;
   const cut = value.trim().slice(0, max - 1);
   return `${cut.slice(0, Math.max(cut.lastIndexOf(" "), max / 2)).replace(/[\s,;:.–-]+$/, "")}…`;

@@ -19,9 +19,10 @@ export const Route = createFileRoute("/categories/$slug")({
     ]);
     return category;
   },
-  head: ({ loaderData }) =>
+  head: ({ matches, loaderData }) =>
     loaderData
       ? pageHead(`${loaderData.name} en français`, `${loaderData.name} sur DigitalMarket. ${loaderData.description}`, {
+          matches,
           path: `/categories/${loaderData.slug}`,
           jsonLd: [breadcrumbs(["Catégories", "/categories"], [loaderData.name, `/categories/${loaderData.slug}`])],
         })

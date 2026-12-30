@@ -14,15 +14,13 @@ import { CV_TEMPLATES, type Cv, applyDraft, cvSchema, cvSections, cvWriteInputSc
 import { getCvQuota, writeCvWithAi } from "@/lib/cv.functions";
 import { UserError, errorMessage, slugify } from "@/lib/format";
 import { meQuery } from "@/lib/queries";
-import { pageHead, siteUrl } from "@/lib/seo";
+import { staticHead, siteUrl } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
 const STORE = "dm_cv_v1";
 
 export const Route = createFileRoute("/generateur-cv")({
-  head: () => pageHead("Générateur de CV gratuit avec IA", "Créez votre CV en français : remplissez vos informations, laissez l’IA rédiger les textes, puis téléchargez un PDF. Gratuit et sans filigrane.", {
-    path: "/generateur-cv",
-    jsonLd: [{
+  head: ({ matches }) => staticHead("/generateur-cv", { matches, jsonLd: [{
       "@context": "https://schema.org",
       "@type": "WebApplication",
       name: "Générateur de CV DigitalMarket",

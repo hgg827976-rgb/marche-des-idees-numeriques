@@ -3,11 +3,11 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { LegalPage, Todo } from "@/components/site/legal";
 import { RouteError } from "@/components/site/ui";
 import { settingsQuery } from "@/lib/queries";
-import { pageHead } from "@/lib/seo";
+import { staticHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/confidentialite")({
   loader: ({ context }) => context.queryClient.ensureQueryData(settingsQuery),
-  head: () => pageHead("Politique de confidentialité", "Données utilisées par DigitalMarket, finalités, durées de conservation et droits des personnes.", { path: "/confidentialite" }),
+  head: ({ matches }) => staticHead("/confidentialite", { matches }),
   errorComponent: RouteError,
   notFoundComponent: () => null,
   component: Page,

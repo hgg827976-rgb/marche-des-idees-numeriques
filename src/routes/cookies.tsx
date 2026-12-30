@@ -5,11 +5,11 @@ import { RouteError } from "@/components/site/ui";
 import { openCookieSettings } from "@/components/site/cookie-banner";
 import { Button } from "@/components/ui/button";
 import { settingsQuery } from "@/lib/queries";
-import { pageHead } from "@/lib/seo";
+import { staticHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/cookies")({
   loader: ({ context }) => context.queryClient.ensureQueryData(settingsQuery),
-  head: () => pageHead("Cookies et stockage local", "Ce que DigitalMarket enregistre dans votre navigateur et comment modifier vos choix.", { path: "/cookies" }),
+  head: ({ matches }) => staticHead("/cookies", { matches }),
   errorComponent: RouteError,
   notFoundComponent: () => null,
   component: Page,
