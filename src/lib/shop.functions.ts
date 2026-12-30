@@ -35,7 +35,9 @@ export const createOrder = createServerFn({ method: "POST" })
       _waiver_ack: data.waiverAck,
     });
     if (error) return { ok: false, error: say(error) };
-    const order = z.object({ id: z.string(), order_number: z.number(), created: z.boolean() }).parse(res);
+    const order = z
+      .object({ id: z.string(), order_number: z.number(), created: z.boolean() })
+      .parse(res);
     if (order.created) {
       const { notifyOwner } = await import("@lovable.dev/email-js");
       await notifyOwner(
@@ -100,17 +102,30 @@ export const getMyFiles = createServerFn({ method: "GET" })
   .handler(async ({ context }) => {
     const { data: rights, error } = await context.supabase
       .from("download_entitlements")
-      .select("product_id")
+      .select("product_id, expires_at, revoked_at, order_items(order_id, orders(status))")
       .eq("user_id", context.userId)
       .is("revoked_at", null);
     if (error) throw error;
-    if (rights.length === 0) return [];
+    const now = Date.now();
+    const paidProductIds = rights
+      .filter((right) => {
+        const orderItems = right.order_items as unknown as {
+          orders: { status: string } | null;
+        } | null;
+        return (
+          right.revoked_at === null &&
+          (right.expires_at === null || new Date(right.expires_at).getTime() > now) &&
+          orderItems?.orders?.status === "paid"
+        );
+      })
+      .map((right) => right.product_id);
+    if (paidProductIds.length === 0) return [];
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: files, error: e2 } = await supabaseAdmin
       .from("product_files")
       .select("id, product_id, file_name, size_bytes")
       .eq("is_active", true)
-      .in("product_id", rights.map((r) => r.product_id));
+      .in("product_id", [...new Set(paidProductIds)]);
     if (e2) throw e2;
     return files;
   });
@@ -135,7 +150,8 @@ export const applyAsSeller = createServerFn({ method: "POST" })
       .insert({ ...data, user_id: context.userId })
       .select("id")
       .single();
-    if (error?.code === "23505") return { ok: false, error: "Une demande est déjà en cours d’examen." };
+    if (error?.code === "23505")
+      return { ok: false, error: "Une demande est déjà en cours d’examen." };
     if (error) return { ok: false, error: say(error) };
     const { notifyOwner } = await import("@lovable.dev/email-js");
     await notifyOwner(

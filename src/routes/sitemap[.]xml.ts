@@ -1,6 +1,19 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-const STATIC = ["/", "/catalogue", "/categories", "/vendre", "/faq", "/contact", "/a-propos", "/cgv", "/confidentialite", "/cookies", "/remboursement", "/mentions-legales"];
+const STATIC = [
+  "/",
+  "/catalogue",
+  "/categories",
+  "/vendre",
+  "/faq",
+  "/contact",
+  "/a-propos",
+  "/cgv",
+  "/confidentialite",
+  "/cookies",
+  "/remboursement",
+  "/mentions-legales",
+];
 
 export const Route = createFileRoute("/sitemap.xml")({
   server: {
@@ -10,8 +23,15 @@ export const Route = createFileRoute("/sitemap.xml")({
         // Les démos et les produits tiers non vendables ne sont pas proposés à l'indexation.
         const [cats, products, guides] = await Promise.all([
           db.from("categories").select("slug"),
-          db.from("products").select("slug").eq("status", "approved").eq("is_demo", false).order("id").limit(1000),
-          db.from("guides").select("slug").order("id").limit(1000),
+          db
+            .from("products")
+            .select("slug, seller_id")
+            .eq("status", "approved")
+            .eq("is_demo", false)
+            .is("seller_id", null)
+            .order("id")
+            .limit(1000),
+          db.from("guides").select("slug").eq("is_published", true).order("id").limit(1000),
         ]);
         for (const r of [cats, products, guides]) if (r.error) throw r.error;
         const paths = [

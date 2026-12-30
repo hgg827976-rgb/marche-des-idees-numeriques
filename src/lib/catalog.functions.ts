@@ -44,7 +44,9 @@ const toCard = (r: Row): ProductCard => ({
 const db = async () => (await import("@/integrations/supabase/client.server")).supabasePublic;
 
 export const getCategories = createServerFn({ method: "GET" }).handler(async () => {
-  const { data, error } = await (await db())
+  const { data, error } = await (
+    await db()
+  )
     .from("categories")
     .select("id, slug, name, description")
     .order("sort_order");
@@ -68,10 +70,15 @@ export const listProducts = createServerFn({ method: "GET" })
   )
   .handler(async ({ data: f }) => {
     const page = Math.min(Math.max(1, f.page), 500);
-    let query = (await db()).from("products").select(CARD, { count: "exact" }).eq("status", "approved");
+    let query = (await db())
+      .from("products")
+      .select(CARD, { count: "exact" })
+      .eq("status", "approved");
     const q = f.q.replace(/[%,()"\\*:]/g, " ").trim();
     for (const word of q.split(/\s+/).filter(Boolean).slice(0, 6))
-      query = query.or(`title.ilike.%${word}%,short_description.ilike.%${word}%,format.ilike.%${word}%`);
+      query = query.or(
+        `title.ilike.%${word}%,short_description.ilike.%${word}%,format.ilike.%${word}%`,
+      );
     if (f.category) query = query.eq("categories.slug", f.category);
     if (f.format) query = query.eq("format", f.format);
     if (f.max > 0) query = query.lte("price_cents", Math.round(f.max * 100));
@@ -88,7 +95,13 @@ export const listProducts = createServerFn({ method: "GET" })
   });
 
 export const listFormats = createServerFn({ method: "GET" }).handler(async () => {
-  const { data, error } = await (await db()).from("products").select("format").eq("status", "approved").limit(1000);
+  const { data, error } = await (
+    await db()
+  )
+    .from("products")
+    .select("format")
+    .eq("status", "approved")
+    .limit(1000);
   if (error) throw error;
   return [...new Set(data.map((r) => r.format))].sort();
 });
@@ -126,7 +139,9 @@ export const getProductsByIds = createServerFn({ method: "GET" })
   .inputValidator((d) => z.object({ ids: z.array(z.uuid()).max(50) }).parse(d))
   .handler(async ({ data }) => {
     if (data.ids.length === 0) return [];
-    const { data: rows, error } = await (await db())
+    const { data: rows, error } = await (
+      await db()
+    )
       .from("products")
       .select(CARD)
       .eq("status", "approved")
@@ -142,9 +157,12 @@ export const getSettings = createServerFn({ method: "GET" }).handler(async () =>
 });
 
 export const listGuides = createServerFn({ method: "GET" }).handler(async () => {
-  const { data, error } = await (await db())
+  const { data, error } = await (
+    await db()
+  )
     .from("guides")
     .select("slug, title, excerpt, published_at")
+    .eq("is_published", true)
     .order("published_at", { ascending: false })
     .limit(100);
   if (error) throw error;
@@ -154,9 +172,12 @@ export const listGuides = createServerFn({ method: "GET" }).handler(async () => 
 export const getGuide = createServerFn({ method: "GET" })
   .inputValidator((d) => z.object({ slug: z.string() }).parse(d))
   .handler(async ({ data }) => {
-    const { data: g, error } = await (await db())
+    const { data: g, error } = await (
+      await db()
+    )
       .from("guides")
       .select("slug, title, excerpt, body, published_at")
+      .eq("is_published", true)
       .eq("slug", data.slug)
       .maybeSingle();
     if (error) throw error;
