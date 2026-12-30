@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Règles du projet
+- Les règles métier et droits vivent en base (RLS + fonctions SQL) : l'interface n'est jamais la barrière de sécurité.
+- Tout changement d'état de paiement passe par `apply_payment_event` (service serveur uniquement), pour garder l'idempotence.
+- Prix, remises et disponibilité sont calculés par `quote_order` / `create_order`, jamais par le navigateur.
