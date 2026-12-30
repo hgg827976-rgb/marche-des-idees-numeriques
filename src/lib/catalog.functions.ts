@@ -28,6 +28,9 @@ interface Row {
   seller_id: string | null;
   categories: { slug: string; name: string };
 }
+export function isPurchasableProduct(product: Pick<Row, "is_demo" | "seller_id">): boolean {
+  return !product.is_demo && product.seller_id === null;
+}
 const toCard = (r: Row): ProductCard => ({
   id: r.id,
   slug: r.slug,
@@ -36,8 +39,8 @@ const toCard = (r: Row): ProductCard => ({
   priceCents: r.price_cents,
   format: r.format,
   isDemo: r.is_demo,
-  // Les ventes de produits tiers restent fermées au MVP (contrôlé aussi en base).
-  purchasable: r.seller_id === null,
+  // Les démos et les ventes de produits tiers restent fermées au MVP.
+  purchasable: isPurchasableProduct(r),
   categorySlug: r.categories.slug,
   categoryName: r.categories.name,
 });

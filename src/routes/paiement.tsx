@@ -46,6 +46,7 @@ function Checkout() {
   // Un même panier envoyé deux fois ne crée qu'une seule commande.
   const [clientToken] = useState(() => crypto.randomUUID());
   const selected = country || me.data?.country || "";
+  const unavailableProducts = products.filter((product) => !product.purchasable);
 
   const fetchQuote = async (code: string) => {
     const { data, error } = await supabase.rpc("quote_order", {
@@ -131,7 +132,8 @@ function Checkout() {
       </div>
     );
 
-  const ready = terms && supply && waiver && selected && quote.isSuccess;
+  const ready =
+    terms && supply && waiver && selected && quote.isSuccess && unavailableProducts.length === 0;
   return (
     <div className="shell max-w-5xl py-10 md:py-14">
       <PageTitle title="Commande" />
@@ -141,6 +143,14 @@ function Checkout() {
             <strong>Le paiement n’est pas encore ouvert.</strong> Vous pouvez enregistrer une
             commande de test. Elle restera en attente, rien ne sera débité et aucun fichier ne sera
             livré.
+          </Notice>
+        </div>
+      )}
+      {unavailableProducts.length > 0 && (
+        <div className="mt-6">
+          <Notice tone="warning">
+            Cette commande contient un produit de démonstration ou un produit qui n’est pas encore
+            ouvert à la vente. Retirez-le du panier pour continuer.
           </Notice>
         </div>
       )}

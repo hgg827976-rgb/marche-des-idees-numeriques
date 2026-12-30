@@ -25,6 +25,16 @@ export const createOrder = createServerFn({ method: "POST" })
       .parse(d),
   )
   .handler(async ({ data, context }): Promise<Result<{ id: string }>> => {
+    const { data: products, error: productError } = await context.supabase
+      .from("products")
+      .select("id, is_demo")
+      .in("id", data.productIds);
+    if (productError) return { ok: false, error: say(productError) };
+    if (products.some((product) => product.is_demo))
+      return {
+        ok: false,
+        error: "Les produits de démonstration ne sont pas disponibles à l’achat.",
+      };
     const { data: res, error } = await context.supabase.rpc("create_order", {
       _product_ids: data.productIds,
       _coupon_code: data.coupon,
