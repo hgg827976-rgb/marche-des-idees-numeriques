@@ -11,3 +11,5 @@
 - [x] Premier administrateur nommé
 - [ ] Stripe test (attend les clés) ; e-mails clients (attend un domaine)
 - [x] SEO complet : adresses officielles, données structurées, sitemap, robots, llms.txt, liens entre guides
+- [ ] SEO Intelligence Center (`/admin/seo` + `/admin/seo/calendrier`) : schéma SEO, mots-clés CRUD, IA configurable (Gemini/OpenAI/Claude), audit technique, maillage interne, cannibalisation, redirections 301, Search Console, automatisations, paramètres et tests
+- [ ] Finaliser la vérification Google Search Console (balise en ligne, vérification propriété + soumission sitemap)
