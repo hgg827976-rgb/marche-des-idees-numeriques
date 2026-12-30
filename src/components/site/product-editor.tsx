@@ -80,7 +80,7 @@ export function ProductForm({ product: p, sellerId, admin, locked, onSaved }: { 
         {admin && (
           <>
             <Field label="Statut">{(id) => <Choice id={id} value={status} onChange={setStatus} options={["draft", ...(p?.seller_id ? ["pending", "rejected"] : []), "approved", "archived"].map((s) => ({ value: s, label: STATUS[s]?.label ?? s }))} />}</Field>
-            <Toggle label="Démo — à remplacer avant commercialisation" checked={demo} onChange={setDemo} />
+            <Toggle label="Démo — non disponible à l’achat" checked={demo} onChange={setDemo} />
             <Toggle label="Mettre en avant sur l’accueil" checked={featured} onChange={setFeatured} />
           </>
         )}

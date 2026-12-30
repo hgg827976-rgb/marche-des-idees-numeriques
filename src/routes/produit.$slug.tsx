@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { useSuspenseQuery } from "@tanstack/react-query";
+import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { Check } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -8,7 +8,7 @@ import { ProductGrid } from "@/components/site/product-card";
 import { Empty, Notice, RouteError } from "@/components/site/ui";
 import { cart, useCart } from "@/lib/cart";
 import { formatPrice } from "@/lib/format";
-import { productQuery } from "@/lib/queries";
+import { meQuery, productQuery } from "@/lib/queries";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/produit/$slug")({
@@ -54,6 +54,7 @@ function Product() {
   const { slug } = Route.useParams();
   const { data: p } = useSuspenseQuery(productQuery(slug));
   const inCart = useCart();
+  const { data: me } = useQuery(meQuery);
   if (!p) return null;
   const has = inCart.includes(p.id);
   return (
@@ -76,17 +77,19 @@ function Product() {
           {p.isDemo && (
             <div className="mt-6">
               <Notice tone="warning">
-                <strong>Démo — à remplacer avant commercialisation.</strong> Aucun fichier n’est associé à cette fiche. Vous pouvez tester le parcours de commande, sans paiement ni téléchargement.
+                <strong>Démo — non disponible à l’achat.</strong> Cette fiche est un exemple. Aucun fichier n’y est associé et elle sera remplacée avant l’ouverture des ventes.
               </Notice>
             </div>
           )}
           <div className="mt-6">
             {!p.purchasable ? (
               <Button size="lg" className="w-full" disabled>Bientôt en vente</Button>
+            ) : p.isDemo && !me?.isAdmin ? (
+              <Button size="lg" className="w-full" disabled>Non disponible à l’achat</Button>
             ) : has ? (
               <Button asChild size="lg" className="w-full"><Link to="/panier"><Check /> Voir mon panier</Link></Button>
             ) : (
-              <Button size="lg" className="w-full" onClick={() => { cart.add(p.id); toast.success("Ajouté au panier"); }}>Ajouter au panier</Button>
+              <Button size="lg" className="w-full" onClick={() => { cart.add(p.id); toast.success("Ajouté au panier"); }}>{p.isDemo ? "Tester la commande (administrateur)" : "Ajouter au panier"}</Button>
             )}
           </div>
           <dl className="mt-8 divide-y border-y text-sm">

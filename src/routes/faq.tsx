@@ -4,7 +4,7 @@ import { PageTitle } from "@/components/site/ui";
 import { pageHead } from "@/lib/seo";
 
 const QA = [
-  ["Puis-je acheter dès maintenant ?", "Pas encore. Le paiement n’est pas ouvert et les produits visibles sont des exemples. Vous pouvez tester le panier et enregistrer une commande de test, sans débit."],
+  ["Puis-je acheter dès maintenant ?", "Pas encore. Le paiement n’est pas ouvert et les produits visibles sont des exemples. Les fiches marquées « Démo » ne sont pas disponibles à l’achat."],
   ["Comment recevrai-je mes fichiers ?", "Après un paiement confirmé, le produit apparaîtra dans votre bibliothèque. Chaque lien de téléchargement est personnel et valable une minute. Vous pouvez en demander un nouveau, dans la limite prévue."],
   ["Combien de fois puis-je télécharger un produit ?", "Cinq fois par produit acheté. Si vous rencontrez un problème, contactez-nous avec votre numéro de commande."],
   ["Puis-je me rétracter ?", "La fourniture immédiate d’un contenu numérique peut mettre fin au droit de rétractation, avec votre accord exprès et lorsque la loi applicable le prévoit. Cet accord vous est demandé avant la commande."],

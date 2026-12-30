@@ -25,7 +25,7 @@ export function ProductCard({ product: p }: { product: Product }) {
         </h3>
         <p className="mt-1.5 line-clamp-2 text-sm text-muted-foreground">{p.shortDescription}</p>
         <p className="mt-3 text-lg font-bold tabular-nums">{formatPrice(p.priceCents)}</p>
-        {p.isDemo && <p className="mt-1 text-xs font-medium text-warning">Démo — à remplacer avant commercialisation</p>}
+        {p.isDemo && <p className="mt-1 text-xs font-medium text-warning">Démo — non disponible à l’achat</p>}
         {!p.purchasable && <p className="mt-1 text-xs font-medium text-muted-foreground">Bientôt en vente</p>}
       </div>
     </article>

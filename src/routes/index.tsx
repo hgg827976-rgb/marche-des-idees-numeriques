@@ -50,8 +50,8 @@ function Home() {
     <>
       <section className="overflow-hidden bg-night text-night-foreground">
         <div className="shell grid items-center gap-12 pb-16 pt-10 lg:grid-cols-[1.1fr_1fr] lg:py-20">
-          <div>
-            <h1 className="text-4xl font-extrabold leading-[1.05] sm:text-6xl">Les meilleurs outils numériques, au même endroit.</h1>
+          <div className="min-w-0">
+            <h1 className="text-[2.125rem] font-extrabold leading-[1.05] sm:text-6xl">Les meilleurs outils numériques, au même endroit.</h1>
             <p className="mt-5 max-w-lg text-lg text-night-muted">
               Ebooks, templates, prompts, formations et tableurs en français, pour travailler plus simplement.
             </p>
@@ -64,7 +64,7 @@ function Home() {
               ))}
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:-mr-24 lg:rotate-[-4deg]" aria-hidden="true">
+          <div className="grid min-w-0 grid-cols-2 gap-3 sm:gap-4 lg:-mr-24 lg:rotate-[-4deg]" aria-hidden="true">
             {(["fichiers-excel", "ressources-marketing", "templates", "prompts-ia"] as const).map((c, i) => (
               <ProductCover key={c} category={c} format={EXT[c] ?? ""} isDemo={false} className={i % 2 ? "lg:translate-y-10" : ""} />
             ))}

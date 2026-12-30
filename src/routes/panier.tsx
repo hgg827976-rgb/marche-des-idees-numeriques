@@ -19,6 +19,7 @@ export const Route = createFileRoute("/panier")({
 function CartPage() {
   const { ids, query, products, missing, totalCents } = useCartProducts();
   const { data: me } = useQuery(meQuery);
+  const demos = me?.isAdmin ? [] : products.filter((p) => p.isDemo);
   return (
     <div className="shell max-w-5xl py-10 md:py-14">
       <PageTitle title="Votre panier" />
@@ -41,6 +42,12 @@ function CartPage() {
                   <button type="button" className="font-semibold underline" onClick={() => missing.forEach(cart.remove)}>Retirer du panier</button>
                 </Notice>
               )}
+              {demos.length > 0 && (
+                <Notice tone="warning">
+                  Votre panier contient une démo non disponible à l’achat.{" "}
+                  <button type="button" className="font-semibold underline" onClick={() => demos.forEach((p) => cart.remove(p.id))}>Retirer du panier</button>
+                </Notice>
+              )}
               <ul className="divide-y">
                 {products.map((p) => (
                   <li key={p.id} className="grid grid-cols-[5rem_minmax(0,1fr)_auto] items-center gap-4 py-5">
@@ -59,7 +66,7 @@ function CartPage() {
             <aside className="h-fit rounded-lg bg-secondary p-6">
               <p className="flex justify-between text-lg font-bold"><span>Total</span><span className="tabular-nums">{formatPrice(totalCents)}</span></p>
               <p className="mt-2 text-sm text-muted-foreground">Vous pourrez saisir un code promo à l’étape suivante.</p>
-              {missing.length > 0 || products.length === 0 ? (
+              {missing.length > 0 || demos.length > 0 || products.length === 0 ? (
                 <Button size="lg" className="mt-5 w-full" disabled>Passer commande</Button>
               ) : (
                 <Button asChild size="lg" className="mt-5 w-full"><Link to="/paiement">Passer commande</Link></Button>
