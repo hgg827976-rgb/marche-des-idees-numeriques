@@ -23,6 +23,7 @@ function Page() {
           <li>Compte : e-mail, nom affiché et pays, pour vous identifier et gérer vos commandes.</li>
           <li>Commandes : produits, montants, pays de facturation et accords donnés, pour exécuter le contrat et tenir les comptes.</li>
           <li>Téléchargements : date et résultat, pour livrer les fichiers et limiter les abus.</li>
+          <li>Historique récent : jusqu’à huit identifiants de produits conservés dans le navigateur, sans rattachement au compte, jusqu’à leur effacement manuel.</li>
           <li>Contact et demandes vendeur : informations que vous envoyez, pour vous répondre.</li>
           <li>Panier : conservé dans votre navigateur. Il n’est copié dans votre compte qu’avec votre accord pour les rappels.</li>
           <li>Audience : nous comptons les visites sans vous identifier. Avec votre accord, nous mesurons aussi les clics.</li>

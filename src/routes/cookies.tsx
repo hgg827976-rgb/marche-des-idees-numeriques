@@ -19,7 +19,7 @@ function Page() {
   const { data: s } = useSuspenseQuery(settingsQuery);
   return (
     <LegalPage title="Cookies et stockage local" warn="Cette liste doit être vérifiée à chaque ajout d’un outil de mesure, de paiement ou de publicité.">
-      <section><h2>Nécessaires</h2><p>Ces éléments font fonctionner le site : maintien de votre connexion, contenu du panier, sécurité de l’hébergement et mémorisation de vos choix.</p></section>
+      <section><h2>Nécessaires</h2><p>Ces éléments font fonctionner le site : maintien de votre connexion, contenu du panier, sécurité de l’hébergement et mémorisation de vos choix.</p><p>La liste des produits récemment consultés est conservée dans le stockage local de votre navigateur jusqu’à son effacement manuel. Vous pouvez l’effacer depuis la section correspondante sur le site.</p></section>
       <section><h2>Mesure d’audience</h2><p>Nous comptons les visites sans vous identifier. Si vous l’acceptez, nous mesurons aussi les clics afin d’améliorer le site.</p></section>
       <section><h2>Publicité</h2><p>Aucun outil publicitaire n’est installé.</p></section>
       <section><h2>Modifier vos choix</h2><p>Vous pouvez changer d’avis à tout moment.</p><Button className="mt-4" onClick={openCookieSettings}>Paramètres des cookies</Button></section>

@@ -1,5 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
+import { useEffect } from "react";
 import { Check } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -10,6 +11,8 @@ import { cart, useCart } from "@/lib/cart";
 import { formatPrice } from "@/lib/format";
 import { meQuery, productQuery } from "@/lib/queries";
 import { pageHead } from "@/lib/seo";
+import { recordRecentProduct } from "@/lib/recent-products";
+import { RecentlyViewed } from "@/components/site/recently-viewed";
 
 export const Route = createFileRoute("/produit/$slug")({
   loader: async ({ context, params }) => {
@@ -55,6 +58,9 @@ function Product() {
   const { data: p } = useSuspenseQuery(productQuery(slug));
   const inCart = useCart();
   const { data: me } = useQuery(meQuery);
+  useEffect(() => {
+    if (p) recordRecentProduct(p.id);
+  }, [p]);
   if (!p) return null;
   const has = inCart.includes(p.id);
   return (
@@ -124,6 +130,7 @@ function Product() {
           <div className="mt-8"><ProductGrid products={p.related} /></div>
         </section>
       )}
+      <RecentlyViewed excludeId={p.id} />
     </div>
   );
 }

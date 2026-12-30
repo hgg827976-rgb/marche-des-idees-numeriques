@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { SearchBar } from "@/components/site/header";
 import { ProductCover } from "@/components/site/product-cover";
 import { ProductGrid } from "@/components/site/product-card";
+import { RecentlyViewed } from "@/components/site/recently-viewed";
 import { RouteError } from "@/components/site/ui";
 import { categoriesQuery, productsQuery } from "@/lib/queries";
 import { pageHead } from "@/lib/seo";
@@ -88,6 +89,8 @@ function Home() {
           <ProductGrid products={products.items.slice(0, 4)} />
         </div>
       </section>
+
+      <RecentlyViewed />
 
       <section className="bg-secondary">
         <div className="shell py-16 md:py-24">
