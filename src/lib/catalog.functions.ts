@@ -177,11 +177,9 @@ export const getGuide = createServerFn({ method: "GET" })
       .maybeSingle();
     if (error) throw error;
     if (!g) return null;
-    const origin = publicOrigin();
     return {
       ...g,
       faq: parseFaqJson(g.faq),
       internal_links: parseLinksJson(g.internal_links),
-      canonical: `${origin}/guides/${g.slug}`,
     };
   });

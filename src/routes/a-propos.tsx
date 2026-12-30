@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/a-propos")({
-  head: () => pageHead("À propos", "Le projet DigitalMarket : une boutique francophone de produits numériques, ouverte progressivement aux créateurs."),
+  head: () => pageHead("À propos", "Le projet DigitalMarket : une boutique francophone de produits numériques, ouverte progressivement aux créateurs.", { path: "/a-propos" }),
   component: () => (
     <div className="shell grid gap-10 py-10 md:py-16 lg:grid-cols-[1fr_1.3fr]">
       <h1 className="text-4xl font-extrabold sm:text-5xl">Une boutique d’outils numériques, en français.</h1>

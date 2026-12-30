@@ -7,7 +7,7 @@ import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/remboursement")({
   loader: ({ context }) => context.queryClient.ensureQueryData(settingsQuery),
-  head: () => pageHead("Politique de remboursement", "Droit de rétractation, contenus numériques et demandes de remboursement sur DigitalMarket."),
+  head: () => pageHead("Politique de remboursement", "Droit de rétractation, contenus numériques et demandes de remboursement sur DigitalMarket.", { path: "/remboursement" }),
   errorComponent: RouteError,
   notFoundComponent: () => null,
   component: Page,

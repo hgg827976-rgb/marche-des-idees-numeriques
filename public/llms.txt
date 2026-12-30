@@ -1,0 +1,19 @@
+# DigitalMarket
+
+> Boutique francophone de produits numériques : ebooks, prompts IA, templates, formations, fichiers Excel et ressources marketing. Les fiches actuelles du catalogue sont des exemples ; elles ne sont pas encore en vente.
+
+## Pages principales
+
+- [Catalogue](https://digital-market-ia.lovable.app/catalogue): toutes les fiches, filtrables par catégorie, format et prix
+- [Catégories](https://digital-market-ia.lovable.app/categories): les six types de produits
+- [Générateur de CV gratuit](https://digital-market-ia.lovable.app/generateur-cv): création d'un CV en français et téléchargement en PDF
+- [Guides](https://digital-market-ia.lovable.app/guides): conseils pour choisir et utiliser des outils numériques
+- [Devenir vendeur](https://digital-market-ia.lovable.app/vendre): demande d'espace vendeur
+
+## Informations
+
+- [Questions fréquentes](https://digital-market-ia.lovable.app/faq)
+- [À propos](https://digital-market-ia.lovable.app/a-propos)
+- [Contact](https://digital-market-ia.lovable.app/contact)
+- [Conditions générales de vente](https://digital-market-ia.lovable.app/cgv)
+- [Remboursement](https://digital-market-ia.lovable.app/remboursement)

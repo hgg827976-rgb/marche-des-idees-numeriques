@@ -11,7 +11,7 @@ import { cart, useCart } from "@/lib/cart";
 import { EBOOK_AI_USE, EBOOK_LANGUAGES, EBOOK_LEVELS, EBOOK_LICENSES, EBOOK_PROTECTIONS, labelOf } from "@/lib/ebook";
 import { formatDate, formatPrice } from "@/lib/format";
 import { meQuery, productQuery } from "@/lib/queries";
-import { pageHead } from "@/lib/seo";
+import { breadcrumbs, pageHead, siteUrl } from "@/lib/seo";
 
 export const Route = createFileRoute("/produit/$slug")({
   loader: async ({ context, params }) => {
@@ -22,7 +22,8 @@ export const Route = createFileRoute("/produit/$slug")({
   head: ({ loaderData: p }) => {
     if (!p) return pageHead("Produit introuvable", "Ce produit n’est pas disponible.", { noindex: true });
     // Les démos ne sont ni indexées ni déclarées comme produits réels aux moteurs de recherche.
-    const base = pageHead(p.title, p.shortDescription, { noindex: p.isDemo, canonical: `${p.origin}/produit/${p.slug}`, ...(p.coverUrl ? { image: p.origin + p.coverUrl } : {}) });
+    const path = `/produit/${p.slug}`;
+    const base = pageHead(p.title, p.shortDescription, { noindex: p.isDemo, path, ...(p.coverUrl ? { image: p.origin + p.coverUrl } : {}) });
     const e = p.ebook;
     if (p.isDemo || !p.purchasable) return base;
     return {
@@ -30,11 +31,12 @@ export const Route = createFileRoute("/produit/$slug")({
       scripts: [
         {
           type: "application/ld+json",
-          children: JSON.stringify({
+          children: JSON.stringify([breadcrumbs(["Catalogue", "/catalogue"], [p.categoryName, `/categories/${p.categorySlug}`], [p.title, path]), {
             "@context": "https://schema.org",
             "@type": e ? ["Product", "Book"] : "Product",
             name: p.title,
             description: p.shortDescription,
+            url: siteUrl(path),
             category: p.categoryName,
             ...(p.coverUrl ? { image: p.origin + p.coverUrl } : {}),
             ...(e ? {
@@ -46,8 +48,8 @@ export const Route = createFileRoute("/produit/$slug")({
               ...(e.isbn ? { isbn: e.isbn.replace(/[\s-]/g, "") } : {}),
               ...(e.publicationDate ? { datePublished: e.publicationDate } : {}),
             } : {}),
-            offers: { "@type": "Offer", price: (p.priceCents / 100).toFixed(2), priceCurrency: "EUR" },
-          }).replace(/</g, "\\u003c"),
+            offers: { "@type": "Offer", url: siteUrl(path), price: (p.priceCents / 100).toFixed(2), priceCurrency: "EUR" },
+          }]).replace(/</g, "\\u003c"),
         },
       ],
     };

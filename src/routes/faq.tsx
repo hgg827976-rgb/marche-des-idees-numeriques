@@ -14,7 +14,7 @@ const QA = [
 ] as const;
 
 export const Route = createFileRoute("/faq")({
-  head: () => pageHead("Questions fréquentes", "Commandes, téléchargements, rétractation et espace vendeur : les réponses aux questions sur DigitalMarket."),
+  head: () => pageHead("Questions fréquentes", "Commandes, téléchargements, rétractation et espace vendeur : les réponses aux questions sur DigitalMarket.", { path: "/faq" }),
   component: () => (
     <div className="shell max-w-3xl py-10 md:py-14">
       <PageTitle title="Questions fréquentes" />

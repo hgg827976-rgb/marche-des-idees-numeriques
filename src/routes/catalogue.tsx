@@ -16,7 +16,7 @@ export const Route = createFileRoute("/catalogue")({
       context.queryClient.ensureQueryData(productsQuery(cleanFilters(deps))),
     ]);
   },
-  head: () => pageHead("Catalogue de produits numériques", "Parcourez les produits numériques de DigitalMarket et filtrez-les par catégorie, format et prix."),
+  head: () => pageHead("Catalogue de produits numériques", "Parcourez les produits numériques de DigitalMarket et filtrez-les par catégorie, format et prix.", { path: "/catalogue" }),
   errorComponent: RouteError,
   notFoundComponent: () => null,
   component: Catalogue,

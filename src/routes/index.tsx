@@ -7,7 +7,7 @@ import { ProductCover } from "@/components/site/product-cover";
 import { ProductGrid } from "@/components/site/product-card";
 import { RouteError } from "@/components/site/ui";
 import { categoriesQuery, productsQuery } from "@/lib/queries";
-import { pageHead } from "@/lib/seo";
+import { pageHead, siteUrl } from "@/lib/seo";
 
 const featured = productsQuery({ featured: true });
 
@@ -22,6 +22,13 @@ export const Route = createFileRoute("/")({
     pageHead(
       "DigitalMarket : ebooks, templates, prompts et fichiers Excel",
       "Ebooks, prompts IA, templates, formations, fichiers Excel et ressources marketing réunis dans une boutique francophone.",
+      {
+        path: "/",
+        jsonLd: [
+          { "@context": "https://schema.org", "@type": "WebSite", name: "DigitalMarket", url: siteUrl("/"), inLanguage: "fr" },
+          { "@context": "https://schema.org", "@type": "Organization", name: "DigitalMarket", url: siteUrl("/"), logo: siteUrl("/favicon.svg"), slogan: "Les meilleurs outils numériques, au même endroit." },
+        ],
+      },
     ),
   errorComponent: RouteError,
   notFoundComponent: () => null,

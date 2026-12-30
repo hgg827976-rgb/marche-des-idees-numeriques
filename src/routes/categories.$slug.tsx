@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Empty, PageTitle, RouteError } from "@/components/site/ui";
 import { categoriesQuery, formatsQuery, productsQuery } from "@/lib/queries";
 import { cleanFilters, filtersSchema } from "@/lib/filters";
-import { pageHead } from "@/lib/seo";
+import { breadcrumbs, pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/categories/$slug")({
   validateSearch: filtersSchema,
@@ -21,7 +21,10 @@ export const Route = createFileRoute("/categories/$slug")({
   },
   head: ({ loaderData }) =>
     loaderData
-      ? pageHead(loaderData.name, `${loaderData.name} sur DigitalMarket. ${loaderData.description}`)
+      ? pageHead(`${loaderData.name} en français`, `${loaderData.name} sur DigitalMarket. ${loaderData.description}`, {
+          path: `/categories/${loaderData.slug}`,
+          jsonLd: [breadcrumbs(["Catégories", "/categories"], [loaderData.name, `/categories/${loaderData.slug}`])],
+        })
       : pageHead("Catégorie introuvable", "Cette catégorie n’existe pas.", { noindex: true }),
   errorComponent: RouteError,
   notFoundComponent: () => (

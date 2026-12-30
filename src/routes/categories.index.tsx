@@ -9,7 +9,7 @@ const EXT: Record<string, string> = { "ebooks-guides": "PDF", "prompts-ia": "TXT
 
 export const Route = createFileRoute("/categories/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(categoriesQuery),
-  head: () => pageHead("Toutes les catégories", "Ebooks et guides, prompts IA, templates, formations, fichiers Excel et ressources marketing : choisissez votre type de produit."),
+  head: () => pageHead("Catégories de produits numériques", "Ebooks et guides, prompts IA, templates, formations, fichiers Excel et ressources marketing : choisissez votre type de produit.", { path: "/categories" }),
   errorComponent: RouteError,
   notFoundComponent: () => null,
   component: Categories,

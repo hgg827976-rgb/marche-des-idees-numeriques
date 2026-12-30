@@ -93,6 +93,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:title", content: "DigitalMarket" },
       { property: "og:description", content: "Les meilleurs outils numériques, au même endroit." },
       { property: "og:type", content: "website" },
+      { property: "og:site_name", content: "DigitalMarket" },
+      { property: "og:locale", content: "fr_BE" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [

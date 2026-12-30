@@ -9,7 +9,7 @@ import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/cookies")({
   loader: ({ context }) => context.queryClient.ensureQueryData(settingsQuery),
-  head: () => pageHead("Cookies et stockage local", "Ce que DigitalMarket enregistre dans votre navigateur et comment modifier vos choix."),
+  head: () => pageHead("Cookies et stockage local", "Ce que DigitalMarket enregistre dans votre navigateur et comment modifier vos choix.", { path: "/cookies" }),
   errorComponent: RouteError,
   notFoundComponent: () => null,
   component: Page,

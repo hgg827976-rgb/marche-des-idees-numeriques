@@ -7,7 +7,7 @@ import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/confidentialite")({
   loader: ({ context }) => context.queryClient.ensureQueryData(settingsQuery),
-  head: () => pageHead("Politique de confidentialité", "Données utilisées par DigitalMarket, finalités, durées de conservation et droits des personnes."),
+  head: () => pageHead("Politique de confidentialité", "Données utilisées par DigitalMarket, finalités, durées de conservation et droits des personnes.", { path: "/confidentialite" }),
   errorComponent: RouteError,
   notFoundComponent: () => null,
   component: Page,

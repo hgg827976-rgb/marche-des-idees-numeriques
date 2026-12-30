@@ -9,7 +9,7 @@ const STEPS = [
   ["Préparez vos fiches", "Créez vos produits et envoyez vos fichiers. Aucun produit n’est publié sans approbation."],
 ];
 export const Route = createFileRoute("/vendre")({
-  head: () => pageHead("Devenir vendeur", "Demandez un espace vendeur DigitalMarket et préparez vos fiches produits avant l’ouverture des ventes de créateurs."),
+  head: () => pageHead("Devenir vendeur", "Demandez un espace vendeur DigitalMarket et préparez vos fiches produits avant l’ouverture des ventes de créateurs.", { path: "/vendre" }),
   component: () => (
     <>
       <section className="bg-night text-night-foreground">

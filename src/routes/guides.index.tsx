@@ -8,7 +8,7 @@ import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/guides/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(guidesQuery),
-  head: ({ loaderData }) => pageHead("Guides", "Conseils pour choisir et utiliser des produits numériques.", { noindex: !loaderData?.length }),
+  head: ({ loaderData }) => pageHead("Guides pratiques sur les outils numériques", "Conseils en français pour choisir et utiliser des ebooks, templates, prompts IA, tableurs et autres produits numériques.", { path: "/guides", noindex: !loaderData?.length }),
   errorComponent: RouteError,
   notFoundComponent: () => null,
   component: Guides,

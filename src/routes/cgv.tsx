@@ -7,7 +7,7 @@ import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/cgv")({
   loader: ({ context }) => context.queryClient.ensureQueryData(settingsQuery),
-  head: () => pageHead("Conditions générales de vente", "Conditions de commande, de prix et de livraison des produits numériques DigitalMarket."),
+  head: () => pageHead("Conditions générales de vente", "Conditions de commande, de prix et de livraison des produits numériques DigitalMarket.", { path: "/cgv" }),
   errorComponent: RouteError,
   notFoundComponent: () => null,
   component: Page,

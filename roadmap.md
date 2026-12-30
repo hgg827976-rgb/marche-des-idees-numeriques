@@ -10,3 +10,4 @@
 - [ ] Lots 2 à 5 (attend l'accord du propriétaire)
 - [x] Premier administrateur nommé
 - [ ] Stripe test (attend les clés) ; e-mails clients (attend un domaine)
+- [x] SEO complet : adresses officielles, données structurées, sitemap, robots, llms.txt, liens entre guides
