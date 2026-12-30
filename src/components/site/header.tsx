@@ -92,6 +92,7 @@ export function Header() {
                 <DropdownMenuItem asChild><Link to="/compte/bibliotheque">Ma bibliothèque</Link></DropdownMenuItem>
                 <DropdownMenuItem asChild><Link to="/compte/profil">Mon profil</Link></DropdownMenuItem>
                 <DropdownMenuItem asChild><Link to="/vendeur">Espace vendeur</Link></DropdownMenuItem>
+                {me.isAdmin && <DropdownMenuItem asChild><Link to="/admin">Administration</Link></DropdownMenuItem>}
                 <DropdownMenuSeparator />
                 <DropdownMenuItem onSelect={() => void signOut()}>Se déconnecter</DropdownMenuItem>
               </DropdownMenuContent>

@@ -24,7 +24,10 @@ function CartPage() {
       <PageTitle title="Votre panier" />
       <div className="mt-8">
         {ids.length === 0 ? (
-          <Empty title="Votre panier est vide"><Button asChild className="mt-3"><Link to="/catalogue">Parcourir le catalogue</Link></Button></Empty>
+          <>
+            <Empty title="Votre panier est vide"><Button asChild className="mt-3"><Link to="/catalogue">Parcourir le catalogue</Link></Button></Empty>
+            {me && <CartReminder userId={me.id} ids={ids} />}
+          </>
         ) : query.isError ? (
           <LoadError onRetry={() => void query.refetch()} />
         ) : !query.data ? (

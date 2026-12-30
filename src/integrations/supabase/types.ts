@@ -889,6 +889,7 @@ export type Database = {
         Args: { _coupon_code?: string; _product_ids: string[] }
         Returns: Json
       }
+      reset_downloads: { Args: { _entitlement_id: string }; Returns: undefined }
       review_product: {
         Args: { _approve: boolean; _note?: string; _product_id: string }
         Returns: undefined
@@ -902,6 +903,7 @@ export type Database = {
         Args: { _grant: boolean; _user_id: string }
         Returns: undefined
       }
+      set_payment_mode: { Args: { _mode: string }; Returns: undefined }
       set_seller_status: {
         Args: {
           _seller_id: string

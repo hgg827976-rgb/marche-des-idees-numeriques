@@ -27,6 +27,7 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as VendreRouteImport } from './routes/vendre'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedCompteRouteImport } from './routes/_authenticated/compte'
 import { Route as AuthenticatedVendeurRouteImport } from './routes/_authenticated/vendeur'
 import { Route as CategoriesIndexRouteImport } from './routes/categories.index'
@@ -34,10 +35,28 @@ import { Route as CategoriesSlugRouteImport } from './routes/categories.$slug'
 import { Route as GuidesIndexRouteImport } from './routes/guides.index'
 import { Route as GuidesSlugRouteImport } from './routes/guides.$slug'
 import { Route as ProduitSlugRouteImport } from './routes/produit.$slug'
+import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
+import { Route as AuthenticatedAdminCategoriesRouteImport } from './routes/_authenticated/admin.categories'
+import { Route as AuthenticatedAdminCouponsRouteImport } from './routes/_authenticated/admin.coupons'
+import { Route as AuthenticatedAdminDemandesRouteImport } from './routes/_authenticated/admin.demandes'
+import { Route as AuthenticatedAdminJournauxRouteImport } from './routes/_authenticated/admin.journaux'
+import { Route as AuthenticatedAdminMessagesRouteImport } from './routes/_authenticated/admin.messages'
+import { Route as AuthenticatedAdminParametresRouteImport } from './routes/_authenticated/admin.parametres'
+import { Route as AuthenticatedAdminUtilisateursRouteImport } from './routes/_authenticated/admin.utilisateurs'
+import { Route as AuthenticatedAdminVendeursRouteImport } from './routes/_authenticated/admin.vendeurs'
 import { Route as AuthenticatedCompteIndexRouteImport } from './routes/_authenticated/compte.index'
 import { Route as AuthenticatedCompteBibliothequeRouteImport } from './routes/_authenticated/compte.bibliotheque'
 import { Route as AuthenticatedCompteProfilRouteImport } from './routes/_authenticated/compte.profil'
+import { Route as AuthenticatedVendeurIndexRouteImport } from './routes/_authenticated/vendeur.index'
+import { Route as ApiPublicStripeWebhookRouteImport } from './routes/api/public/stripe-webhook'
+import { Route as AuthenticatedAdminCommandesIndexRouteImport } from './routes/_authenticated/admin.commandes.index'
+import { Route as AuthenticatedAdminCommandesIdRouteImport } from './routes/_authenticated/admin.commandes.$id'
+import { Route as AuthenticatedAdminGuidesIndexRouteImport } from './routes/_authenticated/admin.guides.index'
+import { Route as AuthenticatedAdminGuidesIdRouteImport } from './routes/_authenticated/admin.guides.$id'
+import { Route as AuthenticatedAdminProduitsIndexRouteImport } from './routes/_authenticated/admin.produits.index'
+import { Route as AuthenticatedAdminProduitsIdRouteImport } from './routes/_authenticated/admin.produits.$id'
 import { Route as AuthenticatedCompteCommandesIdRouteImport } from './routes/_authenticated/compte.commandes.$id'
+import { Route as AuthenticatedVendeurProduitsIdRouteImport } from './routes/_authenticated/vendeur.produits.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -128,6 +147,11 @@ const VendreRoute = VendreRouteImport.update({
   path: '/vendre',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedCompteRoute = AuthenticatedCompteRouteImport.update({
   id: '/compte',
   path: '/compte',
@@ -163,6 +187,59 @@ const ProduitSlugRoute = ProduitSlugRouteImport.update({
   path: '/produit/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AuthenticatedAdminRoute,
+} as any)
+const AuthenticatedAdminCategoriesRoute =
+  AuthenticatedAdminCategoriesRouteImport.update({
+    id: '/categories',
+    path: '/categories',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminCouponsRoute =
+  AuthenticatedAdminCouponsRouteImport.update({
+    id: '/coupons',
+    path: '/coupons',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminDemandesRoute =
+  AuthenticatedAdminDemandesRouteImport.update({
+    id: '/demandes',
+    path: '/demandes',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminJournauxRoute =
+  AuthenticatedAdminJournauxRouteImport.update({
+    id: '/journaux',
+    path: '/journaux',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminMessagesRoute =
+  AuthenticatedAdminMessagesRouteImport.update({
+    id: '/messages',
+    path: '/messages',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminParametresRoute =
+  AuthenticatedAdminParametresRouteImport.update({
+    id: '/parametres',
+    path: '/parametres',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminUtilisateursRoute =
+  AuthenticatedAdminUtilisateursRouteImport.update({
+    id: '/utilisateurs',
+    path: '/utilisateurs',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminVendeursRoute =
+  AuthenticatedAdminVendeursRouteImport.update({
+    id: '/vendeurs',
+    path: '/vendeurs',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedCompteIndexRoute =
   AuthenticatedCompteIndexRouteImport.update({
     id: '/',
@@ -181,11 +258,64 @@ const AuthenticatedCompteProfilRoute =
     path: '/profil',
     getParentRoute: () => AuthenticatedCompteRoute,
   } as any)
+const AuthenticatedVendeurIndexRoute =
+  AuthenticatedVendeurIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthenticatedVendeurRoute,
+  } as any)
+const ApiPublicStripeWebhookRoute = ApiPublicStripeWebhookRouteImport.update({
+  id: '/api/public/stripe-webhook',
+  path: '/api/public/stripe-webhook',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAdminCommandesIndexRoute =
+  AuthenticatedAdminCommandesIndexRouteImport.update({
+    id: '/commandes/',
+    path: '/commandes/',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminCommandesIdRoute =
+  AuthenticatedAdminCommandesIdRouteImport.update({
+    id: '/commandes/$id',
+    path: '/commandes/$id',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminGuidesIndexRoute =
+  AuthenticatedAdminGuidesIndexRouteImport.update({
+    id: '/guides/',
+    path: '/guides/',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminGuidesIdRoute =
+  AuthenticatedAdminGuidesIdRouteImport.update({
+    id: '/guides/$id',
+    path: '/guides/$id',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminProduitsIndexRoute =
+  AuthenticatedAdminProduitsIndexRouteImport.update({
+    id: '/produits/',
+    path: '/produits/',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminProduitsIdRoute =
+  AuthenticatedAdminProduitsIdRouteImport.update({
+    id: '/produits/$id',
+    path: '/produits/$id',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedCompteCommandesIdRoute =
   AuthenticatedCompteCommandesIdRouteImport.update({
     id: '/commandes/$id',
     path: '/commandes/$id',
     getParentRoute: () => AuthenticatedCompteRoute,
+  } as any)
+const AuthenticatedVendeurProduitsIdRoute =
+  AuthenticatedVendeurProduitsIdRouteImport.update({
+    id: '/produits/$id',
+    path: '/produits/$id',
+    getParentRoute: () => AuthenticatedVendeurRoute,
   } as any)
 
 export interface FileRoutesByFullPath {
@@ -206,17 +336,36 @@ export interface FileRoutesByFullPath {
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/vendre': typeof VendreRoute
+  '/admin': typeof AuthenticatedAdminRouteWithChildren
   '/compte': typeof AuthenticatedCompteRouteWithChildren
-  '/vendeur': typeof AuthenticatedVendeurRoute
+  '/vendeur': typeof AuthenticatedVendeurRouteWithChildren
   '/categories/$slug': typeof CategoriesSlugRoute
   '/guides/$slug': typeof GuidesSlugRoute
   '/produit/$slug': typeof ProduitSlugRoute
   '/categories/': typeof CategoriesIndexRoute
   '/guides/': typeof GuidesIndexRoute
+  '/admin/categories': typeof AuthenticatedAdminCategoriesRoute
+  '/admin/coupons': typeof AuthenticatedAdminCouponsRoute
+  '/admin/demandes': typeof AuthenticatedAdminDemandesRoute
+  '/admin/journaux': typeof AuthenticatedAdminJournauxRoute
+  '/admin/messages': typeof AuthenticatedAdminMessagesRoute
+  '/admin/parametres': typeof AuthenticatedAdminParametresRoute
+  '/admin/utilisateurs': typeof AuthenticatedAdminUtilisateursRoute
+  '/admin/vendeurs': typeof AuthenticatedAdminVendeursRoute
   '/compte/bibliotheque': typeof AuthenticatedCompteBibliothequeRoute
   '/compte/profil': typeof AuthenticatedCompteProfilRoute
+  '/api/public/stripe-webhook': typeof ApiPublicStripeWebhookRoute
+  '/admin/': typeof AuthenticatedAdminIndexRoute
   '/compte/': typeof AuthenticatedCompteIndexRoute
+  '/vendeur/': typeof AuthenticatedVendeurIndexRoute
+  '/admin/commandes/$id': typeof AuthenticatedAdminCommandesIdRoute
+  '/admin/guides/$id': typeof AuthenticatedAdminGuidesIdRoute
+  '/admin/produits/$id': typeof AuthenticatedAdminProduitsIdRoute
   '/compte/commandes/$id': typeof AuthenticatedCompteCommandesIdRoute
+  '/vendeur/produits/$id': typeof AuthenticatedVendeurProduitsIdRoute
+  '/admin/commandes/': typeof AuthenticatedAdminCommandesIndexRoute
+  '/admin/guides/': typeof AuthenticatedAdminGuidesIndexRoute
+  '/admin/produits/': typeof AuthenticatedAdminProduitsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -236,16 +385,33 @@ export interface FileRoutesByTo {
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/vendre': typeof VendreRoute
-  '/vendeur': typeof AuthenticatedVendeurRoute
   '/categories/$slug': typeof CategoriesSlugRoute
   '/guides/$slug': typeof GuidesSlugRoute
   '/produit/$slug': typeof ProduitSlugRoute
   '/categories': typeof CategoriesIndexRoute
   '/guides': typeof GuidesIndexRoute
+  '/admin/categories': typeof AuthenticatedAdminCategoriesRoute
+  '/admin/coupons': typeof AuthenticatedAdminCouponsRoute
+  '/admin/demandes': typeof AuthenticatedAdminDemandesRoute
+  '/admin/journaux': typeof AuthenticatedAdminJournauxRoute
+  '/admin/messages': typeof AuthenticatedAdminMessagesRoute
+  '/admin/parametres': typeof AuthenticatedAdminParametresRoute
+  '/admin/utilisateurs': typeof AuthenticatedAdminUtilisateursRoute
+  '/admin/vendeurs': typeof AuthenticatedAdminVendeursRoute
   '/compte/bibliotheque': typeof AuthenticatedCompteBibliothequeRoute
   '/compte/profil': typeof AuthenticatedCompteProfilRoute
+  '/api/public/stripe-webhook': typeof ApiPublicStripeWebhookRoute
+  '/admin': typeof AuthenticatedAdminIndexRoute
   '/compte': typeof AuthenticatedCompteIndexRoute
+  '/vendeur': typeof AuthenticatedVendeurIndexRoute
+  '/admin/commandes/$id': typeof AuthenticatedAdminCommandesIdRoute
+  '/admin/guides/$id': typeof AuthenticatedAdminGuidesIdRoute
+  '/admin/produits/$id': typeof AuthenticatedAdminProduitsIdRoute
   '/compte/commandes/$id': typeof AuthenticatedCompteCommandesIdRoute
+  '/vendeur/produits/$id': typeof AuthenticatedVendeurProduitsIdRoute
+  '/admin/commandes': typeof AuthenticatedAdminCommandesIndexRoute
+  '/admin/guides': typeof AuthenticatedAdminGuidesIndexRoute
+  '/admin/produits': typeof AuthenticatedAdminProduitsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -267,17 +433,36 @@ export interface FileRoutesById {
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/vendre': typeof VendreRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
   '/_authenticated/compte': typeof AuthenticatedCompteRouteWithChildren
-  '/_authenticated/vendeur': typeof AuthenticatedVendeurRoute
+  '/_authenticated/vendeur': typeof AuthenticatedVendeurRouteWithChildren
   '/categories/$slug': typeof CategoriesSlugRoute
   '/guides/$slug': typeof GuidesSlugRoute
   '/produit/$slug': typeof ProduitSlugRoute
   '/categories/': typeof CategoriesIndexRoute
   '/guides/': typeof GuidesIndexRoute
+  '/_authenticated/admin/categories': typeof AuthenticatedAdminCategoriesRoute
+  '/_authenticated/admin/coupons': typeof AuthenticatedAdminCouponsRoute
+  '/_authenticated/admin/demandes': typeof AuthenticatedAdminDemandesRoute
+  '/_authenticated/admin/journaux': typeof AuthenticatedAdminJournauxRoute
+  '/_authenticated/admin/messages': typeof AuthenticatedAdminMessagesRoute
+  '/_authenticated/admin/parametres': typeof AuthenticatedAdminParametresRoute
+  '/_authenticated/admin/utilisateurs': typeof AuthenticatedAdminUtilisateursRoute
+  '/_authenticated/admin/vendeurs': typeof AuthenticatedAdminVendeursRoute
   '/_authenticated/compte/bibliotheque': typeof AuthenticatedCompteBibliothequeRoute
   '/_authenticated/compte/profil': typeof AuthenticatedCompteProfilRoute
+  '/api/public/stripe-webhook': typeof ApiPublicStripeWebhookRoute
+  '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/compte/': typeof AuthenticatedCompteIndexRoute
+  '/_authenticated/vendeur/': typeof AuthenticatedVendeurIndexRoute
+  '/_authenticated/admin/commandes/$id': typeof AuthenticatedAdminCommandesIdRoute
+  '/_authenticated/admin/guides/$id': typeof AuthenticatedAdminGuidesIdRoute
+  '/_authenticated/admin/produits/$id': typeof AuthenticatedAdminProduitsIdRoute
   '/_authenticated/compte/commandes/$id': typeof AuthenticatedCompteCommandesIdRoute
+  '/_authenticated/vendeur/produits/$id': typeof AuthenticatedVendeurProduitsIdRoute
+  '/_authenticated/admin/commandes/': typeof AuthenticatedAdminCommandesIndexRoute
+  '/_authenticated/admin/guides/': typeof AuthenticatedAdminGuidesIndexRoute
+  '/_authenticated/admin/produits/': typeof AuthenticatedAdminProduitsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -299,6 +484,7 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/sitemap.xml'
     | '/vendre'
+    | '/admin'
     | '/compte'
     | '/vendeur'
     | '/categories/$slug'
@@ -306,10 +492,28 @@ export interface FileRouteTypes {
     | '/produit/$slug'
     | '/categories/'
     | '/guides/'
+    | '/admin/categories'
+    | '/admin/coupons'
+    | '/admin/demandes'
+    | '/admin/journaux'
+    | '/admin/messages'
+    | '/admin/parametres'
+    | '/admin/utilisateurs'
+    | '/admin/vendeurs'
     | '/compte/bibliotheque'
     | '/compte/profil'
+    | '/api/public/stripe-webhook'
+    | '/admin/'
     | '/compte/'
+    | '/vendeur/'
+    | '/admin/commandes/$id'
+    | '/admin/guides/$id'
+    | '/admin/produits/$id'
     | '/compte/commandes/$id'
+    | '/vendeur/produits/$id'
+    | '/admin/commandes/'
+    | '/admin/guides/'
+    | '/admin/produits/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -329,16 +533,33 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/sitemap.xml'
     | '/vendre'
-    | '/vendeur'
     | '/categories/$slug'
     | '/guides/$slug'
     | '/produit/$slug'
     | '/categories'
     | '/guides'
+    | '/admin/categories'
+    | '/admin/coupons'
+    | '/admin/demandes'
+    | '/admin/journaux'
+    | '/admin/messages'
+    | '/admin/parametres'
+    | '/admin/utilisateurs'
+    | '/admin/vendeurs'
     | '/compte/bibliotheque'
     | '/compte/profil'
+    | '/api/public/stripe-webhook'
+    | '/admin'
     | '/compte'
+    | '/vendeur'
+    | '/admin/commandes/$id'
+    | '/admin/guides/$id'
+    | '/admin/produits/$id'
     | '/compte/commandes/$id'
+    | '/vendeur/produits/$id'
+    | '/admin/commandes'
+    | '/admin/guides'
+    | '/admin/produits'
   id:
     | '__root__'
     | '/'
@@ -359,6 +580,7 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/sitemap.xml'
     | '/vendre'
+    | '/_authenticated/admin'
     | '/_authenticated/compte'
     | '/_authenticated/vendeur'
     | '/categories/$slug'
@@ -366,10 +588,28 @@ export interface FileRouteTypes {
     | '/produit/$slug'
     | '/categories/'
     | '/guides/'
+    | '/_authenticated/admin/categories'
+    | '/_authenticated/admin/coupons'
+    | '/_authenticated/admin/demandes'
+    | '/_authenticated/admin/journaux'
+    | '/_authenticated/admin/messages'
+    | '/_authenticated/admin/parametres'
+    | '/_authenticated/admin/utilisateurs'
+    | '/_authenticated/admin/vendeurs'
     | '/_authenticated/compte/bibliotheque'
     | '/_authenticated/compte/profil'
+    | '/api/public/stripe-webhook'
+    | '/_authenticated/admin/'
     | '/_authenticated/compte/'
+    | '/_authenticated/vendeur/'
+    | '/_authenticated/admin/commandes/$id'
+    | '/_authenticated/admin/guides/$id'
+    | '/_authenticated/admin/produits/$id'
     | '/_authenticated/compte/commandes/$id'
+    | '/_authenticated/vendeur/produits/$id'
+    | '/_authenticated/admin/commandes/'
+    | '/_authenticated/admin/guides/'
+    | '/_authenticated/admin/produits/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -396,6 +636,7 @@ export interface RootRouteChildren {
   ProduitSlugRoute: typeof ProduitSlugRoute
   CategoriesIndexRoute: typeof CategoriesIndexRoute
   GuidesIndexRoute: typeof GuidesIndexRoute
+  ApiPublicStripeWebhookRoute: typeof ApiPublicStripeWebhookRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -526,6 +767,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VendreRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/compte': {
       id: '/_authenticated/compte'
       path: '/compte'
@@ -575,6 +823,69 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProduitSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/admin/': {
+      id: '/_authenticated/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/categories': {
+      id: '/_authenticated/admin/categories'
+      path: '/categories'
+      fullPath: '/admin/categories'
+      preLoaderRoute: typeof AuthenticatedAdminCategoriesRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/coupons': {
+      id: '/_authenticated/admin/coupons'
+      path: '/coupons'
+      fullPath: '/admin/coupons'
+      preLoaderRoute: typeof AuthenticatedAdminCouponsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/demandes': {
+      id: '/_authenticated/admin/demandes'
+      path: '/demandes'
+      fullPath: '/admin/demandes'
+      preLoaderRoute: typeof AuthenticatedAdminDemandesRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/journaux': {
+      id: '/_authenticated/admin/journaux'
+      path: '/journaux'
+      fullPath: '/admin/journaux'
+      preLoaderRoute: typeof AuthenticatedAdminJournauxRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/messages': {
+      id: '/_authenticated/admin/messages'
+      path: '/messages'
+      fullPath: '/admin/messages'
+      preLoaderRoute: typeof AuthenticatedAdminMessagesRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/parametres': {
+      id: '/_authenticated/admin/parametres'
+      path: '/parametres'
+      fullPath: '/admin/parametres'
+      preLoaderRoute: typeof AuthenticatedAdminParametresRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/utilisateurs': {
+      id: '/_authenticated/admin/utilisateurs'
+      path: '/utilisateurs'
+      fullPath: '/admin/utilisateurs'
+      preLoaderRoute: typeof AuthenticatedAdminUtilisateursRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/vendeurs': {
+      id: '/_authenticated/admin/vendeurs'
+      path: '/vendeurs'
+      fullPath: '/admin/vendeurs'
+      preLoaderRoute: typeof AuthenticatedAdminVendeursRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/compte/': {
       id: '/_authenticated/compte/'
       path: '/'
@@ -596,6 +907,62 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedCompteProfilRouteImport
       parentRoute: typeof AuthenticatedCompteRoute
     }
+    '/_authenticated/vendeur/': {
+      id: '/_authenticated/vendeur/'
+      path: '/'
+      fullPath: '/vendeur/'
+      preLoaderRoute: typeof AuthenticatedVendeurIndexRouteImport
+      parentRoute: typeof AuthenticatedVendeurRoute
+    }
+    '/api/public/stripe-webhook': {
+      id: '/api/public/stripe-webhook'
+      path: '/api/public/stripe-webhook'
+      fullPath: '/api/public/stripe-webhook'
+      preLoaderRoute: typeof ApiPublicStripeWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/admin/commandes/': {
+      id: '/_authenticated/admin/commandes/'
+      path: '/commandes'
+      fullPath: '/admin/commandes/'
+      preLoaderRoute: typeof AuthenticatedAdminCommandesIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/commandes/$id': {
+      id: '/_authenticated/admin/commandes/$id'
+      path: '/commandes/$id'
+      fullPath: '/admin/commandes/$id'
+      preLoaderRoute: typeof AuthenticatedAdminCommandesIdRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/guides/': {
+      id: '/_authenticated/admin/guides/'
+      path: '/guides'
+      fullPath: '/admin/guides/'
+      preLoaderRoute: typeof AuthenticatedAdminGuidesIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/guides/$id': {
+      id: '/_authenticated/admin/guides/$id'
+      path: '/guides/$id'
+      fullPath: '/admin/guides/$id'
+      preLoaderRoute: typeof AuthenticatedAdminGuidesIdRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/produits/': {
+      id: '/_authenticated/admin/produits/'
+      path: '/produits'
+      fullPath: '/admin/produits/'
+      preLoaderRoute: typeof AuthenticatedAdminProduitsIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/produits/$id': {
+      id: '/_authenticated/admin/produits/$id'
+      path: '/produits/$id'
+      fullPath: '/admin/produits/$id'
+      preLoaderRoute: typeof AuthenticatedAdminProduitsIdRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/compte/commandes/$id': {
       id: '/_authenticated/compte/commandes/$id'
       path: '/commandes/$id'
@@ -603,8 +970,54 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedCompteCommandesIdRouteImport
       parentRoute: typeof AuthenticatedCompteRoute
     }
+    '/_authenticated/vendeur/produits/$id': {
+      id: '/_authenticated/vendeur/produits/$id'
+      path: '/produits/$id'
+      fullPath: '/vendeur/produits/$id'
+      preLoaderRoute: typeof AuthenticatedVendeurProduitsIdRouteImport
+      parentRoute: typeof AuthenticatedVendeurRoute
+    }
   }
 }
+
+interface AuthenticatedAdminRouteChildren {
+  AuthenticatedAdminCategoriesRoute: typeof AuthenticatedAdminCategoriesRoute
+  AuthenticatedAdminCouponsRoute: typeof AuthenticatedAdminCouponsRoute
+  AuthenticatedAdminDemandesRoute: typeof AuthenticatedAdminDemandesRoute
+  AuthenticatedAdminJournauxRoute: typeof AuthenticatedAdminJournauxRoute
+  AuthenticatedAdminMessagesRoute: typeof AuthenticatedAdminMessagesRoute
+  AuthenticatedAdminParametresRoute: typeof AuthenticatedAdminParametresRoute
+  AuthenticatedAdminUtilisateursRoute: typeof AuthenticatedAdminUtilisateursRoute
+  AuthenticatedAdminVendeursRoute: typeof AuthenticatedAdminVendeursRoute
+  AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
+  AuthenticatedAdminCommandesIdRoute: typeof AuthenticatedAdminCommandesIdRoute
+  AuthenticatedAdminGuidesIdRoute: typeof AuthenticatedAdminGuidesIdRoute
+  AuthenticatedAdminProduitsIdRoute: typeof AuthenticatedAdminProduitsIdRoute
+  AuthenticatedAdminCommandesIndexRoute: typeof AuthenticatedAdminCommandesIndexRoute
+  AuthenticatedAdminGuidesIndexRoute: typeof AuthenticatedAdminGuidesIndexRoute
+  AuthenticatedAdminProduitsIndexRoute: typeof AuthenticatedAdminProduitsIndexRoute
+}
+
+const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
+  AuthenticatedAdminCategoriesRoute: AuthenticatedAdminCategoriesRoute,
+  AuthenticatedAdminCouponsRoute: AuthenticatedAdminCouponsRoute,
+  AuthenticatedAdminDemandesRoute: AuthenticatedAdminDemandesRoute,
+  AuthenticatedAdminJournauxRoute: AuthenticatedAdminJournauxRoute,
+  AuthenticatedAdminMessagesRoute: AuthenticatedAdminMessagesRoute,
+  AuthenticatedAdminParametresRoute: AuthenticatedAdminParametresRoute,
+  AuthenticatedAdminUtilisateursRoute: AuthenticatedAdminUtilisateursRoute,
+  AuthenticatedAdminVendeursRoute: AuthenticatedAdminVendeursRoute,
+  AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
+  AuthenticatedAdminCommandesIdRoute: AuthenticatedAdminCommandesIdRoute,
+  AuthenticatedAdminGuidesIdRoute: AuthenticatedAdminGuidesIdRoute,
+  AuthenticatedAdminProduitsIdRoute: AuthenticatedAdminProduitsIdRoute,
+  AuthenticatedAdminCommandesIndexRoute: AuthenticatedAdminCommandesIndexRoute,
+  AuthenticatedAdminGuidesIndexRoute: AuthenticatedAdminGuidesIndexRoute,
+  AuthenticatedAdminProduitsIndexRoute: AuthenticatedAdminProduitsIndexRoute,
+}
+
+const AuthenticatedAdminRouteWithChildren =
+  AuthenticatedAdminRoute._addFileChildren(AuthenticatedAdminRouteChildren)
 
 interface AuthenticatedCompteRouteChildren {
   AuthenticatedCompteBibliothequeRoute: typeof AuthenticatedCompteBibliothequeRoute
@@ -623,14 +1036,29 @@ const AuthenticatedCompteRouteChildren: AuthenticatedCompteRouteChildren = {
 const AuthenticatedCompteRouteWithChildren =
   AuthenticatedCompteRoute._addFileChildren(AuthenticatedCompteRouteChildren)
 
+interface AuthenticatedVendeurRouteChildren {
+  AuthenticatedVendeurIndexRoute: typeof AuthenticatedVendeurIndexRoute
+  AuthenticatedVendeurProduitsIdRoute: typeof AuthenticatedVendeurProduitsIdRoute
+}
+
+const AuthenticatedVendeurRouteChildren: AuthenticatedVendeurRouteChildren = {
+  AuthenticatedVendeurIndexRoute: AuthenticatedVendeurIndexRoute,
+  AuthenticatedVendeurProduitsIdRoute: AuthenticatedVendeurProduitsIdRoute,
+}
+
+const AuthenticatedVendeurRouteWithChildren =
+  AuthenticatedVendeurRoute._addFileChildren(AuthenticatedVendeurRouteChildren)
+
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRouteWithChildren
   AuthenticatedCompteRoute: typeof AuthenticatedCompteRouteWithChildren
-  AuthenticatedVendeurRoute: typeof AuthenticatedVendeurRoute
+  AuthenticatedVendeurRoute: typeof AuthenticatedVendeurRouteWithChildren
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminRoute: AuthenticatedAdminRouteWithChildren,
   AuthenticatedCompteRoute: AuthenticatedCompteRouteWithChildren,
-  AuthenticatedVendeurRoute: AuthenticatedVendeurRoute,
+  AuthenticatedVendeurRoute: AuthenticatedVendeurRouteWithChildren,
 }
 
 const AuthenticatedRouteRouteWithChildren =
@@ -660,6 +1088,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProduitSlugRoute: ProduitSlugRoute,
   CategoriesIndexRoute: CategoriesIndexRoute,
   GuidesIndexRoute: GuidesIndexRoute,
+  ApiPublicStripeWebhookRoute: ApiPublicStripeWebhookRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

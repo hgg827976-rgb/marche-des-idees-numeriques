@@ -36,11 +36,12 @@ export function CartReminder({ userId, ids }: { userId: string; ids: string[] })
     if (saved === undefined || saved === current) return;
     void supabase
       .from("cart_recovery_consents")
-      .update({ product_ids: current.split(","), updated_at: new Date().toISOString() })
+      .update({ product_ids: current ? current.split(",") : [], updated_at: new Date().toISOString() })
       .eq("user_id", userId)
       .then(({ error }) => error && console.error("Panier non synchronisé", error.message));
   }, [saved, current, userId]);
 
+  if (!ids.length) return null;
   return (
     <label className="mt-6 flex items-start gap-3 rounded-md border p-4 text-sm">
       <Checkbox className="mt-0.5" checked={Boolean(consent)} disabled={save.isPending || consent === undefined} onCheckedChange={(c) => save.mutate(c === true)} />
