@@ -1,9 +1,14 @@
 import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
-import type { usePaged } from "@/hooks/use-data";
 import { Empty, QueryView } from "./ui";
 
-export function PagedList<T extends { id: string }>({ list, empty, children }: { list: ReturnType<typeof usePaged<T>>; empty: string; children: (row: T) => ReactNode }) {
+interface Paged<T> {
+  query: { data: { rows: T[]; total: number } | undefined; isError: boolean; refetch: () => unknown };
+  page: number;
+  pages: number;
+  setPage: (p: number) => void;
+}
+export function PagedList<T extends { id: string }>({ list, empty, children }: { list: Paged<T>; empty: string; children: (row: T) => ReactNode }) {
   return (
     <QueryView query={list.query}>
       {({ rows }) => (
