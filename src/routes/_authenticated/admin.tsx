@@ -11,6 +11,7 @@ import {
   Settings,
   ScrollText,
   MessageSquare,
+  SearchCheck,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -25,6 +26,7 @@ const NAV = [
   { to: "/admin/coupons", label: "Coupons", icon: Ticket },
   { to: "/admin/messages", label: "Messagerie", icon: MessageSquare },
   { to: "/admin/guides", label: "Articles", icon: BookOpenText },
+  { to: "/admin/seo", label: "SEO des articles", icon: SearchCheck },
   { to: "/admin/journaux", label: "Journal", icon: ScrollText },
   { to: "/admin/parametres", label: "Paramètres", icon: Settings },
 ] as const;

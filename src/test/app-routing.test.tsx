@@ -25,4 +25,12 @@ describe("App routing", () => {
       expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
     },
   );
+
+  it("matches the authenticated admin SEO route", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    const matches = router.matchRoutes("/admin/seo");
+
+    expect(matches.at(-1)?.routeId).toBe("/_authenticated/admin/seo");
+  });
 });
