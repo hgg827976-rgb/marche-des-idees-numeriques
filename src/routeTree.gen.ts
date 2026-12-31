@@ -47,6 +47,7 @@ import { Route as AuthenticatedAdminDemandesRouteImport } from './routes/_authen
 import { Route as AuthenticatedAdminJournauxRouteImport } from './routes/_authenticated/admin.journaux'
 import { Route as AuthenticatedAdminMessagesRouteImport } from './routes/_authenticated/admin.messages'
 import { Route as AuthenticatedAdminParametresRouteImport } from './routes/_authenticated/admin.parametres'
+import { Route as AuthenticatedAdminSeoRouteImport } from './routes/_authenticated/admin.seo'
 import { Route as AuthenticatedAdminUtilisateursRouteImport } from './routes/_authenticated/admin.utilisateurs'
 import { Route as AuthenticatedAdminVendeursRouteImport } from './routes/_authenticated/admin.vendeurs'
 import { Route as AuthenticatedCompteIndexRouteImport } from './routes/_authenticated/compte.index'
@@ -258,6 +259,11 @@ const AuthenticatedAdminParametresRoute =
     path: '/parametres',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const AuthenticatedAdminSeoRoute = AuthenticatedAdminSeoRouteImport.update({
+  id: '/seo',
+  path: '/seo',
+  getParentRoute: () => AuthenticatedAdminRoute,
+} as any)
 const AuthenticatedAdminUtilisateursRoute =
   AuthenticatedAdminUtilisateursRouteImport.update({
     id: '/utilisateurs',
@@ -385,6 +391,7 @@ export interface FileRoutesByFullPath {
   '/admin/journaux': typeof AuthenticatedAdminJournauxRoute
   '/admin/messages': typeof AuthenticatedAdminMessagesRoute
   '/admin/parametres': typeof AuthenticatedAdminParametresRoute
+  '/admin/seo': typeof AuthenticatedAdminSeoRoute
   '/admin/utilisateurs': typeof AuthenticatedAdminUtilisateursRoute
   '/admin/vendeurs': typeof AuthenticatedAdminVendeursRoute
   '/compte/bibliotheque': typeof AuthenticatedCompteBibliothequeRoute
@@ -436,6 +443,7 @@ export interface FileRoutesByTo {
   '/admin/journaux': typeof AuthenticatedAdminJournauxRoute
   '/admin/messages': typeof AuthenticatedAdminMessagesRoute
   '/admin/parametres': typeof AuthenticatedAdminParametresRoute
+  '/admin/seo': typeof AuthenticatedAdminSeoRoute
   '/admin/utilisateurs': typeof AuthenticatedAdminUtilisateursRoute
   '/admin/vendeurs': typeof AuthenticatedAdminVendeursRoute
   '/compte/bibliotheque': typeof AuthenticatedCompteBibliothequeRoute
@@ -492,6 +500,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/journaux': typeof AuthenticatedAdminJournauxRoute
   '/_authenticated/admin/messages': typeof AuthenticatedAdminMessagesRoute
   '/_authenticated/admin/parametres': typeof AuthenticatedAdminParametresRoute
+  '/_authenticated/admin/seo': typeof AuthenticatedAdminSeoRoute
   '/_authenticated/admin/utilisateurs': typeof AuthenticatedAdminUtilisateursRoute
   '/_authenticated/admin/vendeurs': typeof AuthenticatedAdminVendeursRoute
   '/_authenticated/compte/bibliotheque': typeof AuthenticatedCompteBibliothequeRoute
@@ -548,6 +557,7 @@ export interface FileRouteTypes {
     | '/admin/journaux'
     | '/admin/messages'
     | '/admin/parametres'
+    | '/admin/seo'
     | '/admin/utilisateurs'
     | '/admin/vendeurs'
     | '/compte/bibliotheque'
@@ -599,6 +609,7 @@ export interface FileRouteTypes {
     | '/admin/journaux'
     | '/admin/messages'
     | '/admin/parametres'
+    | '/admin/seo'
     | '/admin/utilisateurs'
     | '/admin/vendeurs'
     | '/compte/bibliotheque'
@@ -654,6 +665,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/journaux'
     | '/_authenticated/admin/messages'
     | '/_authenticated/admin/parametres'
+    | '/_authenticated/admin/seo'
     | '/_authenticated/admin/utilisateurs'
     | '/_authenticated/admin/vendeurs'
     | '/_authenticated/compte/bibliotheque'
@@ -972,6 +984,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminParametresRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/seo': {
+      id: '/_authenticated/admin/seo'
+      path: '/seo'
+      fullPath: '/admin/seo'
+      preLoaderRoute: typeof AuthenticatedAdminSeoRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/utilisateurs': {
       id: '/_authenticated/admin/utilisateurs'
       path: '/utilisateurs'
@@ -1087,6 +1106,7 @@ interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminJournauxRoute: typeof AuthenticatedAdminJournauxRoute
   AuthenticatedAdminMessagesRoute: typeof AuthenticatedAdminMessagesRoute
   AuthenticatedAdminParametresRoute: typeof AuthenticatedAdminParametresRoute
+  AuthenticatedAdminSeoRoute: typeof AuthenticatedAdminSeoRoute
   AuthenticatedAdminUtilisateursRoute: typeof AuthenticatedAdminUtilisateursRoute
   AuthenticatedAdminVendeursRoute: typeof AuthenticatedAdminVendeursRoute
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
@@ -1105,6 +1125,7 @@ const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminJournauxRoute: AuthenticatedAdminJournauxRoute,
   AuthenticatedAdminMessagesRoute: AuthenticatedAdminMessagesRoute,
   AuthenticatedAdminParametresRoute: AuthenticatedAdminParametresRoute,
+  AuthenticatedAdminSeoRoute: AuthenticatedAdminSeoRoute,
   AuthenticatedAdminUtilisateursRoute: AuthenticatedAdminUtilisateursRoute,
   AuthenticatedAdminVendeursRoute: AuthenticatedAdminVendeursRoute,
   AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,

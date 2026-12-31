@@ -86,7 +86,8 @@ function Home() {
                 Marketplace numérique & ressources IA
               </p>
               <h1 className="mt-5 max-w-3xl text-[2.35rem] font-extrabold leading-[1.04] sm:text-6xl">
-                Tout l’univers numérique et l’intelligence artificielle, au même endroit.
+                Tout l’univers numérique et l’intelligence artificielle,{" "}
+                <span className="text-sky">au même endroit.</span>
               </h1>
               <p className="mt-5 max-w-xl text-lg leading-relaxed text-night-muted">
                 Découvrez des ressources numériques, des prompts et des outils IA à explorer en
@@ -207,8 +208,7 @@ function Home() {
           <div>
             <h2 className="text-3xl font-extrabold sm:text-4xl">À découvrir</h2>
             <p className="mt-2 max-w-xl text-muted-foreground">
-              Ces produits sont des exemples de présentation. Ils seront remplacés avant l’ouverture
-              des ventes.
+              Découvrez notre sélection. Les fiches de démonstration sont clairement identifiées.
             </p>
           </div>
           <Button asChild variant="outline">

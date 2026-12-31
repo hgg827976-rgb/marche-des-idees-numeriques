@@ -168,7 +168,7 @@ export function Header() {
             )}
           </Link>
           <Sheet open={open} onOpenChange={setOpen}>
-            <SheetTrigger className={`${iconBtn} lg:hidden`} aria-label="Ouvrir le menu">
+            <SheetTrigger className={`${iconBtn} xl:hidden`} aria-label="Ouvrir le menu">
               <Menu className="size-5" />
             </SheetTrigger>
             <SheetContent className="border-night-raised bg-night text-night-foreground">
