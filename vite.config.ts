@@ -15,4 +15,6 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  // Déploiement Vercel : sans ce preset, Nitro produit une sortie Cloudflare.
+  nitro: { preset: "vercel" },
 });
