@@ -85,7 +85,7 @@
 }
 
 :root {
-  --radius: 0.5rem;
+  --radius: 0.75rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.21 0.034 264.7);
   --card: oklch(1 0 0);
@@ -134,9 +134,26 @@
     border-color: var(--color-border);
   }
 
+  html {
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    min-width: 20rem;
+  }
+
+  ::selection {
+    background: oklch(0.546 0.245 262.9 / 0.18);
+    color: var(--color-foreground);
+  }
+
+  :focus-visible {
+    scroll-margin-block: 6rem;
   }
 }
 
@@ -148,6 +165,11 @@
     letter-spacing: -0.02em;
     text-wrap: balance;
   }
+
+  h1 {
+    letter-spacing: -0.04em;
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     html {
       scroll-behavior: smooth;

@@ -6,11 +6,12 @@ import { ProductCover } from "./product-cover";
 export function ProductCard({ product: p }: { product: Product }) {
   return (
     <article className="group relative flex flex-col overflow-hidden rounded-xl border bg-card p-2 shadow-sm transition-shadow hover:shadow-lg">
+    <article className="group relative flex flex-col overflow-hidden rounded-2xl border bg-card p-3 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/25 hover:shadow-lg motion-reduce:transition-none">
       <ProductCover
         format={p.format}
         category={p.categorySlug}
         isDemo={p.isDemo}
-        className="transition-transform duration-300 motion-safe:group-hover:-translate-y-1"
+        className="rounded-xl transition-transform duration-300 motion-safe:group-hover:scale-[1.015]"
       />
       <div className="flex flex-1 flex-col px-2 pb-2 pt-4">
         <p className="text-sm text-muted-foreground">{p.categoryName}</p>
@@ -18,7 +19,7 @@ export function ProductCard({ product: p }: { product: Product }) {
           <Link
             to="/produit/$slug"
             params={{ slug: p.slug }}
-            className="after:absolute after:inset-0 after:rounded-lg focus-visible:outline-hidden focus-visible:after:ring-3 focus-visible:after:ring-ring group-hover:text-primary"
+            className="after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-hidden focus-visible:after:ring-3 focus-visible:after:ring-ring group-hover:text-primary"
           >
             {p.title}
           </Link>
@@ -38,7 +39,7 @@ export function ProductCard({ product: p }: { product: Product }) {
 
 export function ProductGrid({ products }: { products: Product[] }) {
   return (
-    <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="grid gap-4 sm:grid-cols-2 lg:gap-5 xl:grid-cols-4">
       {products.map((p) => (
         <ProductCard key={p.id} product={p} />
       ))}
