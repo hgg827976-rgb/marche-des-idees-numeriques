@@ -32,7 +32,7 @@ const NAV = [
 ] as const;
 
 const iconBtn =
-  "relative inline-flex size-11 items-center justify-center rounded-md hover:bg-night-raised focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-sky";
+  "relative inline-flex size-11 items-center justify-center rounded-xl text-night-muted transition-colors hover:bg-white/10 hover:text-night-foreground focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-sky";
 
 export function SearchBar({
   className,
@@ -53,7 +53,7 @@ export function SearchBar({
   return (
     <form role="search" onSubmit={submit} className={className}>
       <div
-        className={`flex items-center rounded-md bg-card text-card-foreground focus-within:ring-3 focus-within:ring-sky ${big ? "h-14" : "h-10"}`}
+        className={`flex items-center rounded-xl border border-border/70 bg-card text-card-foreground shadow-sm transition-shadow focus-within:ring-3 focus-within:ring-sky ${big ? "h-14" : "h-10"}`}
       >
         <Search className="ml-3 size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
         <input
@@ -84,33 +84,39 @@ export function Header() {
   const signOut = useSignOut();
   const [open, setOpen] = useState(false);
   return (
-    <header className="bg-night text-night-foreground">
+    <header className="sticky top-0 z-40 border-b border-white/10 bg-night/95 text-night-foreground shadow-sm backdrop-blur-xl">
       <a
         href="#contenu"
         className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-card focus:p-3 focus:text-card-foreground"
       >
         Aller au contenu
       </a>
-      <div className="shell flex h-16 items-center gap-2 md:gap-8">
+      <div className="shell flex h-16 items-center gap-2 md:gap-4">
         <Link
           to="/"
-          className="shrink-0 rounded-md focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-sky"
+          className="shrink-0 rounded-xl focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-sky"
         >
           <Logo />
         </Link>
-        <nav aria-label="Navigation principale" className="hidden items-center gap-4 xl:flex">
+        <nav
+          aria-label="Navigation principale"
+          className="hidden items-center gap-3 lg:flex xl:gap-4"
+        >
           {NAV.map((n) => (
             <Link
               key={n.to}
               to={n.to}
-              className="text-sm font-medium text-night-muted hover:text-night-foreground"
-              activeProps={{ className: "text-night-foreground" }}
+              className="rounded-lg px-2 py-2 text-sm font-medium text-night-muted transition-colors hover:bg-white/5 hover:text-night-foreground"
+              activeProps={{
+                className:
+                  "rounded-lg bg-white/10 px-2 py-2 text-sm font-semibold text-night-foreground",
+              }}
             >
               {n.label}
             </Link>
           ))}
         </nav>
-        <SearchBar className="ml-auto hidden w-56 xl:block" />
+        <SearchBar className="ml-auto hidden w-44 lg:block xl:w-56" />
         <div className="ml-auto flex items-center md:ml-0">
           {me ? (
             <DropdownMenu>
@@ -185,7 +191,7 @@ export function Header() {
                     key={n.to}
                     to={n.to}
                     onClick={() => setOpen(false)}
-                    className="border-b border-night-raised py-4 text-xl font-bold"
+                    className="border-b border-night-raised py-4 text-lg font-bold transition-colors hover:text-sky"
                   >
                     {n.label}
                   </Link>
