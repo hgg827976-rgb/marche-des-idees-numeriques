@@ -5,20 +5,22 @@ import { ProductCover } from "./product-cover";
 
 export function ProductCard({ product: p }: { product: Product }) {
   return (
-    <article className="group relative flex flex-col">
+    <article className="group relative flex flex-col overflow-hidden rounded-2xl border bg-card p-3 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/25 hover:shadow-lg motion-reduce:transition-none">
       <ProductCover
         format={p.format}
         category={p.categorySlug}
         isDemo={p.isDemo}
-        className="transition-transform duration-300 motion-safe:group-hover:-translate-y-1"
+        className="rounded-xl transition-transform duration-300 motion-safe:group-hover:scale-[1.015]"
       />
-      <div className="mt-4 flex flex-1 flex-col">
-        <p className="text-sm text-muted-foreground">{p.categoryName}</p>
-        <h3 className="mt-1 text-lg font-bold leading-snug">
+      <div className="flex flex-1 flex-col px-1 pb-1 pt-4">
+        <p className="text-xs font-semibold uppercase tracking-wide text-primary">
+          {p.categoryName}
+        </p>
+        <h3 className="mt-2 text-lg font-bold leading-snug">
           <Link
             to="/produit/$slug"
             params={{ slug: p.slug }}
-            className="after:absolute after:inset-0 after:rounded-lg focus-visible:outline-hidden focus-visible:after:ring-3 focus-visible:after:ring-ring group-hover:text-primary"
+            className="after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-hidden focus-visible:after:ring-3 focus-visible:after:ring-ring group-hover:text-primary"
           >
             {p.title}
           </Link>
@@ -30,6 +32,20 @@ export function ProductCard({ product: p }: { product: Product }) {
         )}
         {!p.purchasable && !p.isDemo && (
           <p className="mt-1 text-xs font-medium text-muted-foreground">Bientôt en vente</p>
+        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted-foreground">
+          {p.shortDescription}
+        </p>
+        <div className="mt-auto flex items-end justify-between gap-2 pt-5">
+          <p className="text-lg font-extrabold tabular-nums">{formatPrice(p.priceCents)}</p>
+          <span className="rounded-full bg-secondary px-2.5 py-1 text-xs font-semibold text-secondary-foreground">
+            {p.format}
+          </span>
+        </div>
+        {p.isDemo && (
+          <p className="mt-2 text-xs font-medium text-warning">Démo — non disponible à l’achat</p>
+        )}
+        {!p.purchasable && (
+          <p className="mt-2 text-xs font-medium text-muted-foreground">Bientôt en vente</p>
         )}
       </div>
     </article>
@@ -38,7 +54,7 @@ export function ProductCard({ product: p }: { product: Product }) {
 
 export function ProductGrid({ products }: { products: Product[] }) {
   return (
-    <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="grid gap-4 sm:grid-cols-2 lg:gap-5 xl:grid-cols-4">
       {products.map((p) => (
         <ProductCard key={p.id} product={p} />
       ))}

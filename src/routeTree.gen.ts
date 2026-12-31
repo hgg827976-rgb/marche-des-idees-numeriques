@@ -12,16 +12,21 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AProposRouteImport } from './routes/a-propos'
+import { Route as ActualitesRouteImport } from './routes/actualites'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CatalogueRouteImport } from './routes/catalogue'
+import { Route as CentreIaRouteImport } from './routes/centre-ia'
 import { Route as CgvRouteImport } from './routes/cgv'
+import { Route as CommunauteRouteImport } from './routes/communaute'
 import { Route as ConfidentialiteRouteImport } from './routes/confidentialite'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CookiesRouteImport } from './routes/cookies'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as MentionsLegalesRouteImport } from './routes/mentions-legales'
+import { Route as OutilsIaRouteImport } from './routes/outils-ia'
 import { Route as PaiementRouteImport } from './routes/paiement'
 import { Route as PanierRouteImport } from './routes/panier'
+import { Route as PromptsRouteImport } from './routes/prompts'
 import { Route as RemboursementRouteImport } from './routes/remboursement'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
@@ -72,6 +77,11 @@ const AProposRoute = AProposRouteImport.update({
   path: '/a-propos',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ActualitesRoute = ActualitesRouteImport.update({
+  id: '/actualites',
+  path: '/actualites',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
@@ -82,9 +92,19 @@ const CatalogueRoute = CatalogueRouteImport.update({
   path: '/catalogue',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CentreIaRoute = CentreIaRouteImport.update({
+  id: '/centre-ia',
+  path: '/centre-ia',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CgvRoute = CgvRouteImport.update({
   id: '/cgv',
   path: '/cgv',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CommunauteRoute = CommunauteRouteImport.update({
+  id: '/communaute',
+  path: '/communaute',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ConfidentialiteRoute = ConfidentialiteRouteImport.update({
@@ -112,6 +132,11 @@ const MentionsLegalesRoute = MentionsLegalesRouteImport.update({
   path: '/mentions-legales',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OutilsIaRoute = OutilsIaRouteImport.update({
+  id: '/outils-ia',
+  path: '/outils-ia',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PaiementRoute = PaiementRouteImport.update({
   id: '/paiement',
   path: '/paiement',
@@ -120,6 +145,11 @@ const PaiementRoute = PaiementRouteImport.update({
 const PanierRoute = PanierRouteImport.update({
   id: '/panier',
   path: '/panier',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PromptsRoute = PromptsRouteImport.update({
+  id: '/prompts',
+  path: '/prompts',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RemboursementRoute = RemboursementRouteImport.update({
@@ -321,16 +351,21 @@ const AuthenticatedVendeurProduitsIdRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/a-propos': typeof AProposRoute
+  '/actualites': typeof ActualitesRoute
   '/auth': typeof AuthRoute
   '/catalogue': typeof CatalogueRoute
+  '/centre-ia': typeof CentreIaRoute
   '/cgv': typeof CgvRoute
+  '/communaute': typeof CommunauteRoute
   '/confidentialite': typeof ConfidentialiteRoute
   '/contact': typeof ContactRoute
   '/cookies': typeof CookiesRoute
   '/faq': typeof FaqRoute
   '/mentions-legales': typeof MentionsLegalesRoute
+  '/outils-ia': typeof OutilsIaRoute
   '/paiement': typeof PaiementRoute
   '/panier': typeof PanierRoute
+  '/prompts': typeof PromptsRoute
   '/remboursement': typeof RemboursementRoute
   '/reset-password': typeof ResetPasswordRoute
   '/robots.txt': typeof RobotsDottxtRoute
@@ -370,16 +405,21 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/a-propos': typeof AProposRoute
+  '/actualites': typeof ActualitesRoute
   '/auth': typeof AuthRoute
   '/catalogue': typeof CatalogueRoute
+  '/centre-ia': typeof CentreIaRoute
   '/cgv': typeof CgvRoute
+  '/communaute': typeof CommunauteRoute
   '/confidentialite': typeof ConfidentialiteRoute
   '/contact': typeof ContactRoute
   '/cookies': typeof CookiesRoute
   '/faq': typeof FaqRoute
   '/mentions-legales': typeof MentionsLegalesRoute
+  '/outils-ia': typeof OutilsIaRoute
   '/paiement': typeof PaiementRoute
   '/panier': typeof PanierRoute
+  '/prompts': typeof PromptsRoute
   '/remboursement': typeof RemboursementRoute
   '/reset-password': typeof ResetPasswordRoute
   '/robots.txt': typeof RobotsDottxtRoute
@@ -418,16 +458,21 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/a-propos': typeof AProposRoute
+  '/actualites': typeof ActualitesRoute
   '/auth': typeof AuthRoute
   '/catalogue': typeof CatalogueRoute
+  '/centre-ia': typeof CentreIaRoute
   '/cgv': typeof CgvRoute
+  '/communaute': typeof CommunauteRoute
   '/confidentialite': typeof ConfidentialiteRoute
   '/contact': typeof ContactRoute
   '/cookies': typeof CookiesRoute
   '/faq': typeof FaqRoute
   '/mentions-legales': typeof MentionsLegalesRoute
+  '/outils-ia': typeof OutilsIaRoute
   '/paiement': typeof PaiementRoute
   '/panier': typeof PanierRoute
+  '/prompts': typeof PromptsRoute
   '/remboursement': typeof RemboursementRoute
   '/reset-password': typeof ResetPasswordRoute
   '/robots.txt': typeof RobotsDottxtRoute
@@ -469,16 +514,21 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/a-propos'
+    | '/actualites'
     | '/auth'
     | '/catalogue'
+    | '/centre-ia'
     | '/cgv'
+    | '/communaute'
     | '/confidentialite'
     | '/contact'
     | '/cookies'
     | '/faq'
     | '/mentions-legales'
+    | '/outils-ia'
     | '/paiement'
     | '/panier'
+    | '/prompts'
     | '/remboursement'
     | '/reset-password'
     | '/robots.txt'
@@ -518,16 +568,21 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/a-propos'
+    | '/actualites'
     | '/auth'
     | '/catalogue'
+    | '/centre-ia'
     | '/cgv'
+    | '/communaute'
     | '/confidentialite'
     | '/contact'
     | '/cookies'
     | '/faq'
     | '/mentions-legales'
+    | '/outils-ia'
     | '/paiement'
     | '/panier'
+    | '/prompts'
     | '/remboursement'
     | '/reset-password'
     | '/robots.txt'
@@ -565,16 +620,21 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/a-propos'
+    | '/actualites'
     | '/auth'
     | '/catalogue'
+    | '/centre-ia'
     | '/cgv'
+    | '/communaute'
     | '/confidentialite'
     | '/contact'
     | '/cookies'
     | '/faq'
     | '/mentions-legales'
+    | '/outils-ia'
     | '/paiement'
     | '/panier'
+    | '/prompts'
     | '/remboursement'
     | '/reset-password'
     | '/robots.txt'
@@ -616,16 +676,21 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AProposRoute: typeof AProposRoute
+  ActualitesRoute: typeof ActualitesRoute
   AuthRoute: typeof AuthRoute
   CatalogueRoute: typeof CatalogueRoute
+  CentreIaRoute: typeof CentreIaRoute
   CgvRoute: typeof CgvRoute
+  CommunauteRoute: typeof CommunauteRoute
   ConfidentialiteRoute: typeof ConfidentialiteRoute
   ContactRoute: typeof ContactRoute
   CookiesRoute: typeof CookiesRoute
   FaqRoute: typeof FaqRoute
   MentionsLegalesRoute: typeof MentionsLegalesRoute
+  OutilsIaRoute: typeof OutilsIaRoute
   PaiementRoute: typeof PaiementRoute
   PanierRoute: typeof PanierRoute
+  PromptsRoute: typeof PromptsRoute
   RemboursementRoute: typeof RemboursementRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
@@ -662,6 +727,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AProposRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/actualites': {
+      id: '/actualites'
+      path: '/actualites'
+      fullPath: '/actualites'
+      preLoaderRoute: typeof ActualitesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/auth': {
       id: '/auth'
       path: '/auth'
@@ -676,11 +748,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CatalogueRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/centre-ia': {
+      id: '/centre-ia'
+      path: '/centre-ia'
+      fullPath: '/centre-ia'
+      preLoaderRoute: typeof CentreIaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/cgv': {
       id: '/cgv'
       path: '/cgv'
       fullPath: '/cgv'
       preLoaderRoute: typeof CgvRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/communaute': {
+      id: '/communaute'
+      path: '/communaute'
+      fullPath: '/communaute'
+      preLoaderRoute: typeof CommunauteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/confidentialite': {
@@ -718,6 +804,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MentionsLegalesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/outils-ia': {
+      id: '/outils-ia'
+      path: '/outils-ia'
+      fullPath: '/outils-ia'
+      preLoaderRoute: typeof OutilsIaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/paiement': {
       id: '/paiement'
       path: '/paiement'
@@ -730,6 +823,13 @@ declare module '@tanstack/react-router' {
       path: '/panier'
       fullPath: '/panier'
       preLoaderRoute: typeof PanierRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/prompts': {
+      id: '/prompts'
+      path: '/prompts'
+      fullPath: '/prompts'
+      preLoaderRoute: typeof PromptsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/remboursement': {
@@ -1068,16 +1168,21 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AProposRoute: AProposRoute,
+  ActualitesRoute: ActualitesRoute,
   AuthRoute: AuthRoute,
   CatalogueRoute: CatalogueRoute,
+  CentreIaRoute: CentreIaRoute,
   CgvRoute: CgvRoute,
+  CommunauteRoute: CommunauteRoute,
   ConfidentialiteRoute: ConfidentialiteRoute,
   ContactRoute: ContactRoute,
   CookiesRoute: CookiesRoute,
   FaqRoute: FaqRoute,
   MentionsLegalesRoute: MentionsLegalesRoute,
+  OutilsIaRoute: OutilsIaRoute,
   PaiementRoute: PaiementRoute,
   PanierRoute: PanierRoute,
+  PromptsRoute: PromptsRoute,
   RemboursementRoute: RemboursementRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,

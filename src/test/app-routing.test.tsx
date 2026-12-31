@@ -23,4 +23,14 @@ describe("App routing", () => {
       expect(isPurchasableProduct({ is_demo: false, seller_id: "seller-id" })).toBe(false);
     });
   });
+  it.each(["/centre-ia", "/prompts", "/outils-ia", "/actualites", "/communaute"])(
+    "matches the new public section at %s",
+    (path) => {
+      const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+      const matches = router.matchRoutes(path);
+
+      expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
+    },
+  );
 });

@@ -13,6 +13,10 @@ const STATIC = [
   "/cookies",
   "/remboursement",
   "/mentions-legales",
+  "/centre-ia",
+  "/prompts",
+  "/outils-ia",
+  "/actualites",
 ];
 
 export const Route = createFileRoute("/sitemap.xml")({
