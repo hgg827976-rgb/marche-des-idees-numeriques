@@ -148,6 +148,12 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <div id="app-shell" className="flex min-h-screen flex-col">
         <Header />
+        <div
+          role="status"
+          className="border-b bg-warning-soft px-4 py-2 text-center text-sm text-warning"
+        >
+          Les produits marqués « Démo » sont des exemples et ne sont pas disponibles à l’achat.
+        </div>
         <main id="contenu" className="flex-1">
           <Outlet />
         </main>

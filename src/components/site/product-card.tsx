@@ -29,6 +29,20 @@ export function ProductCard({ product: p }: { product: Product }) {
         {p.isDemo && (
           <p className="mt-1 text-xs font-medium text-warning">Démo — non disponible à l’achat</p>
         )}
+        {!p.purchasable && !p.isDemo && (
+          <p className="mt-1 text-xs font-medium text-muted-foreground">Bientôt en vente</p>
+        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted-foreground">
+          {p.shortDescription}
+        </p>
+        <div className="mt-auto flex items-end justify-between gap-2 pt-5">
+          <p className="text-lg font-extrabold tabular-nums">{formatPrice(p.priceCents)}</p>
+          <span className="rounded-full bg-secondary px-2.5 py-1 text-xs font-semibold text-secondary-foreground">
+            {p.format}
+          </span>
+        </div>
+        {p.isDemo && (
+          <p className="mt-1 text-xs font-medium text-warning">Démo — non disponible à l’achat</p>
+        )}
         {!p.purchasable && (
           <p className="mt-1 text-xs font-medium text-muted-foreground">Bientôt en vente</p>
         )}
