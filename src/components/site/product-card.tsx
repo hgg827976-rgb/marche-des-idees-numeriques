@@ -5,7 +5,6 @@ import { ProductCover } from "./product-cover";
 
 export function ProductCard({ product: p }: { product: Product }) {
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-xl border bg-card p-2 shadow-sm transition-shadow hover:shadow-lg">
     <article className="group relative flex flex-col overflow-hidden rounded-2xl border bg-card p-3 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/25 hover:shadow-lg motion-reduce:transition-none">
       <ProductCover
         format={p.format}
@@ -24,13 +23,6 @@ export function ProductCard({ product: p }: { product: Product }) {
             {p.title}
           </Link>
         </h3>
-        <p className="mt-1.5 line-clamp-2 text-sm text-muted-foreground">{p.shortDescription}</p>
-        <p className="mt-3 text-lg font-bold tabular-nums">{formatPrice(p.priceCents)}</p>
-        {p.isDemo && (
-          <p className="mt-1 text-xs font-medium text-warning">Démo — non disponible à l’achat</p>
-        )}
-        {!p.purchasable && !p.isDemo && (
-          <p className="mt-1 text-xs font-medium text-muted-foreground">Bientôt en vente</p>
         <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted-foreground">
           {p.shortDescription}
         </p>
@@ -43,7 +35,7 @@ export function ProductCard({ product: p }: { product: Product }) {
         {p.isDemo && (
           <p className="mt-1 text-xs font-medium text-warning">Démo — non disponible à l’achat</p>
         )}
-        {!p.purchasable && (
+        {!p.purchasable && !p.isDemo && (
           <p className="mt-1 text-xs font-medium text-muted-foreground">Bientôt en vente</p>
         )}
       </div>
