@@ -180,7 +180,7 @@
   padding: 0.25rem;
   border: 1px solid var(--border);
   border-radius: 0.75rem;
-  background: var(--card);
+  background: var(--night);
   scrollbar-width: none;
   @media (width >= 64rem) {
     position: sticky;
@@ -203,23 +203,20 @@
   padding: 0.625rem 0.75rem;
   font-size: 0.875rem;
   font-weight: 600;
-  color: var(--muted-foreground);
+  color: var(--night-muted);
   transition:
     background-color 150ms ease,
     color 150ms ease;
   &:hover {
-    background: var(--secondary);
-    color: var(--foreground);
+    background: var(--night-raised);
+    color: var(--night-foreground);
   }
 }
 
 @utility admin-nav-link-active {
-  background: var(--accent);
-  color: var(--primary);
-  box-shadow: inset 3px 0 0 var(--primary);
-  @media (width >= 64rem) {
-    box-shadow: inset 3px 0 0 var(--primary);
-  }
+  background: var(--primary);
+  color: var(--primary-foreground);
+  box-shadow: inset 3px 0 0 var(--sky);
 }
 
 @utility surface-card {

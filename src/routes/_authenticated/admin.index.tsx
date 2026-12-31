@@ -51,9 +51,9 @@ function Dashboard() {
                   />
                   <DashboardStat
                     icon={ShoppingBag}
-                    label="Commandes"
-                    value={(s["paid_orders"] ?? 0) + (s["pending_orders"] ?? 0)}
-                    detail={`${s["pending_orders"] ?? 0} en attente`}
+                    label="Commandes en attente"
+                    value={s["pending_orders"] ?? 0}
+                    detail={`${s["test_orders"] ?? 0} commandes de test au total`}
                   />
                   <DashboardStat
                     icon={PackageCheck}

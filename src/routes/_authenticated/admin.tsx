@@ -8,7 +8,6 @@ import {
   Users,
   Ticket,
   BookOpenText,
-  Images,
   Settings,
   ScrollText,
   MessageSquare,
@@ -26,7 +25,6 @@ const NAV = [
   { to: "/admin/coupons", label: "Coupons", icon: Ticket },
   { to: "/admin/messages", label: "Messagerie", icon: MessageSquare },
   { to: "/admin/guides", label: "Articles", icon: BookOpenText },
-  { to: "/admin/media", label: "Médiathèque", icon: Images },
   { to: "/admin/journaux", label: "Journal", icon: ScrollText },
   { to: "/admin/parametres", label: "Paramètres", icon: Settings },
 ] as const;

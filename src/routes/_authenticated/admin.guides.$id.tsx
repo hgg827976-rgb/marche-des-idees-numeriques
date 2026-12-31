@@ -6,11 +6,14 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Confirm } from "@/components/site/confirm";
 import { Toggle } from "@/components/site/product-editor";
+import { GuideContent } from "@/components/site/guide-content";
 import { Empty, Field, PageTitle, QueryView } from "@/components/site/ui";
 import { useAction } from "@/hooks/use-data";
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
 import { slugify } from "@/lib/format";
+import { joinGuideCover, splitGuideCover } from "@/lib/guide-cover";
+import { toast } from "sonner";
 import { Bold, Heading2, Heading3, Italic, Link as LinkIcon, List, Quote } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
@@ -75,83 +78,27 @@ function EditorTool({
   );
 }
 
-function ArticlePreview({ body }: { body: string }) {
-  const lines = body.split("\n");
-  return (
-    <article className="min-h-[28rem] p-5 sm:p-8">
-      {lines.map((line, index) => {
-        if (!line.trim()) return <div key={index} className="h-3" />;
-        if (line.startsWith("## "))
-          return (
-            <h2 key={index} className="mt-5 text-2xl font-extrabold">
-              {line.slice(3)}
-            </h2>
-          );
-        if (line.startsWith("### "))
-          return (
-            <h3 key={index} className="mt-4 text-xl font-bold">
-              {line.slice(4)}
-            </h3>
-          );
-        if (line.startsWith("> "))
-          return (
-            <blockquote
-              key={index}
-              className="border-l-4 border-primary pl-4 italic text-muted-foreground"
-            >
-              {line.slice(2)}
-            </blockquote>
-          );
-        if (line.startsWith("- "))
-          return (
-            <p key={index} className="ml-4 list-item">
-              {line.slice(2)}
-            </p>
-          );
-        const image = /^!\[([^\]]*)\]\((https?:\/\/[^)\s]+)\)$/.exec(line);
-        if (image)
-          return (
-            <img
-              key={index}
-              src={image[2]}
-              alt={image[1]}
-              className="my-6 max-h-[28rem] w-full rounded-xl object-cover"
-            />
-          );
-        return (
-          <p key={index} className="leading-7">
-            {line}
-          </p>
-        );
-      })}
-    </article>
-  );
-}
-
-function GuideForm({ g }: { g: Tables<"guides"> | null }) {
+export function GuideForm({ g }: { g: Tables<"guides"> | null }) {
   const navigate = useNavigate();
   const bodyRef = useRef<HTMLTextAreaElement>(null);
   const [pub, setPub] = useState(g?.is_published ?? false);
   const [preview, setPreview] = useState(false);
-  const [body, setBody] = useState(g?.body ?? "");
-  const coverMatch = g?.body.match(/^!\[([^\]]*)\]\((https?:\/\/[^)\s]+)\)\n*/);
-  const [coverUrl, setCoverUrl] = useState(coverMatch?.[2] ?? "");
-  const [coverAlt, setCoverAlt] = useState(coverMatch?.[1] ?? "");
+  const [initial] = useState(() => splitGuideCover(g?.body ?? ""));
+  const [body, setBody] = useState(initial.body);
+  const [coverUrl, setCoverUrl] = useState(initial.cover?.url ?? "");
+  const [coverAlt, setCoverAlt] = useState(initial.cover?.alt ?? "");
   const back = () => void navigate({ to: "/admin/guides" });
   const save = useAction(
     (f: FormData) => {
-      const get = (k: string) => String(f.get(k)).trim();
-      const rawBody = get("body")
-        .replace(/^!\[([^\]]*)\]\((https?:\/\/[^)\s]+)\)\n*/, "")
-        .trim();
+      const get = (k: string) => String(f.get(k) ?? "").trim();
       const cover = coverUrl.trim()
-        ? `![${coverAlt.trim() || get("title")}](${coverUrl.trim()})\n\n`
-        : "";
+        ? { url: coverUrl.trim(), alt: coverAlt.trim() || get("title") }
+        : null;
       const v = {
         title: get("title"),
         slug: slugify(get("slug") || get("title")),
         excerpt: get("excerpt"),
-        body: `${cover}${rawBody}`,
+        body: joinGuideCover(body, cover),
         is_published: pub,
         published_at: pub
           ? (g?.published_at ?? new Date().toISOString())
@@ -195,6 +142,10 @@ function GuideForm({ g }: { g: Tables<"guides"> | null }) {
       className="mt-8 space-y-5"
       onSubmit={(e) => {
         e.preventDefault();
+        if (!body.trim()) {
+          toast.error("Saisissez le texte du guide.");
+          return;
+        }
         save.mutate(new FormData(e.currentTarget));
       }}
     >
@@ -224,6 +175,7 @@ function GuideForm({ g }: { g: Tables<"guides"> | null }) {
             <Input
               id={id}
               type="url"
+              pattern="https?://.+"
               value={coverUrl}
               onChange={(e) => setCoverUrl(e.target.value)}
               placeholder="https://"
@@ -243,21 +195,25 @@ function GuideForm({ g }: { g: Tables<"guides"> | null }) {
       </div>
       <div className="surface-card overflow-hidden">
         <div className="flex flex-wrap items-center gap-1 border-b p-2">
-          <EditorTool label="Titre H2" onClick={() => prefix("## ")} icon={Heading2} />
-          <EditorTool label="Titre H3" onClick={() => prefix("### ")} icon={Heading3} />
-          <EditorTool label="Gras" onClick={() => wrap("**", "**", "texte gras")} icon={Bold} />
-          <EditorTool
-            label="Italic"
-            onClick={() => wrap("*", "*", "texte en italique")}
-            icon={Italic}
-          />
-          <EditorTool label="Liste" onClick={() => prefix("- ")} icon={List} />
-          <EditorTool label="Citation" onClick={() => prefix("> ")} icon={Quote} />
-          <EditorTool
-            label="Lien"
-            onClick={() => wrap("[", "](https://)", "texte du lien")}
-            icon={LinkIcon}
-          />
+          {!preview && (
+            <>
+              <EditorTool label="Titre H2" onClick={() => prefix("## ")} icon={Heading2} />
+              <EditorTool label="Titre H3" onClick={() => prefix("### ")} icon={Heading3} />
+              <EditorTool label="Gras" onClick={() => wrap("**", "**", "texte gras")} icon={Bold} />
+              <EditorTool
+                label="Italic"
+                onClick={() => wrap("*", "*", "texte en italique")}
+                icon={Italic}
+              />
+              <EditorTool label="Liste" onClick={() => prefix("- ")} icon={List} />
+              <EditorTool label="Citation" onClick={() => prefix("> ")} icon={Quote} />
+              <EditorTool
+                label="Lien"
+                onClick={() => wrap("[", "](https://)", "texte du lien")}
+                icon={LinkIcon}
+              />
+            </>
+          )}
           <button
             type="button"
             className="ml-auto rounded-md px-3 py-2 text-sm font-semibold hover:bg-secondary"
@@ -267,13 +223,24 @@ function GuideForm({ g }: { g: Tables<"guides"> | null }) {
           </button>
         </div>
         {preview ? (
-          <ArticlePreview body={body} />
+          <>
+            {coverUrl && (
+              <img
+                src={coverUrl}
+                alt={coverAlt || "Aperçu de la couverture"}
+                className="aspect-[1200/630] w-full object-cover"
+              />
+            )}
+            <article className="min-h-[28rem] p-5 sm:p-8">
+              <GuideContent body={body} />
+            </article>
+          </>
         ) : (
           <Textarea
             ref={bodyRef}
             name="body"
+            aria-label="Texte du guide"
             required
-            minLength={20}
             value={body}
             onChange={(e) => setBody(e.target.value)}
             rows={18}
