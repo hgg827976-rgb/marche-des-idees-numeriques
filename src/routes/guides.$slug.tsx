@@ -1,6 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import type { QueryClient } from "@tanstack/react-query";
-import { Button } from "@/components/ui/button";
 import { ArrowLeft, ArrowRight, BookOpenText } from "lucide-react";
 import { Empty, RouteError } from "@/components/site/ui";
 import { GuideContent } from "@/components/site/guide-content";
@@ -21,7 +20,7 @@ export const Route = createFileRoute("/guides/$slug")({
     if (!g) throw notFound();
     return g;
   },
-  head: ({ loaderData: g }: { loaderData: unknown }) => {
+  head: ({ loaderData: g }: { loaderData?: unknown }) => {
     if (!g) return pageHead("Guide introuvable", "Ce guide n’existe pas.", { noindex: true });
     const guide = g as { title: string; excerpt: string; body: string };
     const image = splitGuideCover(guide.body).cover?.url;
@@ -37,17 +36,10 @@ export const Route = createFileRoute("/guides/$slug")({
         }
       : head;
   },
-  head: ({ loaderData: g }) =>
-    g
-      ? pageHead(g.title, g.excerpt || g.title)
-      : pageHead("Guide introuvable", "Ce guide n’existe pas.", { noindex: true }),
   errorComponent: RouteError,
   notFoundComponent: () => (
     <div className="shell py-16">
       <Empty title="Ce guide n’existe pas">
-        <Button asChild className="mt-3">
-          <Link to="/guides">Voir les guides</Link>
-        </Button>
         <Link
           to="/guides"
           className="mt-4 inline-flex items-center gap-2 font-semibold text-primary hover:underline"
@@ -68,21 +60,6 @@ function Guide() {
   };
   const { cover, body } = splitGuideCover(g.body);
   return (
-    <article className="shell max-w-3xl py-10 md:py-14">
-      <Link to="/guides" className="text-sm font-medium text-primary hover:underline">
-        Tous les guides
-      </Link>
-      <h1 className="mt-3 text-3xl font-extrabold sm:text-5xl">{g.title}</h1>
-      <p className="mt-3 text-sm text-muted-foreground">{formatDate(g.published_at)}</p>
-      {cover && (
-        <img
-          src={cover.url}
-          alt={cover.alt}
-          className="mt-8 aspect-[1200/630] w-full rounded-2xl object-cover shadow-sm"
-        />
-      )}
-      <div className="mt-8">
-        <GuideContent body={body} />
     <article className="shell py-10 md:py-16">
       <div className="mx-auto max-w-3xl">
         <Link
@@ -105,8 +82,15 @@ function Guide() {
             </time>
           )}
         </header>
-        <div className="mx-auto mt-8 max-w-[68ch] whitespace-pre-line text-base leading-8 text-foreground/90 sm:text-lg sm:leading-9">
-          {g.body}
+        {cover && (
+          <img
+            src={cover.url}
+            alt={cover.alt}
+            className="mt-8 aspect-[1200/630] w-full rounded-2xl object-cover shadow-sm"
+          />
+        )}
+        <div className="mx-auto mt-8 max-w-[68ch]">
+          <GuideContent body={body} />
         </div>
         <footer className="mt-12 flex flex-col gap-4 rounded-2xl border bg-secondary/60 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
           <div>
