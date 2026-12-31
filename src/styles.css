@@ -141,13 +141,17 @@
 }
 
 @layer base {
-  h1, h2, h3 {
+  h1,
+  h2,
+  h3 {
     font-stretch: 112%;
     letter-spacing: -0.02em;
     text-wrap: balance;
   }
   @media (prefers-reduced-motion: no-preference) {
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+    }
   }
 }
 
@@ -164,5 +168,63 @@
   max-width: 80rem;
   margin-inline: auto;
   padding-inline: 1.25rem;
-  @media (width >= 48rem) { padding-inline: 2rem; }
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
+}
+
+@utility admin-nav {
+  display: flex;
+  gap: 0.25rem;
+  overflow-x: auto;
+  padding: 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--card);
+  scrollbar-width: none;
+  @media (width >= 64rem) {
+    position: sticky;
+    top: 1.5rem;
+    align-self: start;
+    max-height: calc(100vh - 3rem);
+    flex-direction: column;
+    overflow-y: auto;
+    padding: 0.5rem;
+  }
+}
+
+@utility admin-nav-link {
+  display: inline-flex;
+  min-height: 2.5rem;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.625rem;
+  border-radius: 0.5rem;
+  padding: 0.625rem 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--muted-foreground);
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+  &:hover {
+    background: var(--secondary);
+    color: var(--foreground);
+  }
+}
+
+@utility admin-nav-link-active {
+  background: var(--accent);
+  color: var(--primary);
+  box-shadow: inset 3px 0 0 var(--primary);
+  @media (width >= 64rem) {
+    box-shadow: inset 3px 0 0 var(--primary);
+  }
+}
+
+@utility surface-card {
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--card);
+  box-shadow: 0 10px 30px oklch(0.21 0.034 264.7 / 0.04);
 }
